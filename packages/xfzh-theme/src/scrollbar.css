@@ -1,0 +1,33 @@
+/* 全局细滚动条：溪蓝滑块，无系统箭头 */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--xf-scrollbar-thumb) var(--xf-scrollbar-track);
+}
+
+*::-webkit-scrollbar {
+  width: var(--xf-scrollbar-size);
+  height: var(--xf-scrollbar-size);
+}
+
+*::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-track {
+  background: var(--xf-scrollbar-track);
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--xf-scrollbar-thumb);
+  border-radius: var(--xf-radius-full);
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--xf-scrollbar-thumb-hover);
+}

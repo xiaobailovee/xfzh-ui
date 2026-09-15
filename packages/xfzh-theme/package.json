@@ -1,0 +1,23 @@
+{
+  "name": "xfzh-theme",
+  "version": "0.1.0",
+  "description": "溪浮札痕设计 token — 溪蓝 × 宣纸",
+  "author": "XF",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./tokens.json": "./src/tokens.json",
+    "./variables.css": "./src/variables.css",
+    "./scrollbar.css": "./src/scrollbar.css",
+    "./scss": "./src/index.scss",
+    "./mixins": "./src/mixins.scss",
+    "./mixins.scss": "./src/mixins.scss"
+  },
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "build": "node -e \"process.exit(0)\""
+  }
+}

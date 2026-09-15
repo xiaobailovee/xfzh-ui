@@ -1,0 +1,77 @@
+.xf-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--xf-space-3);
+  padding: var(--xf-space-3) var(--xf-space-4);
+  border: 1px solid transparent;
+  border-radius: var(--xf-radius-m);
+  font-size: var(--xf-font-size-m);
+  line-height: 1.6;
+
+  &--info {
+    background: var(--xf-color-info-soft);
+    border-color: color-mix(in srgb, var(--xf-color-info) 28%, transparent);
+    color: var(--xf-color-info);
+  }
+
+  &--success {
+    background: var(--xf-color-success-soft);
+    border-color: color-mix(in srgb, var(--xf-color-success) 28%, transparent);
+    color: var(--xf-color-success);
+  }
+
+  &--warning {
+    background: var(--xf-color-warning-soft);
+    border-color: color-mix(in srgb, var(--xf-color-warning) 28%, transparent);
+    color: var(--xf-color-warning);
+  }
+
+  &--danger {
+    background: var(--xf-color-danger-soft);
+    border-color: color-mix(in srgb, var(--xf-color-danger) 28%, transparent);
+    color: var(--xf-color-danger);
+  }
+
+  &.is-banner {
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+  }
+
+  &__icon {
+    margin-top: 2px;
+  }
+
+  &__body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__title {
+    font-weight: 600;
+    color: var(--xf-color-text);
+  }
+
+  &__content {
+    color: var(--xf-color-text-secondary);
+  }
+
+  &__title + &__content {
+    margin-top: 2px;
+  }
+
+  &__close {
+    appearance: none;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    padding: 2px;
+    opacity: 0.7;
+    line-height: 1;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+}

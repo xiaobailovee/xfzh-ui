@@ -1,0 +1,49 @@
+.xf-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--xf-color-text);
+  text-decoration: none;
+  cursor: pointer;
+  font-size: inherit;
+  transition: color var(--xf-duration-fast) var(--xf-easing);
+
+  &--primary {
+    color: var(--xf-color-primary);
+  }
+
+  &--success {
+    color: var(--xf-color-success);
+  }
+
+  &--warning {
+    color: var(--xf-color-warning);
+  }
+
+  &--danger {
+    color: var(--xf-color-danger);
+  }
+
+  &--info {
+    color: var(--xf-color-info);
+  }
+
+  &.is-underline {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  &.is-underline-hover:hover:not(.is-disabled) {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  &:hover:not(.is-disabled) {
+    color: var(--xf-color-primary-hover);
+  }
+
+  &.is-disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+}

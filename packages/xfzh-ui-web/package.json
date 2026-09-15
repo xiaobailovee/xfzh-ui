@@ -1,0 +1,27 @@
+{
+  "name": "xfzh-ui-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "溪浮札痕 UI 文档站",
+  "author": "XF",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.0",
+    "xfzh-icons": "workspace:*",
+    "xfzh-theme": "workspace:*",
+    "xfzh-ui-vue": "workspace:*"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.3",
+    "sass": "^1.86.0",
+    "vite": "^6.2.3",
+    "vue-tsc": "^2.2.8"
+  }
+}

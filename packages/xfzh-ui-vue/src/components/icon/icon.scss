@@ -1,0 +1,25 @@
+.xf-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: inherit;
+  line-height: 1;
+  vertical-align: middle;
+
+  svg {
+    width: 1em;
+    height: 1em;
+    display: block;
+  }
+
+  &.is-spin {
+    animation: xf-icon-spin 0.8s linear infinite;
+  }
+}
+
+@keyframes xf-icon-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

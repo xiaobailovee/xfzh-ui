@@ -1,0 +1,16 @@
+.xf-space {
+  display: inline-flex;
+
+  &--horizontal {
+    flex-direction: row;
+  }
+
+  &--vertical {
+    flex-direction: column;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+  }
+}

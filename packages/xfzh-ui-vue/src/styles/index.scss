@@ -1,0 +1,13 @@
+@use '../components/icon/icon';
+@use '../components/button/button';
+@use '../components/link/link';
+@use '../components/typography/typography';
+@use '../components/divider/divider';
+@use '../components/space/space';
+@use '../components/alert/alert';
+@use '../components/tooltip/tooltip';
+@use '../components/message/message';
+
+.xf-config-provider {
+  display: contents;
+}

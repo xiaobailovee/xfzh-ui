@@ -1,0 +1,130 @@
+export type ComponentStatus = 'done' | 'doing' | 'planned'
+
+export interface CatalogItem {
+  name: string
+  title: string
+  titleZh: string
+  group: string
+  status: ComponentStatus
+  description: string
+}
+
+function item(
+  name: string,
+  title: string,
+  titleZh: string,
+  group: string,
+  status: ComponentStatus,
+  description: string,
+): CatalogItem {
+  return { name, title, titleZh, group, status, description }
+}
+
+export const groups = ['通用', '布局', '导航', '数据录入', '数据展示', '反馈', '其他'] as const
+
+export const catalog: CatalogItem[] = [
+  item('config-provider', 'ConfigProvider', '全局配置', '通用', 'done', '主题、尺寸、前缀与层级的全局注入'),
+  item('button', 'Button', '按钮', '通用', 'done', '触发操作的按钮，支持类型、尺寸、加载与禁用'),
+  item('icon', 'Icon', '图标', '通用', 'done', '线性 SVG 图标，颜色跟随 currentColor'),
+  item('link', 'Link', '链接', '通用', 'done', '文字链接，可带图标与下划线策略'),
+  item('typography', 'Typography', '排印', '通用', 'done', '标题、正文与段落的文字层级'),
+  item('divider', 'Divider', '分割线', '通用', 'done', '水平或垂直分隔内容'),
+  item('space', 'Space', '间距', '通用', 'done', '子元素之间的整齐留白'),
+
+  item('grid', 'Grid', '栅格', '布局', 'planned', '24 栅格的 Row / Col 布局'),
+  item('layout', 'Layout', '布局', '布局', 'planned', '页头、侧栏、内容与页脚结构'),
+  item('flex', 'Flex', '弹性布局', '布局', 'planned', '快捷 Flex 容器'),
+  item('splitter', 'Splitter', '分割面板', '布局', 'planned', '可拖拽调整的分栏'),
+  item('affix', 'Affix', '固钉', '布局', 'planned', '将元素钉在视口边缘'),
+  item('scrollbar', 'Scrollbar', '滚动条', '布局', 'planned', '自定义滚动条容器'),
+
+  item('menu', 'Menu', '菜单', '导航', 'planned', '侧栏或顶部导航菜单'),
+  item('navbar', 'Navbar', '导航栏', '导航', 'planned', '顶部品牌与操作栏'),
+  item('breadcrumb', 'Breadcrumb', '面包屑', '导航', 'planned', '展示层级路径'),
+  item('tabs', 'Tabs', '标签页', '导航', 'planned', '在内容分区之间切换'),
+  item('pagination', 'Pagination', '分页', '导航', 'planned', '长列表分页'),
+  item('steps', 'Steps', '步骤条', '导航', 'planned', '引导分步流程'),
+  item('dropdown', 'Dropdown', '下拉菜单', '导航', 'planned', '点击或悬停展开的操作列表'),
+  item('anchor', 'Anchor', '锚点', '导航', 'planned', '页内滚动定位'),
+  item('backtop', 'BackTop', '回到顶部', '导航', 'planned', '一键回到页面顶部'),
+
+  item('form', 'Form', '表单', '数据录入', 'planned', '表单项布局、校验与提交'),
+  item('input', 'Input', '输入框', '数据录入', 'planned', '单行文本输入'),
+  item('input-number', 'InputNumber', '数字输入', '数据录入', 'planned', '受控的数字增减'),
+  item('textarea', 'Textarea', '文本域', '数据录入', 'planned', '多行文本输入'),
+  item('select', 'Select', '选择器', '数据录入', 'planned', '下拉选择单值或多值'),
+  item('checkbox', 'Checkbox', '复选框', '数据录入', 'planned', '多选开关'),
+  item('radio', 'Radio', '单选框', '数据录入', 'planned', '互斥选项'),
+  item('switch', 'Switch', '开关', '数据录入', 'planned', '布尔切换'),
+  item('slider', 'Slider', '滑块', '数据录入', 'planned', '在数值区间内拖选'),
+  item('date-picker', 'DatePicker', '日期选择', '数据录入', 'planned', '选择日期或日期范围'),
+  item('time-picker', 'TimePicker', '时间选择', '数据录入', 'planned', '选择时刻'),
+  item('upload', 'Upload', '上传', '数据录入', 'planned', '文件选择与上传'),
+  item('rate', 'Rate', '评分', '数据录入', 'planned', '星级评价'),
+  item('color-picker', 'ColorPicker', '颜色选择', '数据录入', 'planned', '拾取颜色值'),
+  item('cascader', 'Cascader', '级联选择', '数据录入', 'planned', '多级选项联动'),
+  item('tree-select', 'TreeSelect', '树选择', '数据录入', 'planned', '树形数据的选择器'),
+  item('auto-complete', 'AutoComplete', '自动完成', '数据录入', 'planned', '输入时给出建议'),
+  item('transfer', 'Transfer', '穿梭框', '数据录入', 'planned', '在两栏之间移动条目'),
+  item('mentions', 'Mentions', '提及', '数据录入', 'planned', '输入 @ 触发提及列表'),
+
+  item('table', 'Table', '表格', '数据展示', 'planned', '结构化数据展示与排序筛选'),
+  item('tag', 'Tag', '标签', '数据展示', 'planned', '标记分类或状态'),
+  item('avatar', 'Avatar', '头像', '数据展示', 'planned', '用户或实体的形象'),
+  item('badge', 'Badge', '徽标', '数据展示', 'planned', '在元素上叠加数量或红点'),
+  item('card', 'Card', '卡片', '数据展示', 'planned', '承载一块独立内容'),
+  item('collapse', 'Collapse', '折叠面板', '数据展示', 'planned', '展开或收起内容区块'),
+  item('empty', 'Empty', '空状态', '数据展示', 'planned', '无数据时的占位'),
+  item('image', 'Image', '图片', '数据展示', 'planned', '预览与占位的图片'),
+  item('list', 'List', '列表', '数据展示', 'planned', '纵向信息列表'),
+  item('tooltip', 'Tooltip', '文字提示', '数据展示', 'done', '悬停或聚焦时的轻量说明'),
+  item('popover', 'Popover', '气泡卡片', '数据展示', 'planned', '带操作的浮层'),
+  item('tree', 'Tree', '树形控件', '数据展示', 'planned', '层级数据浏览'),
+  item('timeline', 'Timeline', '时间轴', '数据展示', 'planned', '按时间排列的事件'),
+  item('statistic', 'Statistic', '统计数值', '数据展示', 'planned', '突出展示关键数字'),
+  item('skeleton', 'Skeleton', '骨架屏', '数据展示', 'planned', '内容加载前的占位'),
+  item('carousel', 'Carousel', '走马灯', '数据展示', 'planned', '轮播一组内容'),
+  item('calendar', 'Calendar', '日历', '数据展示', 'planned', '按月展示日期'),
+  item('watermark', 'Watermark', '水印', '数据展示', 'planned', '在内容上叠印标识'),
+  item('segmented', 'Segmented', '分段控制器', '数据展示', 'planned', '在少量选项间切换'),
+  item('descriptions', 'Descriptions', '描述列表', '数据展示', 'planned', '字段名与字段值的对齐展示'),
+
+  item('alert', 'Alert', '警告', '反馈', 'done', '静态的状态提示条'),
+  item('dialog', 'Dialog', '对话框', '反馈', 'planned', '需要确认的模态对话'),
+  item('drawer', 'Drawer', '抽屉', '反馈', 'planned', '从边缘滑出的面板'),
+  item('message', 'Message', '全局提示', '反馈', 'done', '轻量的顶部反馈'),
+  item('notification', 'Notification', '通知', '反馈', 'planned', '带标题的角落通知'),
+  item('popconfirm', 'Popconfirm', '气泡确认', '反馈', 'planned', '就地确认危险操作'),
+  item('progress', 'Progress', '进度条', '反馈', 'planned', '展示任务完成度'),
+  item('result', 'Result', '结果', '反馈', 'planned', '成功、失败或空结果页'),
+  item('spin', 'Spin', '加载', '反馈', 'planned', '区域或页面的加载指示'),
+  item('tour', 'Tour', '漫游式引导', '反馈', 'planned', '分步介绍界面'),
+
+  item('locale', 'Locale', '国际化', '其他', 'planned', '文案语言包，第一期仅中文'),
+  item('overlay', 'Overlay', '遮罩层', '其他', 'planned', '弹层共用的遮罩与定位'),
+]
+
+export const guideLinks = [
+  { path: '/guide/intro', title: '介绍' },
+  { path: '/guide/install', title: '安装' },
+  { path: '/guide/quickstart', title: '快速上手' },
+  { path: '/guide/theme', title: '主题与变量' },
+  { path: '/guide/dark', title: '暗色模式' },
+  { path: '/guide/convention', title: '组件约定' },
+]
+
+export function findComponent(name: string) {
+  return catalog.find((item) => item.name === name)
+}
+
+export function catalogByGroup() {
+  return groups.map((group) => ({
+    group,
+    items: catalog.filter((item) => item.group === group),
+  }))
+}
+
+export function progress() {
+  const done = catalog.filter((item) => item.status === 'done').length
+  return { done, total: catalog.length }
+}

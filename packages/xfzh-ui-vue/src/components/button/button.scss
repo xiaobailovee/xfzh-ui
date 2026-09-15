@@ -1,0 +1,253 @@
+@use 'xfzh-theme/mixins' as *;
+
+.xf-button {
+  @include xf-reset-button;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--xf-space-2);
+  box-sizing: border-box;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  border: 1px solid var(--xf-color-border);
+  border-radius: var(--xf-radius-s);
+  background: var(--xf-color-bg-elevated);
+  color: var(--xf-color-text);
+  transition:
+    background-color var(--xf-duration-fast) var(--xf-easing),
+    border-color var(--xf-duration-fast) var(--xf-easing),
+    color var(--xf-duration-fast) var(--xf-easing),
+    box-shadow var(--xf-duration-fast) var(--xf-easing),
+    opacity var(--xf-duration-fast) var(--xf-easing);
+  user-select: none;
+  vertical-align: middle;
+
+  &:focus-visible {
+    @include xf-focus-ring;
+  }
+
+  &:hover:not(.is-disabled) {
+    border-color: var(--xf-color-primary);
+    color: var(--xf-color-primary);
+  }
+
+  &--sm {
+    height: var(--xf-control-height-sm);
+    padding: 0 var(--xf-space-2);
+    font-size: var(--xf-font-size-xs);
+  }
+
+  &--md {
+    height: var(--xf-control-height-md);
+    padding: 0 var(--xf-space-4);
+    font-size: var(--xf-font-size-m);
+  }
+
+  &--lg {
+    height: var(--xf-control-height-lg);
+    padding: 0 var(--xf-space-5);
+    font-size: var(--xf-font-size-l);
+  }
+
+  &--primary {
+    background: var(--xf-color-primary);
+    border-color: var(--xf-color-primary);
+    color: var(--xf-color-text-inverse);
+
+    &:hover:not(.is-disabled) {
+      background: var(--xf-color-primary-hover);
+      border-color: var(--xf-color-primary-hover);
+      color: var(--xf-color-text-inverse);
+    }
+
+    &:active:not(.is-disabled) {
+      background: var(--xf-color-primary-active);
+      border-color: var(--xf-color-primary-active);
+    }
+  }
+
+  &--success {
+    background: var(--xf-color-success);
+    border-color: var(--xf-color-success);
+    color: var(--xf-color-text-inverse);
+
+    &:hover:not(.is-disabled) {
+      background: var(--xf-color-success-hover);
+      border-color: var(--xf-color-success-hover);
+      color: var(--xf-color-text-inverse);
+    }
+  }
+
+  &--warning {
+    background: var(--xf-color-warning);
+    border-color: var(--xf-color-warning);
+    color: var(--xf-color-text-inverse);
+
+    &:hover:not(.is-disabled) {
+      background: var(--xf-color-warning-hover);
+      border-color: var(--xf-color-warning-hover);
+      color: var(--xf-color-text-inverse);
+    }
+  }
+
+  &--danger {
+    background: var(--xf-color-danger);
+    border-color: var(--xf-color-danger);
+    color: var(--xf-color-text-inverse);
+
+    &:hover:not(.is-disabled) {
+      background: var(--xf-color-danger-hover);
+      border-color: var(--xf-color-danger-hover);
+      color: var(--xf-color-text-inverse);
+    }
+  }
+
+  &--info {
+    background: var(--xf-color-info);
+    border-color: var(--xf-color-info);
+    color: var(--xf-color-text-inverse);
+
+    &:hover:not(.is-disabled) {
+      background: var(--xf-color-info-hover);
+      border-color: var(--xf-color-info-hover);
+      color: var(--xf-color-text-inverse);
+    }
+  }
+
+  &.is-plain {
+    background: var(--xf-color-bg-elevated);
+    color: var(--xf-color-text);
+
+    &.xf-button--primary {
+      background: var(--xf-color-primary-soft);
+      color: var(--xf-color-primary);
+      border-color: color-mix(in srgb, var(--xf-color-primary) 35%, var(--xf-color-border));
+
+      &:hover:not(.is-disabled) {
+        background: var(--xf-color-primary);
+        color: var(--xf-color-text-inverse);
+        border-color: var(--xf-color-primary);
+      }
+    }
+
+    &.xf-button--success {
+      background: var(--xf-color-success-soft);
+      color: var(--xf-color-success);
+      border-color: color-mix(in srgb, var(--xf-color-success) 35%, var(--xf-color-border));
+
+      &:hover:not(.is-disabled) {
+        background: var(--xf-color-success);
+        color: var(--xf-color-text-inverse);
+        border-color: var(--xf-color-success);
+      }
+    }
+
+    &.xf-button--warning {
+      background: var(--xf-color-warning-soft);
+      color: var(--xf-color-warning);
+      border-color: color-mix(in srgb, var(--xf-color-warning) 35%, var(--xf-color-border));
+
+      &:hover:not(.is-disabled) {
+        background: var(--xf-color-warning);
+        color: var(--xf-color-text-inverse);
+        border-color: var(--xf-color-warning);
+      }
+    }
+
+    &.xf-button--danger {
+      background: var(--xf-color-danger-soft);
+      color: var(--xf-color-danger);
+      border-color: color-mix(in srgb, var(--xf-color-danger) 35%, var(--xf-color-border));
+
+      &:hover:not(.is-disabled) {
+        background: var(--xf-color-danger);
+        color: var(--xf-color-text-inverse);
+        border-color: var(--xf-color-danger);
+      }
+    }
+
+    &.xf-button--info {
+      background: var(--xf-color-info-soft);
+      color: var(--xf-color-info);
+      border-color: color-mix(in srgb, var(--xf-color-info) 35%, var(--xf-color-border));
+
+      &:hover:not(.is-disabled) {
+        background: var(--xf-color-info);
+        color: var(--xf-color-text-inverse);
+        border-color: var(--xf-color-info);
+      }
+    }
+  }
+
+  &.is-text,
+  &.is-dashed {
+    background: transparent;
+  }
+
+  &.is-text {
+    border-color: transparent;
+    box-shadow: none;
+
+    &:hover:not(.is-disabled) {
+      background: var(--xf-color-bg-muted);
+    }
+
+    &.xf-button--primary {
+      color: var(--xf-color-primary);
+    }
+
+    &.xf-button--success {
+      color: var(--xf-color-success);
+    }
+
+    &.xf-button--warning {
+      color: var(--xf-color-warning);
+    }
+
+    &.xf-button--danger {
+      color: var(--xf-color-danger);
+    }
+
+    &.xf-button--info {
+      color: var(--xf-color-info);
+    }
+  }
+
+  &.is-dashed {
+    border-style: dashed;
+  }
+
+  &.is-round {
+    border-radius: var(--xf-radius-full);
+  }
+
+  &.is-circle {
+    width: var(--xf-control-height-md);
+    padding: 0;
+    border-radius: var(--xf-radius-full);
+
+    &.xf-button--sm {
+      width: var(--xf-control-height-sm);
+    }
+
+    &.xf-button--lg {
+      width: var(--xf-control-height-lg);
+    }
+  }
+
+  &.is-block {
+    display: flex;
+    width: 100%;
+  }
+
+  &.is-disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+
+  &__icon {
+    display: inline-flex;
+  }
+}
