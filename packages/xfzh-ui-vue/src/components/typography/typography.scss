@@ -1,6 +1,6 @@
 @use 'xfzh-theme/mixins' as *;
 
-.xf-title {
+.x-title {
   margin: 0 0 var(--xf-space-3);
   color: var(--xf-color-text);
   font-family: var(--xf-font-serif);
@@ -29,7 +29,7 @@
   }
 }
 
-.xf-text {
+.x-text {
   color: var(--xf-color-text);
   font-size: var(--xf-font-size-m);
   line-height: var(--xf-line-height);
@@ -87,7 +87,7 @@
   }
 }
 
-.xf-paragraph {
+.x-paragraph {
   margin: 0 0 var(--xf-space-4);
   color: var(--xf-color-text-secondary);
   font-size: var(--xf-font-size-m);

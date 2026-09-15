@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { useNamespace } from '../../composables/useNamespace'
-import XfIcon from '../icon/Icon.vue'
-import type { XfMessageItem } from './message'
+import XIcon from '../icon/Icon.vue'
+import type { XMessageItem } from './message'
 
-defineOptions({ name: 'XfMessageHost' })
+defineOptions({ name: 'XMessageHost' })
 
 defineProps<{
-  messages: XfMessageItem[]
+  messages: XMessageItem[]
 }>()
 
 const emit = defineEmits<{
@@ -15,27 +15,35 @@ const emit = defineEmits<{
 
 const ns = useNamespace('message')
 
-function iconName(type: XfMessageItem['type']) {
-  if (type === 'success') return 'success'
-  if (type === 'warning') return 'warning'
-  if (type === 'danger') return 'error'
+function iconName(item: XMessageItem) {
+  if (item.icon) return item.icon
+  if (item.type === 'success') return 'success'
+  if (item.type === 'warning') return 'warning'
+  if (item.type === 'danger') return 'error'
   return 'info'
 }
 </script>
 
 <template>
   <div :class="ns.b()">
-    <TransitionGroup name="xf-message">
+    <TransitionGroup :name="ns.b()" tag="div" :class="ns.e('list')">
       <div
         v-for="item in messages"
         :key="item.id"
-        :class="[ns.e('item'), ns.em('item', item.type ?? 'info')]"
+        :class="[ns.e('item'), ns.em('item', item.type)]"
+        :style="item.color ? { color: item.color } : undefined"
         role="status"
       >
-        <xf-icon :name="iconName(item.type)" :size="16" />
-        <span>{{ item.content }}</span>
-        <button type="button" :class="ns.e('close')" aria-label="关闭" @click="emit('close', item.id)">
-          <xf-icon name="close" :size="12" />
+        <x-icon :name="iconName(item)" :size="16" />
+        <span :class="ns.e('content')">{{ item.content }}</span>
+        <button
+          v-if="item.closable"
+          type="button"
+          :class="ns.e('close')"
+          aria-label="关闭"
+          @click="emit('close', item.id)"
+        >
+          <x-icon name="close" :size="12" />
         </button>
       </div>
     </TransitionGroup>

@@ -3,11 +3,11 @@
     <h1>暗色模式</h1>
     <p>
       在 <code>html</code> 上设置 <code>data-theme="light"</code> 或 <code>data-theme="dark"</code>。
-      <code>XfConfigProvider</code> 的 <code>theme</code> 可取 <code>light</code> / <code>dark</code> / <code>system</code>。
+      <code>XConfigProvider</code> 的 <code>theme</code> 支持 <code>light</code>、<code>dark</code>、<code>system</code>。
     </p>
-    <pre><code>&lt;xf-config-provider theme="dark"&gt;
+    <pre><code>&lt;x-config-provider theme="dark"&gt;
   &lt;App /&gt;
-&lt;/xf-config-provider&gt;</code></pre>
-    <p>文档站右上角的日夜按钮就是在切换这一属性。点一下，整库颜色应一起走。</p>
+&lt;/x-config-provider&gt;</code></pre>
+    <p>文档站右上角的主题按钮会切换该属性，组件颜色随变量一起变化。</p>
   </article>
 </template>

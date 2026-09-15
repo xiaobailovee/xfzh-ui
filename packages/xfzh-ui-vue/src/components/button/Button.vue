@@ -2,12 +2,12 @@
 import { computed } from 'vue'
 import { useConfig } from '../../composables/useConfig'
 import { useNamespace } from '../../composables/useNamespace'
-import XfIcon from '../icon/Icon.vue'
-import type { XfButtonProps } from './button'
+import XIcon from '../icon/Icon.vue'
+import type { XButtonProps } from './button'
 
-defineOptions({ name: 'XfButton' })
+defineOptions({ name: 'XButton' })
 
-const props = withDefaults(defineProps<XfButtonProps>(), {
+const props = withDefaults(defineProps<XButtonProps>(), {
   type: 'default',
   nativeType: 'button',
 })
@@ -53,9 +53,9 @@ function onClick(event: MouseEvent) {
     :aria-disabled="disabled || loading || undefined"
     @click="onClick"
   >
-    <xf-icon v-if="loading" class="xf-button__icon" name="loading" spin />
-    <xf-icon v-else-if="icon" class="xf-button__icon" :name="icon" />
-    <span v-if="$slots.default" class="xf-button__text">
+    <x-icon v-if="loading" class="x-button__icon" name="loading" spin />
+    <x-icon v-else-if="icon" class="x-button__icon" :name="icon" />
+    <span v-if="$slots.default" class="x-button__text">
       <slot />
     </span>
   </button>

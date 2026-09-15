@@ -27,9 +27,9 @@ export const catalog: CatalogItem[] = [
   item('button', 'Button', '按钮', '通用', 'done', '触发操作的按钮，支持类型、尺寸、加载与禁用'),
   item('icon', 'Icon', '图标', '通用', 'done', '线性 SVG 图标，颜色跟随 currentColor'),
   item('link', 'Link', '链接', '通用', 'done', '文字链接，可带图标与下划线策略'),
-  item('typography', 'Typography', '排印', '通用', 'done', '标题、正文与段落的文字层级'),
+  item('typography', 'Typography', '排版', '通用', 'done', '标题、正文与段落的文字层级'),
   item('divider', 'Divider', '分割线', '通用', 'done', '水平或垂直分隔内容'),
-  item('space', 'Space', '间距', '通用', 'done', '子元素之间的整齐留白'),
+  item('space', 'Space', '间距', '通用', 'done', '设置子元素之间的间距'),
 
   item('grid', 'Grid', '栅格', '布局', 'planned', '24 栅格的 Row / Col 布局'),
   item('layout', 'Layout', '布局', '布局', 'planned', '页头、侧栏、内容与页脚结构'),
@@ -46,7 +46,7 @@ export const catalog: CatalogItem[] = [
   item('steps', 'Steps', '步骤条', '导航', 'planned', '引导分步流程'),
   item('dropdown', 'Dropdown', '下拉菜单', '导航', 'planned', '点击或悬停展开的操作列表'),
   item('anchor', 'Anchor', '锚点', '导航', 'planned', '页内滚动定位'),
-  item('backtop', 'BackTop', '回到顶部', '导航', 'planned', '一键回到页面顶部'),
+  item('backtop', 'BackTop', '回到顶部', '导航', 'done', '滚动超过设定高度后显示，点击返回顶部'),
 
   item('form', 'Form', '表单', '数据录入', 'planned', '表单项布局、校验与提交'),
   item('input', 'Input', '输入框', '数据录入', 'planned', '单行文本输入'),

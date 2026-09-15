@@ -1,16 +1,16 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useNamespace } from '../../composables/useNamespace'
-import XfIcon from '../icon/Icon.vue'
-import type { XfButtonType } from '../button/button'
+import XIcon from '../icon/Icon.vue'
+import type { XButtonType } from '../button/button'
 
-defineOptions({ name: 'XfLink' })
+defineOptions({ name: 'XLink' })
 
 const props = withDefaults(
   defineProps<{
     href?: string
     target?: string
-    type?: XfButtonType
+    type?: XButtonType
     underline?: boolean | 'hover'
     disabled?: boolean
     icon?: string
@@ -41,7 +41,7 @@ const classes = computed(() => [
     :aria-disabled="disabled || undefined"
     @click="disabled ? $event.preventDefault() : undefined"
   >
-    <XfIcon v-if="icon" :name="icon" :size="14" />
+    <XIcon v-if="icon" :name="icon" :size="14" />
     <span><slot /></span>
   </a>
 </template>

@@ -60,11 +60,11 @@ export const apis: Record<string, ApiSection[]> = {
   ],
   typography: [
     {
-      title: 'XfTitle Props',
+      title: 'XTitle Props',
       rows: [{ name: 'level', desc: '标题级别，渲染为 h1–h5', type: '1 | 2 | 3 | 4 | 5', default: '2' }],
     },
     {
-      title: 'XfText Props',
+      title: 'XText Props',
       rows: [
         { name: 'type', desc: '语义色', type: '与 Button type 相同' },
         { name: 'size', desc: '字号', type: "'s' | 'm' | 'l'", default: "'m'" },
@@ -119,9 +119,21 @@ export const apis: Record<string, ApiSection[]> = {
     {
       title: '方法',
       rows: [
-        { name: 'message.success / info / warning / danger', desc: '弹出对应类型提示', type: '(content: string, duration?: number) => number' },
+        { name: 'message.success / info / warning / danger', desc: '弹出对应类型提示，第二个参数为时长或传入配置对象', type: '(content: string | options, duration?: number) => number' },
         { name: 'message.open', desc: '完整配置', type: '(options | string) => number' },
-        { name: 'message.close / closeAll', desc: '关闭', type: '(id?: number) => void' },
+        { name: 'message.close', desc: '关闭指定提示', type: '(id: number) => void' },
+        { name: 'message.closeAll', desc: '关闭全部提示', type: '() => void' },
+      ],
+    },
+    {
+      title: 'Options',
+      rows: [
+        { name: 'content', desc: '提示文案', type: 'string' },
+        { name: 'type', desc: '类型', type: "'success' | 'info' | 'warning' | 'danger'", default: "'info'" },
+        { name: 'duration', desc: '自动关闭的毫秒数，0 表示不自动关闭', type: 'number', default: '3000' },
+        { name: 'closable', desc: '显示关闭按钮。duration 为 0 时默认 true', type: 'boolean', default: 'false' },
+        { name: 'icon', desc: '自定义图标名', type: 'string' },
+        { name: 'color', desc: '自定义文字与图标颜色', type: 'string' },
       ],
     },
   ],
@@ -129,11 +141,30 @@ export const apis: Record<string, ApiSection[]> = {
     {
       title: 'Props',
       rows: [
-        { name: 'prefix', desc: '类名前缀', type: 'string', default: "'xf'" },
+        { name: 'prefix', desc: '类名前缀', type: 'string', default: "'x'" },
         { name: 'theme', desc: '主题', type: "'light' | 'dark' | 'system'", default: "'system'" },
         { name: 'size', desc: '控件默认尺寸', type: "'sm' | 'md' | 'lg'", default: "'md'" },
         { name: 'zIndex', desc: '弹层起始层级', type: 'number', default: '2000' },
       ],
+    },
+  ],
+  backtop: [
+    {
+      title: 'Props',
+      rows: [
+        { name: 'target', desc: '滚动容器，CSS 选择器或元素。默认监听 window', type: 'string | HTMLElement' },
+        { name: 'visibilityHeight', desc: '滚动超过该高度后显示', type: 'number', default: '200' },
+        { name: 'right', desc: '距离右边缘', type: 'number', default: '40' },
+        { name: 'bottom', desc: '距离底边缘', type: 'number', default: '40' },
+      ],
+    },
+    {
+      title: 'Events',
+      rows: [{ name: 'click', desc: '点击按钮时触发', type: '(event: MouseEvent) => void' }],
+    },
+    {
+      title: 'Slots',
+      rows: [{ name: 'default', desc: '自定义按钮内容', type: 'slot' }],
     },
   ],
 }

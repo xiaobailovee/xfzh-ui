@@ -1,13 +1,13 @@
 <script setup lang="ts">
-import { XfDivider } from 'xfzh-ui-vue'
+import { XDivider } from 'xfzh-ui-vue'
 </script>
 
 <template>
   <div>
-    <span>溪蓝</span>
-    <xf-divider direction="vertical" />
-    <span>宣纸</span>
-    <xf-divider>溪浮札痕</xf-divider>
-    <xf-divider dashed content-position="left">虚线</xf-divider>
+    <span>段落</span>
+    <x-divider direction="vertical" />
+    <span>文本</span>
+    <x-divider>标题</x-divider>
+    <x-divider dashed content-position="left">左侧标题</x-divider>
   </div>
 </template>

@@ -2,15 +2,16 @@
   <article class="doc-prose">
     <h1>介绍</h1>
     <p>
-      <strong>溪浮札痕 UI</strong> 是 XF 的组件库。第一期交付 Vue 3 实现（<code>xfzh-ui-vue</code>）和这份自研文档站（<code>xfzh-ui-web</code>）。
-      设计 token 放在无框架的 <code>xfzh-theme</code> 里，图标在 <code>xfzh-icons</code>。
+      溪浮札痕 UI 是一套基于 Vue 3 的组件库，配套文档站为 <code>xfzh-ui-web</code>。
+      设计变量位于 <code>xfzh-theme</code>，图标位于 <code>xfzh-icons</code>，均与框架无关。
     </p>
-    <p>主题名是溪浮札痕 / xfzh，组件前缀是 <code>xf</code>，作者署名是 XF。这三件事不要混。</p>
+    <h2>命名</h2>
     <ul>
-      <li>标签：<code>&lt;xf-button&gt;</code></li>
-      <li>组件名：<code>XfButton</code></li>
+      <li>组件标签：<code>&lt;x-button&gt;</code></li>
+      <li>组件名：<code>XButton</code></li>
+      <li>样式类名：<code>.x-button</code></li>
       <li>CSS 变量：<code>--xf-color-primary</code></li>
     </ul>
-    <p>React 版会在以后以同样的前缀和同一套溪蓝变量出现，这一期不实现。</p>
+    <p>React 实现不在当前版本范围内。</p>
   </article>
 </template>

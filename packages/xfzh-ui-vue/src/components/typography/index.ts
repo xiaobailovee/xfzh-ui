@@ -1,5 +1,5 @@
-import XfTitle from './Title.vue'
-import XfText from './Text.vue'
-import XfParagraph from './Paragraph.vue'
+import XTitle from './Title.vue'
+import XText from './Text.vue'
+import XParagraph from './Paragraph.vue'
 
-export { XfTitle, XfText, XfParagraph }
+export { XTitle, XText, XParagraph }

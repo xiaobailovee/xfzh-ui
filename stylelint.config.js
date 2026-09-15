@@ -4,7 +4,7 @@ export default {
   ignoreFiles: ['**/dist/**', '**/node_modules/**'],
   rules: {
     'custom-property-pattern': '^xf-[a-z0-9-]+$',
-    'selector-class-pattern': '^(xf|is|doc)-[a-z0-9-]+$',
+    'selector-class-pattern': '^(x|is|doc)-[a-z0-9-]+$',
     'scss/at-rule-no-unknown': true,
     'no-descending-specificity': null,
     'color-function-notation': null,

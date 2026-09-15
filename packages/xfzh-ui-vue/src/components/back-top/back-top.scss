@@ -1,0 +1,52 @@
+@use 'xfzh-theme/mixins' as *;
+
+.x-back-top {
+  @include xf-reset-button;
+
+  position: fixed;
+  z-index: var(--xf-z-sticky);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--xf-color-border);
+  border-radius: var(--xf-radius-full);
+  background: var(--xf-color-bg-elevated);
+  color: var(--xf-color-text-secondary);
+  box-shadow: var(--xf-shadow-m);
+  transition:
+    background-color var(--xf-duration-fast) var(--xf-easing),
+    border-color var(--xf-duration-fast) var(--xf-easing),
+    color var(--xf-duration-fast) var(--xf-easing),
+    box-shadow var(--xf-duration-fast) var(--xf-easing);
+
+  &:hover {
+    border-color: var(--xf-color-primary);
+    background: var(--xf-color-primary-soft);
+    color: var(--xf-color-primary);
+  }
+
+  &:focus-visible {
+    @include xf-focus-ring;
+  }
+
+  &.is-contained {
+    position: absolute;
+  }
+}
+
+.x-back-top-enter-active,
+.x-back-top-leave-active {
+  transition:
+    opacity var(--xf-duration-normal) var(--xf-easing),
+    transform var(--xf-duration-normal) var(--xf-easing);
+}
+
+.x-back-top-enter-from,
+.x-back-top-leave-to {
+  opacity: 0;
+  transform: translateY(8px);
+}

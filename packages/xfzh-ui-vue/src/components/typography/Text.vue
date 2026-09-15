@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useNamespace } from '../../composables/useNamespace'
-import type { XfButtonType } from '../button/button'
+import type { XButtonType } from '../button/button'
 
-defineOptions({ name: 'XfText' })
+defineOptions({ name: 'XText' })
 
 const props = withDefaults(
   defineProps<{
-    type?: XfButtonType
+    type?: XButtonType
     size?: 's' | 'm' | 'l'
     strong?: boolean
     code?: boolean

@@ -1,18 +1,18 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, provide, watch } from 'vue'
-import { configKey, defaultConfig, type XfConfig } from '../../composables/useConfig'
+import { configKey, defaultConfig, type XConfig } from '../../composables/useConfig'
 import { applyTheme } from '../../composables/useTheme'
 
-defineOptions({ name: 'XfConfigProvider' })
+defineOptions({ name: 'XConfigProvider' })
 
-const props = withDefaults(defineProps<Partial<XfConfig>>(), {
+const props = withDefaults(defineProps<Partial<XConfig>>(), {
   prefix: defaultConfig.prefix,
   theme: defaultConfig.theme,
   size: defaultConfig.size,
   zIndex: defaultConfig.zIndex,
 })
 
-const config = computed<XfConfig>(() => ({
+const config = computed<XConfig>(() => ({
   prefix: props.prefix!,
   theme: props.theme!,
   size: props.size!,
@@ -44,7 +44,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="xf-config-provider">
+  <div class="x-config-provider">
     <slot />
   </div>
 </template>

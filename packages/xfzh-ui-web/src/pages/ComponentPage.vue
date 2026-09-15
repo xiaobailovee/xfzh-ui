@@ -31,12 +31,12 @@ const currentApis = computed(() => (item.value ? apis[item.value.name] ?? [] : [
     </template>
 
     <div v-else class="doc-empty">
-      <p>这一页还在规划里。侧栏会一直留着它，避免目录说有、打开却是 404。</p>
-      <p>标签名预定为 <code>&lt;xf-{{ item.name }}&gt;</code>，组件名 <code>Xf{{ item.title }}</code>。</p>
+      <p>该组件尚未实现。目录中保留此项，避免出现无效链接。</p>
+      <p>预定标签 <code>&lt;x-{{ item.name }}&gt;</code>，组件名 <code>X{{ item.title }}</code>。</p>
     </div>
   </article>
   <article v-else class="doc-prose">
     <h1>未找到组件</h1>
-    <p>目录里没有这一项。</p>
+    <p>目录中没有该组件。</p>
   </article>
 </template>

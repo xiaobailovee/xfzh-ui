@@ -3,7 +3,8 @@
 溪蓝 × 宣纸。XF 的 Vue 3 组件库与自研文档站。
 
 - 主题名：**溪浮札痕 / xfzh**
-- 组件前缀：**xf**（`<xf-button>` / `XfButton` / `--xf-color-primary`）
+- 组件前缀：**x**（`<x-button>` / `XButton` / `.x-button`）
+- CSS 变量：**`--xf-*`**（主题 token，跟包名 xfzh 走）
 - 作者：**XF**
 
 当前只在本仓库本地使用，不发 npm。
@@ -38,7 +39,7 @@ createApp(App).use(XfzhUI).mount('#app')
 ```
 
 ```vue
-<xf-button type="primary">溪蓝</xf-button>
+<x-button type="primary">主要按钮</x-button>
 ```
 
-第一期已实现：ConfigProvider、Button、Icon、Link、Typography、Divider、Space、Alert、Tooltip、Message。其余组件在文档目录里标为「规划中」。
+第一期已实现：ConfigProvider、Button、Icon、Link、Typography、Divider、Space、Alert、Tooltip、Message、BackTop。其余组件在文档目录里标为「规划中」。

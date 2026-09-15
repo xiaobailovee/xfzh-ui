@@ -1,13 +1,34 @@
 <script setup lang="ts">
-import { XfIcon, XfSpace } from 'xfzh-ui-vue'
-import { iconNames } from 'xfzh-icons'
+import { XIcon, XTooltip, message } from 'xfzh-ui-vue'
+import { iconGroups } from 'xfzh-icons'
+import { tocId } from '../../outline'
+
+async function copyName(name: string) {
+  await navigator.clipboard.writeText(name)
+  message.success(`已复制 ${name}`)
+}
 </script>
 
 <template>
-  <xf-space wrap :size="16">
-    <xf-space v-for="name in iconNames" :key="name" direction="vertical" align="center" :size="6">
-      <xf-icon :name="name" :size="22" />
-      <span style="font-size: 12px; color: var(--xf-color-text-tertiary)">{{ name }}</span>
-    </xf-space>
-  </xf-space>
+  <div class="doc-icon-groups">
+    <section
+      v-for="group in iconGroups"
+      :id="tocId(`icon-${group.group}`)"
+      :key="group.group"
+      class="doc-icon-group"
+      data-doc-toc
+      :data-toc-title="group.group"
+      data-toc-level="3"
+    >
+      <h4>{{ group.group }} · {{ group.names.length }}</h4>
+      <div class="doc-icon-grid">
+        <x-tooltip v-for="name in group.names" :key="name" :content="name">
+          <button type="button" class="doc-icon-cell" @click="copyName(name)">
+            <x-icon :name="name" :size="22" />
+            <span>{{ name }}</span>
+          </button>
+        </x-tooltip>
+      </div>
+    </section>
+  </div>
 </template>

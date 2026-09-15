@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import { getIcon } from 'xfzh-icons'
 import { useNamespace } from '../../composables/useNamespace'
 
-defineOptions({ name: 'XfIcon' })
+defineOptions({ name: 'XIcon' })
 
 const props = withDefaults(
   defineProps<{
@@ -33,11 +33,18 @@ const px = computed(() => (typeof props.size === 'number' ? `${props.size}px` : 
       :viewBox="def.viewBox"
       fill="none"
       stroke="currentColor"
-      stroke-width="1.75"
+      stroke-width="2"
       stroke-linecap="round"
       stroke-linejoin="round"
     >
-      <path v-for="(d, i) in def.paths" :key="i" :d="d" />
+      <template v-for="(node, i) in def.nodes" :key="i">
+        <path v-if="node.tag === 'path'" v-bind="node.attrs" />
+        <circle v-else-if="node.tag === 'circle'" v-bind="node.attrs" />
+        <rect v-else-if="node.tag === 'rect'" v-bind="node.attrs" />
+        <line v-else-if="node.tag === 'line'" v-bind="node.attrs" />
+        <polyline v-else-if="node.tag === 'polyline'" v-bind="node.attrs" />
+        <polygon v-else-if="node.tag === 'polygon'" v-bind="node.attrs" />
+      </template>
     </svg>
   </i>
 </template>

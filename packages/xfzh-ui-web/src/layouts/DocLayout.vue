@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { useRoute } from 'vue-router'
-import { XfIcon } from 'xfzh-ui-vue'
+import { XBackTop, XIcon } from 'xfzh-ui-vue'
 import { catalogByGroup, guideLinks, progress } from '../catalog'
 import { useDocTheme } from '../theme'
 import DocSearch from '../components/DocSearch.vue'
+import DocToc from '../components/DocToc.vue'
 
 const route = useRoute()
 const { resolved, toggle } = useDocTheme()
@@ -21,7 +22,7 @@ function resetScroll() {
   <div class="doc-shell">
     <header class="doc-top">
       <button class="doc-top__menu" type="button" aria-label="菜单" @click="open = !open">
-        <xf-icon name="menu" />
+        <x-icon name="menu" />
       </button>
       <router-link to="/" class="doc-brand">
         <span class="doc-brand__mark">溪</span>
@@ -39,7 +40,7 @@ function resetScroll() {
       <div class="doc-top__right">
         <span class="doc-progress">{{ stats.done }}/{{ stats.total }}</span>
         <button class="doc-theme" type="button" :aria-label="resolved === 'dark' ? '切换亮色' : '切换暗色'" @click="toggle">
-          <xf-icon :name="resolved === 'dark' ? 'sun' : 'moon'" />
+          <x-icon :name="resolved === 'dark' ? 'sun' : 'moon'" />
         </button>
       </div>
     </header>
@@ -81,11 +82,13 @@ function resetScroll() {
           <transition name="doc-page" mode="out-in" @after-leave="resetScroll">
             <div :key="viewRoute.path" class="doc-page">
               <component :is="Component" />
+              <DocToc />
             </div>
           </transition>
         </router-view>
         <footer class="doc-foot">溪浮札痕 UI · 溪蓝主题 · XF</footer>
       </main>
     </div>
+    <x-back-top />
   </div>
 </template>

@@ -1,4 +1,4 @@
-import XfLink from './Link.vue'
+import XLink from './Link.vue'
 
-export { XfLink }
-export default XfLink
+export { XLink }
+export default XLink

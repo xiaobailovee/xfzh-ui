@@ -2,7 +2,7 @@
 import { Comment, Fragment, Text, computed, useSlots, type Slot, type VNode } from 'vue'
 import { useNamespace } from '../../composables/useNamespace'
 
-defineOptions({ name: 'XfSpace' })
+defineOptions({ name: 'XSpace' })
 
 const props = withDefaults(
   defineProps<{

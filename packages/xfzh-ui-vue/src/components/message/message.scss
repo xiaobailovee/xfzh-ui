@@ -1,13 +1,20 @@
-.xf-message {
+.x-message {
   position: fixed;
   top: 24px;
-  left: 50%;
+  right: 0;
+  left: 0;
   z-index: var(--xf-z-message);
   display: flex;
-  flex-direction: column;
-  gap: var(--xf-space-2);
-  transform: translateX(-50%);
+  justify-content: center;
   pointer-events: none;
+
+  &__list {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--xf-space-2);
+  }
 
   &__item {
     display: inline-flex;
@@ -15,7 +22,7 @@
     gap: var(--xf-space-2);
     min-width: 220px;
     max-width: 420px;
-    padding: 10px 12px;
+    padding: 10px 14px;
     border: 1px solid var(--xf-color-border);
     border-radius: var(--xf-radius-m);
     background: var(--xf-color-bg-elevated);
@@ -23,6 +30,12 @@
     box-shadow: var(--xf-shadow-m);
     pointer-events: auto;
     font-size: var(--xf-font-size-m);
+  }
+
+  &__content {
+    flex: 1 1 auto;
+    min-width: 0;
+    line-height: 1.5;
   }
 
   &__item--success {
@@ -43,24 +56,40 @@
 
   &__close {
     appearance: none;
-    margin-left: auto;
+    flex-shrink: 0;
+    margin-left: 4px;
     border: 0;
     background: none;
     color: var(--xf-color-text-tertiary);
     cursor: pointer;
     padding: 2px;
+
+    &:hover {
+      color: var(--xf-color-text-secondary);
+    }
   }
 }
 
-.xf-message-enter-active,
-.xf-message-leave-active {
+.x-message-enter-active,
+.x-message-leave-active,
+.x-message-move {
   transition:
-    opacity var(--xf-duration-normal) var(--xf-easing),
-    transform var(--xf-duration-normal) var(--xf-easing);
+    opacity var(--xf-duration-slow) var(--xf-easing),
+    transform var(--xf-duration-slow) var(--xf-easing);
 }
 
-.xf-message-enter-from,
-.xf-message-leave-to {
+.x-message-leave-active {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+}
+
+.x-message-enter-from {
   opacity: 0;
-  transform: translateY(-8px);
+  transform: translateY(-16px) scale(0.96);
+}
+
+.x-message-leave-to {
+  opacity: 0;
+  transform: translateY(-8px) scale(0.96);
 }

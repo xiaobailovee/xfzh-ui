@@ -1,4 +1,4 @@
-export type { XfConfig, XfSize, XfThemeMode } from '../composables/useConfig'
-export type { XfButtonProps, XfButtonType } from '../components/button/button'
-export type { XfAlertType } from '../components/alert/alert'
-export type { XfMessageType } from '../components/message/message'
+export type { XConfig, XSize, XThemeMode } from '../composables/useConfig'
+export type { XButtonProps, XButtonType } from '../components/button/button'
+export type { XAlertType } from '../components/alert/alert'
+export type { XMessageType } from '../components/message/message'

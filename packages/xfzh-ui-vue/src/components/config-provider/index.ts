@@ -1,4 +1,4 @@
-import XfConfigProvider from './ConfigProvider.vue'
+import XConfigProvider from './ConfigProvider.vue'
 
-export { XfConfigProvider }
-export default XfConfigProvider
+export { XConfigProvider }
+export default XConfigProvider

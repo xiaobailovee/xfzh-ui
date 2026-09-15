@@ -1,10 +1,10 @@
-import type { XfSize } from '../../composables/useConfig'
+import type { XSize } from '../../composables/useConfig'
 
-export type XfButtonType = 'default' | 'primary' | 'success' | 'warning' | 'danger' | 'info'
+export type XButtonType = 'default' | 'primary' | 'success' | 'warning' | 'danger' | 'info'
 
-export interface XfButtonProps {
-  type?: XfButtonType
-  size?: XfSize
+export interface XButtonProps {
+  type?: XButtonType
+  size?: XSize
   nativeType?: 'button' | 'submit' | 'reset'
   plain?: boolean
   text?: boolean

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { ApiSection } from '../apis'
+import { tocId } from '../outline'
 
 defineProps<{
   sections: ApiSection[]
@@ -7,7 +8,15 @@ defineProps<{
 </script>
 
 <template>
-  <section v-for="section in sections" :key="section.title" class="doc-api">
+  <section
+    v-for="section in sections"
+    :id="tocId(`api-${section.title}`)"
+    :key="section.title"
+    class="doc-api"
+    data-doc-toc
+    :data-toc-title="section.title"
+    data-toc-level="2"
+  >
     <h3>{{ section.title }}</h3>
     <div class="doc-api__wrap">
       <table>

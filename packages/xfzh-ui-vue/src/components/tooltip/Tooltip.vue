@@ -3,7 +3,7 @@ import { computed, nextTick, onBeforeUnmount, ref } from 'vue'
 import { useNamespace } from '../../composables/useNamespace'
 import { useZIndex } from '../../composables/useZIndex'
 
-defineOptions({ name: 'XfTooltip' })
+defineOptions({ name: 'XTooltip' })
 
 const props = withDefaults(
   defineProps<{

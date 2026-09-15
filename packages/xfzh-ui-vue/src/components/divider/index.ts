@@ -1,4 +1,4 @@
-import XfDivider from './Divider.vue'
+import XDivider from './Divider.vue'
 
-export { XfDivider }
-export default XfDivider
+export { XDivider }
+export default XDivider

@@ -1,12 +1,23 @@
 <template>
   <article class="doc-prose">
     <h1>组件约定</h1>
+    <h2>命名</h2>
     <ul>
-      <li>组件名 <code>Xf*</code>，标签 <code>xf-*</code>，BEM 类名 <code>.xf-block__el--mod</code>。</li>
-      <li>尺寸三档：<code>sm</code> / <code>md</code> / <code>lg</code>，默认跟 ConfigProvider。</li>
-      <li>状态色：主色溪蓝、成功浮萍、警告萱草、危险朱砂、信息花青。</li>
-      <li>每个组件一个目录：<code>Button.vue</code> + <code>button.ts</code> + <code>button.scss</code> + <code>index.ts</code>。</li>
-      <li>未实现的组件在文档里标「规划中」，不要假装能用。</li>
+      <li>组件名 <code>X*</code>，标签 <code>x-*</code>，BEM 类名 <code>.x-block__el--mod</code>。</li>
+      <li>CSS 变量使用 <code>--xf-*</code>，与组件前缀 <code>x</code> 分开。</li>
     </ul>
+    <h2>尺寸</h2>
+    <p>控件尺寸为 <code>sm</code> / <code>md</code> / <code>lg</code> 三档，未传入时跟随 <code>ConfigProvider</code>。</p>
+    <h2>语义色</h2>
+    <ul>
+      <li>主色：<code>--xf-color-primary</code>（溪蓝）</li>
+      <li>成功：<code>--xf-color-success</code>（浮萍）</li>
+      <li>警告：<code>--xf-color-warning</code>（萱草）</li>
+      <li>危险：<code>--xf-color-danger</code>（朱砂），仅用于危险操作，不用作默认按钮</li>
+      <li>信息：<code>--xf-color-info</code>（花青）</li>
+    </ul>
+    <h2>目录</h2>
+    <p>每个组件独立目录：<code>Button.vue</code>、<code>button.ts</code>、<code>button.scss</code>、<code>index.ts</code>。</p>
+    <p>未实现的组件在文档中标记为「规划中」，并保留目录占位。</p>
   </article>
 </template>

@@ -1,11 +1,14 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { XfIcon } from 'xfzh-ui-vue'
+import { computed, ref } from 'vue'
+import { XIcon } from 'xfzh-ui-vue'
+import { tocId } from '../outline'
 
 const props = defineProps<{
   title: string
   source: string
 }>()
+
+const anchor = computed(() => tocId(props.title))
 
 const open = ref(false)
 const copied = ref(false)
@@ -20,16 +23,22 @@ async function copy() {
 </script>
 
 <template>
-  <section class="doc-demo">
+  <section
+    :id="anchor"
+    class="doc-demo"
+    data-doc-toc
+    :data-toc-title="title"
+    data-toc-level="2"
+  >
     <header class="doc-demo__head">
       <h3>{{ title }}</h3>
       <div class="doc-demo__actions">
         <button type="button" @click="copy">
-          <xf-icon :name="copied ? 'check' : 'copy'" :size="14" />
+          <x-icon :name="copied ? 'check' : 'copy'" :size="14" />
           {{ copied ? '已复制' : '复制' }}
         </button>
         <button type="button" @click="open = !open">
-          <xf-icon name="code" :size="14" />
+          <x-icon name="code" :size="14" />
           {{ open ? '收起' : '源码' }}
         </button>
       </div>
