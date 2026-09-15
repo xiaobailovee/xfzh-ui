@@ -1,4 +1,4 @@
-import XSpace from './Space.vue'
+import XfSpace from './Space.vue'
 
-export { XSpace }
-export default XSpace
+export { XfSpace }
+export default XfSpace

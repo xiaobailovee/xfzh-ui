@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { useNamespace } from '../../composables/useNamespace'
-import XIcon from '../icon/Icon.vue'
-import type { XMessageItem } from './message'
+import XfIcon from '../icon/Icon.vue'
+import type { XfMessageItem } from './message'
 
-defineOptions({ name: 'XMessageHost' })
+defineOptions({ name: 'XfMessageHost' })
 
 defineProps<{
-  messages: XMessageItem[]
+  messages: XfMessageItem[]
 }>()
 
 const emit = defineEmits<{
@@ -15,7 +15,7 @@ const emit = defineEmits<{
 
 const ns = useNamespace('message')
 
-function iconName(item: XMessageItem) {
+function iconName(item: XfMessageItem) {
   if (item.icon) return item.icon
   if (item.type === 'success') return 'success'
   if (item.type === 'warning') return 'warning'
@@ -34,7 +34,7 @@ function iconName(item: XMessageItem) {
         :style="item.color ? { color: item.color } : undefined"
         role="status"
       >
-        <x-icon :name="iconName(item)" :size="16" />
+        <xf-icon :name="iconName(item)" :size="16" />
         <span :class="ns.e('content')">{{ item.content }}</span>
         <button
           v-if="item.closable"
@@ -43,7 +43,7 @@ function iconName(item: XMessageItem) {
           aria-label="关闭"
           @click="emit('close', item.id)"
         >
-          <x-icon name="close" :size="12" />
+          <xf-icon name="close" :size="12" />
         </button>
       </div>
     </TransitionGroup>

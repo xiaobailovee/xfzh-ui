@@ -33,6 +33,40 @@ import BackTopBasic from './examples/backtop/Basic.vue'
 import backTopBasicSrc from './examples/backtop/Basic.vue?raw'
 import BackTopCustom from './examples/backtop/Custom.vue'
 import backTopCustomSrc from './examples/backtop/Custom.vue?raw'
+import PaginationBasic from './examples/pagination/Basic.vue'
+import paginationBasicSrc from './examples/pagination/Basic.vue?raw'
+import PaginationSizes from './examples/pagination/Sizes.vue'
+import paginationSizesSrc from './examples/pagination/Sizes.vue?raw'
+import PaginationMore from './examples/pagination/More.vue'
+import paginationMoreSrc from './examples/pagination/More.vue?raw'
+import TableBasic from './examples/table/Basic.vue'
+import tableBasicSrc from './examples/table/Basic.vue?raw'
+import TableAlign from './examples/table/Align.vue'
+import tableAlignSrc from './examples/table/Align.vue?raw'
+import TableSelection from './examples/table/Selection.vue'
+import tableSelectionSrc from './examples/table/Selection.vue?raw'
+import TableBorder from './examples/table/Border.vue'
+import tableBorderSrc from './examples/table/Border.vue?raw'
+import TableSort from './examples/table/Sort.vue'
+import tableSortSrc from './examples/table/Sort.vue?raw'
+import TableFilter from './examples/table/Filter.vue'
+import tableFilterSrc from './examples/table/Filter.vue?raw'
+import TableFixed from './examples/table/Fixed.vue'
+import tableFixedSrc from './examples/table/Fixed.vue?raw'
+import TableExpand from './examples/table/Expand.vue'
+import tableExpandSrc from './examples/table/Expand.vue?raw'
+import TableTree from './examples/table/Tree.vue'
+import tableTreeSrc from './examples/table/Tree.vue?raw'
+import TableVirtual from './examples/table/Virtual.vue'
+import tableVirtualSrc from './examples/table/Virtual.vue?raw'
+import TableRadio from './examples/table/Radio.vue'
+import tableRadioSrc from './examples/table/Radio.vue?raw'
+import TableGroup from './examples/table/Group.vue'
+import tableGroupSrc from './examples/table/Group.vue?raw'
+import TableSpan from './examples/table/Span.vue'
+import tableSpanSrc from './examples/table/Span.vue?raw'
+import TableSummary from './examples/table/Summary.vue'
+import tableSummarySrc from './examples/table/Summary.vue?raw'
 
 export interface DemoEntry {
   title: string
@@ -63,5 +97,26 @@ export const demos: Record<string, DemoEntry[]> = {
   backtop: [
     { title: '基础用法', component: BackTopBasic, source: backTopBasicSrc },
     { title: '自定义内容', component: BackTopCustom, source: backTopCustomSrc },
+  ],
+  pagination: [
+    { title: '基础用法', component: PaginationBasic, source: paginationBasicSrc },
+    { title: '每页条数档位', component: PaginationSizes, source: paginationSizesSrc },
+    { title: '跳转与简洁', component: PaginationMore, source: paginationMoreSrc },
+  ],
+  table: [
+    { title: '基础用法', component: TableBasic, source: tableBasicSrc },
+    { title: '对齐方式', component: TableAlign, source: tableAlignSrc },
+    { title: '勾选与固定操作列', component: TableSelection, source: tableSelectionSrc },
+    { title: '单选', component: TableRadio, source: tableRadioSrc },
+    { title: '边框与斑马纹', component: TableBorder, source: tableBorderSrc },
+    { title: '排序', component: TableSort, source: tableSortSrc },
+    { title: '筛选', component: TableFilter, source: tableFilterSrc },
+    { title: '固定表头与列', component: TableFixed, source: tableFixedSrc },
+    { title: '表头分组', component: TableGroup, source: tableGroupSrc },
+    { title: '展开行', component: TableExpand, source: tableExpandSrc },
+    { title: '树形数据', component: TableTree, source: tableTreeSrc },
+    { title: '合并单元格', component: TableSpan, source: tableSpanSrc },
+    { title: '虚拟滚动', component: TableVirtual, source: tableVirtualSrc },
+    { title: '合计与分页', component: TableSummary, source: tableSummarySrc },
   ],
 }

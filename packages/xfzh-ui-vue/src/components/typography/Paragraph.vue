@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import { useNamespace } from '../../composables/useNamespace'
 
-defineOptions({ name: 'XParagraph' })
+defineOptions({ name: 'XfParagraph' })
 
 const props = defineProps<{
   ellipsis?: boolean

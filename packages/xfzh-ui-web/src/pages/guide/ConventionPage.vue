@@ -3,8 +3,8 @@
     <h1>组件约定</h1>
     <h2>命名</h2>
     <ul>
-      <li>组件名 <code>X*</code>，标签 <code>x-*</code>，BEM 类名 <code>.x-block__el--mod</code>。</li>
-      <li>CSS 变量使用 <code>--xf-*</code>，与组件前缀 <code>x</code> 分开。</li>
+      <li>组件前缀 <code>xf</code>：组件名 <code>Xf*</code>，标签 <code>xf-*</code>，BEM 类名 <code>.xf-block__el--mod</code>。</li>
+      <li>CSS 变量同样使用 <code>--xf-*</code>。</li>
     </ul>
     <h2>尺寸</h2>
     <p>控件尺寸为 <code>sm</code> / <code>md</code> / <code>lg</code> 三档，未传入时跟随 <code>ConfigProvider</code>。</p>

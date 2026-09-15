@@ -1,33 +1,37 @@
 import type { App, Plugin } from 'vue'
-import { XConfigProvider } from './components/config-provider'
-import { XButton } from './components/button'
-import { XIcon } from './components/icon'
-import { XLink } from './components/link'
-import { XTitle, XText, XParagraph } from './components/typography'
-import { XDivider } from './components/divider'
-import { XSpace } from './components/space'
-import { XAlert } from './components/alert'
-import { XTooltip } from './components/tooltip'
-import { XBackTop } from './components/back-top'
-import { message } from './components/message'
+import { XfConfigProvider } from './components/config-provider'
+import { XfButton } from './components/button'
+import { XfIcon } from './components/icon'
+import { XfLink } from './components/link'
+import { XfTitle, XfText, XfParagraph } from './components/typography'
+import { XfDivider } from './components/divider'
+import { XfSpace } from './components/space'
+import { XfAlert } from './components/alert'
+import { XfTooltip } from './components/tooltip'
+import { XfBackTop } from './components/back-top'
+import { XfPagination } from './components/pagination'
+import { XfTable } from './components/table'
+import { message, XfMessage } from './components/message'
 
 import 'xfzh-theme/variables.css'
 import 'xfzh-theme/scrollbar.css'
 import './styles/index.scss'
 
 const components = [
-  XConfigProvider,
-  XButton,
-  XIcon,
-  XLink,
-  XTitle,
-  XText,
-  XParagraph,
-  XDivider,
-  XSpace,
-  XAlert,
-  XTooltip,
-  XBackTop,
+  XfConfigProvider,
+  XfButton,
+  XfIcon,
+  XfLink,
+  XfTitle,
+  XfText,
+  XfParagraph,
+  XfDivider,
+  XfSpace,
+  XfAlert,
+  XfTooltip,
+  XfBackTop,
+  XfPagination,
+  XfTable,
 ]
 
 export const XfzhUI: Plugin = {
@@ -40,28 +44,44 @@ export const XfzhUI: Plugin = {
 }
 
 export {
-  XConfigProvider,
-  XButton,
-  XIcon,
-  XLink,
-  XTitle,
-  XText,
-  XParagraph,
-  XDivider,
-  XSpace,
-  XAlert,
-  XTooltip,
-  XBackTop,
+  XfConfigProvider,
+  XfButton,
+  XfIcon,
+  XfLink,
+  XfTitle,
+  XfText,
+  XfParagraph,
+  XfDivider,
+  XfSpace,
+  XfAlert,
+  XfTooltip,
+  XfBackTop,
+  XfPagination,
+  XfTable,
   message,
+  XfMessage,
 }
 
 export default XfzhUI
 
-export type { XConfig, XSize, XThemeMode } from './composables/useConfig'
-export type { XButtonProps, XButtonType } from './components/button/button'
-export type { XAlertType } from './components/alert/alert'
-export type { XMessageOptions, XMessageType } from './components/message/message'
-export type { XBackTopProps } from './components/back-top/back-top'
+export type { XfConfig, XfSize, XfThemeMode } from './composables/useConfig'
+export type { XfButtonProps, XfButtonType } from './components/button/button'
+export type { XfAlertType } from './components/alert/alert'
+export type { XfMessageOptions, XfMessageType } from './components/message/message'
+export type { XfBackTopProps } from './components/back-top/back-top'
+export type { XfPaginationProps } from './components/pagination/pagination'
+export type {
+  XfTableAction,
+  XfTableAlign,
+  XfTableColumn,
+  XfTableFilterOption,
+  XfTableKey,
+  XfTablePagination,
+  XfTableProps,
+  XfTableRow,
+  XfTableSortOrder,
+  XfTableSortState,
+} from './components/table/table'
 export { useConfig } from './composables/useConfig'
 export { useNamespace } from './composables/useNamespace'
 export { useZIndex } from './composables/useZIndex'

@@ -1,7 +1,7 @@
-export type XMessageType = 'success' | 'warning' | 'danger' | 'info'
+export type XfMessageType = 'success' | 'warning' | 'danger' | 'info'
 
-export interface XMessageOptions {
-  type?: XMessageType
+export interface XfMessageOptions {
+  type?: XfMessageType
   content: string
   /** 自动关闭毫秒数，0 表示不自动关闭 */
   duration?: number
@@ -13,9 +13,9 @@ export interface XMessageOptions {
   color?: string
 }
 
-export interface XMessageItem extends XMessageOptions {
+export interface XfMessageItem extends XfMessageOptions {
   id: number
-  type: XMessageType
+  type: XfMessageType
   duration: number
   closable: boolean
 }

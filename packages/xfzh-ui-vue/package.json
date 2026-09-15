@@ -10,7 +10,9 @@
   "types": "./src/index.ts",
   "exports": {
     ".": "./src/index.ts",
-    "./style.css": "./src/styles/index.scss"
+    "./resolver": "./src/resolver.ts",
+    "./style.css": "./src/styles/index.scss",
+    "./components/*": "./src/components/*/index.ts"
   },
   "files": [
     "src",

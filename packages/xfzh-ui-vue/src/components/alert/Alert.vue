@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useNamespace } from '../../composables/useNamespace'
-import XIcon from '../icon/Icon.vue'
-import type { XAlertType } from './alert'
+import XfIcon from '../icon/Icon.vue'
+import type { XfAlertType } from './alert'
 
-defineOptions({ name: 'XAlert' })
+defineOptions({ name: 'XfAlert' })
 
 const props = withDefaults(
   defineProps<{
-    type?: XAlertType
+    type?: XfAlertType
     title?: string
     closable?: boolean
     banner?: boolean
@@ -45,7 +45,7 @@ function onClose(event: MouseEvent) {
     :class="[ns.b(), ns.m(type), ns.is('banner', banner)]"
     role="alert"
   >
-    <x-icon :class="ns.e('icon')" :name="iconName" :size="18" />
+    <xf-icon :class="ns.e('icon')" :name="iconName" :size="18" />
     <div :class="ns.e('body')">
       <div v-if="title || $slots.title" :class="ns.e('title')">
         <slot name="title">{{ title }}</slot>
@@ -61,7 +61,7 @@ function onClose(event: MouseEvent) {
       aria-label="关闭"
       @click="onClose"
     >
-      <x-icon name="close" :size="14" />
+      <xf-icon name="close" :size="14" />
     </button>
   </div>
 </template>

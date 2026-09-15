@@ -2,7 +2,7 @@
 import { computed, useSlots } from 'vue'
 import { useNamespace } from '../../composables/useNamespace'
 
-defineOptions({ name: 'XDivider' })
+defineOptions({ name: 'XfDivider' })
 
 const props = withDefaults(
   defineProps<{

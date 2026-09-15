@@ -365,7 +365,8 @@ a {
   }
 }
 
-[data-doc-toc] {
+[data-doc-toc],
+.doc-prose :is(h1, h2, h3)[id] {
   scroll-margin-top: 76px;
 }
 
@@ -605,7 +606,7 @@ a {
   grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
   gap: 4px;
 
-  > .x-tooltip {
+  > .xf-tooltip {
     display: block;
     width: 100%;
     min-width: 0;

@@ -1,0 +1,91 @@
+@use 'xfzh-theme/mixins' as *;
+
+.xf-pagination {
+  --xf-pagination-height: 28px;
+
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: var(--xf-color-text-secondary);
+  font-size: var(--xf-font-size-s);
+
+  &--sm {
+    --xf-pagination-height: 24px;
+  }
+
+  &--lg {
+    --xf-pagination-height: 32px;
+    font-size: var(--xf-font-size-m);
+  }
+
+  button {
+    @include xf-reset-button;
+
+    min-width: var(--xf-pagination-height);
+    height: var(--xf-pagination-height);
+    padding: 0 6px;
+    border: 1px solid transparent;
+    border-radius: var(--xf-radius-s);
+
+    &:hover:not(:disabled) {
+      color: var(--xf-color-primary);
+    }
+
+    &.is-active {
+      border-color: var(--xf-color-primary);
+      color: var(--xf-color-primary);
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.4;
+    }
+
+    &:focus-visible {
+      @include xf-focus-ring;
+    }
+  }
+
+  &__size,
+  &__jumper-input {
+    height: var(--xf-pagination-height);
+    padding: 0 8px;
+    border: 1px solid var(--xf-color-border);
+    border-radius: var(--xf-radius-s);
+    background: var(--xf-color-bg-elevated);
+    color: inherit;
+    font: inherit;
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.4;
+    }
+
+    &:focus-visible {
+      @include xf-focus-ring;
+    }
+  }
+
+  &__size {
+    min-width: 108px;
+  }
+
+  &__jumper-input {
+    width: 52px;
+    padding: 0 4px;
+    text-align: center;
+  }
+
+  &__ellipsis,
+  &__simple,
+  &__jumper {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  &__ellipsis {
+    padding: 0 4px;
+  }
+}

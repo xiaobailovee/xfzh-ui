@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useRouter } from 'vue-router'
-import { XButton, XSpace } from 'xfzh-ui-vue'
+import { XfButton, XfSpace } from 'xfzh-ui-vue'
 import { progress } from '../catalog'
 
 const router = useRouter()
@@ -14,10 +14,10 @@ const stats = progress()
     <p class="doc-lead">
       基于 Vue 3 的组件库。设计 token 与框架解耦，可在后续 React 实现中复用。
     </p>
-    <x-space>
-      <x-button type="primary" size="lg" @click="router.push('/guide/install')">开始使用</x-button>
-      <x-button size="lg" @click="router.push('/components/button')">浏览组件</x-button>
-    </x-space>
+    <xf-space>
+      <xf-button type="primary" size="lg" @click="router.push('/guide/install')">开始使用</xf-button>
+      <xf-button size="lg" @click="router.push('/components/button')">浏览组件</xf-button>
+    </xf-space>
     <ul class="doc-home__facts">
       <li>
         <strong>{{ stats.done }}</strong>

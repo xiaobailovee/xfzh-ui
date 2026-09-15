@@ -1,6 +1,6 @@
 @use 'xfzh-theme/mixins' as *;
 
-.x-back-top {
+.xf-back-top {
   @include xf-reset-button;
 
   position: fixed;
@@ -38,15 +38,15 @@
   }
 }
 
-.x-back-top-enter-active,
-.x-back-top-leave-active {
+.xf-back-top-enter-active,
+.xf-back-top-leave-active {
   transition:
     opacity var(--xf-duration-normal) var(--xf-easing),
     transform var(--xf-duration-normal) var(--xf-easing);
 }
 
-.x-back-top-enter-from,
-.x-back-top-leave-to {
+.xf-back-top-enter-from,
+.xf-back-top-leave-to {
   opacity: 0;
   transform: translateY(8px);
 }

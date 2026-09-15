@@ -1,4 +1,4 @@
-import XIcon from './Icon.vue'
+import XfIcon from './Icon.vue'
 
-export { XIcon }
-export default XIcon
+export { XfIcon }
+export default XfIcon

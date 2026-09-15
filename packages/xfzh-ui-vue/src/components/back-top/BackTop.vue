@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useNamespace } from '../../composables/useNamespace'
-import XIcon from '../icon/Icon.vue'
-import type { XBackTopProps } from './back-top'
+import XfIcon from '../icon/Icon.vue'
+import type { XfBackTopProps } from './back-top'
 
-defineOptions({ name: 'XBackTop' })
+defineOptions({ name: 'XfBackTop' })
 
-const props = withDefaults(defineProps<XBackTopProps>(), {
+const props = withDefaults(defineProps<XfBackTopProps>(), {
   visibilityHeight: 200,
   right: 40,
   bottom: 40,
@@ -85,7 +85,7 @@ onBeforeUnmount(unbind)
       @click="onClick"
     >
       <slot>
-        <x-icon name="chevron-up" :size="18" />
+        <xf-icon name="chevron-up" :size="18" />
       </slot>
     </button>
   </Transition>

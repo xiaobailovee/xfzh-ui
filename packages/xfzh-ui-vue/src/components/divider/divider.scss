@@ -1,4 +1,4 @@
-.x-divider {
+.xf-divider {
   &--horizontal {
     display: flex;
     align-items: center;
@@ -26,11 +26,11 @@
       display: none;
     }
 
-    &.x-divider--left::before {
+    &.xf-divider--left::before {
       flex: 0.15;
     }
 
-    &.x-divider--right::after {
+    &.xf-divider--right::after {
       flex: 0.15;
     }
   }

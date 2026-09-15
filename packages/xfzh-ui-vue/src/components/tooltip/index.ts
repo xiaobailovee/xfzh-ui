@@ -1,4 +1,4 @@
-import XTooltip from './Tooltip.vue'
+import XfTooltip from './Tooltip.vue'
 
-export { XTooltip }
-export default XTooltip
+export { XfTooltip }
+export default XfTooltip

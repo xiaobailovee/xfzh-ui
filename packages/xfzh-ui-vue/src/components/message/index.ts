@@ -1,8 +1,8 @@
 import { createApp, h, reactive } from 'vue'
 import MessageHost from './MessageHost.vue'
-import type { XMessageItem, XMessageOptions, XMessageType } from './message'
+import type { XfMessageItem, XfMessageOptions, XfMessageType } from './message'
 
-const state = reactive({ list: [] as XMessageItem[] })
+const state = reactive({ list: [] as XfMessageItem[] })
 const timers = new Map<number, number>()
 let seed = 0
 let mounted = false
@@ -37,12 +37,12 @@ function close(id: number) {
   if (index >= 0) state.list.splice(index, 1)
 }
 
-function open(options: XMessageOptions | string) {
+function open(options: XfMessageOptions | string) {
   mountHost()
   const opts = typeof options === 'string' ? { content: options } : options
   const duration = opts.duration ?? 3000
   const id = ++seed
-  const item: XMessageItem = {
+  const item: XfMessageItem = {
     id,
     type: opts.type ?? 'info',
     content: opts.content,
@@ -61,8 +61,8 @@ function open(options: XMessageOptions | string) {
   return id
 }
 
-function typed(type: XMessageType) {
-  return (content: string | Omit<XMessageOptions, 'type'>, duration?: number) => {
+function typed(type: XfMessageType) {
+  return (content: string | Omit<XfMessageOptions, 'type'>, duration?: number) => {
     if (typeof content === 'string') {
       return open(duration === undefined ? { type, content } : { type, content, duration })
     }
@@ -83,4 +83,6 @@ export const message = {
   },
 }
 
-export type { XMessageOptions, XMessageType }
+export const XfMessage = message
+
+export type { XfMessageOptions, XfMessageType }

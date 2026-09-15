@@ -12,14 +12,67 @@ export function tocId(raw: string) {
     .replace(/^-|-$/g, '')}`
 }
 
+function headingText(el: HTMLElement) {
+  return (el.textContent ?? '').replace(/\s+/g, ' ').trim()
+}
+
+function uniqueId(base: string, used: Set<string>) {
+  const seed = base || 'toc-section'
+  let id = seed
+  let n = 2
+  while (used.has(id)) id = `${seed}-${n++}`
+  used.add(id)
+  return id
+}
+
 export function collectDocToc(root: ParentNode | null): DocTocItem[] {
   if (!root) return []
-  return [...root.querySelectorAll<HTMLElement>('[data-doc-toc]')].flatMap((el) => {
-    const id = el.id
-    const title = el.dataset.tocTitle?.trim()
-    const level = Number(el.dataset.tocLevel) === 3 ? 3 : 2
-    return id && title ? [{ id, title, level }] : []
+
+  const nodes = [
+    ...root.querySelectorAll<HTMLElement>(
+      '[data-doc-toc], .doc-prose h1, .doc-prose h2, .doc-prose h3',
+    ),
+  ]
+
+  const hasMarked = nodes.some((el) => el.hasAttribute('data-doc-toc'))
+  const hasSectionHeadings = nodes.some((el) => {
+    if (el.tagName !== 'H2' && el.tagName !== 'H3') return false
+    if (el.hasAttribute('data-doc-toc')) return true
+    return !el.closest('[data-doc-toc]')
   })
+
+  const items: DocTocItem[] = []
+  const used = new Set<string>()
+
+  for (const el of nodes) {
+    const isHeading = el.tagName === 'H1' || el.tagName === 'H2' || el.tagName === 'H3'
+    const isMarked = el.hasAttribute('data-doc-toc')
+
+    if (isHeading && !isMarked && el.closest('[data-doc-toc]')) continue
+    if (isHeading && !isMarked && el.tagName === 'H1' && (hasSectionHeadings || hasMarked)) continue
+
+    let title = el.dataset.tocTitle?.trim()
+    let level: 2 | 3 = Number(el.dataset.tocLevel) === 3 ? 3 : 2
+
+    if (!title && isHeading) {
+      title = headingText(el)
+      level = el.tagName === 'H3' ? 3 : 2
+    }
+
+    if (!title) continue
+
+    let id = el.id
+    if (!id) {
+      id = uniqueId(tocId(title), used)
+      el.id = id
+    } else {
+      used.add(id)
+    }
+
+    items.push({ id, title, level })
+  }
+
+  return items
 }
 
 const HEADER_OFFSET = 76

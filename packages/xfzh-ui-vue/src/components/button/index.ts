@@ -1,5 +1,5 @@
-import XButton from './Button.vue'
+import XfButton from './Button.vue'
 
-export { XButton }
-export type { XButtonProps, XButtonType } from './button'
-export default XButton
+export { XfButton }
+export type { XfButtonProps, XfButtonType } from './button'
+export default XfButton

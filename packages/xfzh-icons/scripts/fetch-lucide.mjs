@@ -322,36 +322,36 @@ const groupsSrc = groupResult
   .join('\n')
 
 const out = `/** 溪浮札痕线性图标 */
-export interface XIconNode {
+export interface XfIconNode {
   tag: 'path' | 'circle' | 'rect' | 'line' | 'polyline' | 'polygon'
   attrs: Record<string, string | number | boolean>
 }
 
-export interface XIconDefinition {
+export interface XfIconDefinition {
   name: string
   viewBox: string
-  nodes: XIconNode[]
+  nodes: XfIconNode[]
 }
 
-function icon(name: string, nodes: XIconNode[]): XIconDefinition {
+function icon(name: string, nodes: XfIconNode[]): XfIconDefinition {
   return { name, viewBox: '0 0 24 24', nodes }
 }
 
 export const icons = {
 ${body}
-} as const satisfies Record<string, XIconDefinition>
+} as const satisfies Record<string, XfIconDefinition>
 
-export type XIconName = keyof typeof icons
+	export type XfIconName = keyof typeof icons
 
-export const iconGroups: { group: string; names: XIconName[] }[] = [
+	export const iconGroups: { group: string; names: XfIconName[] }[] = [
 ${groupsSrc}
-]
+	]
 
-export function getIcon(name: string): XIconDefinition | undefined {
-  return icons[name as XIconName]
-}
+	export function getIcon(name: string): XfIconDefinition | undefined {
+	  return icons[name as XfIconName]
+	}
 
-export const iconNames = Object.keys(icons) as XIconName[]
+	export const iconNames = Object.keys(icons) as XfIconName[]
 `
 
 const dest = path.resolve(__dirname, '../src/index.ts')

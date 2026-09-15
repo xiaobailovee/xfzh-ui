@@ -7,11 +7,12 @@
     </p>
     <h2>命名</h2>
     <ul>
-      <li>组件标签：<code>&lt;x-button&gt;</code></li>
-      <li>组件名：<code>XButton</code></li>
-      <li>样式类名：<code>.x-button</code></li>
+      <li>组件标签：<code>&lt;xf-button&gt;</code></li>
+      <li>组件名：<code>XfButton</code></li>
+      <li>样式类名：<code>.xf-button</code></li>
       <li>CSS 变量：<code>--xf-color-primary</code></li>
     </ul>
-    <p>React 实现不在当前版本范围内。</p>
+    <h2>当前范围</h2>
+    <p>当前版本提供 Vue 3 实现与文档站。React 实现不在当前版本范围内。</p>
   </article>
 </template>

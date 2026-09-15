@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XBackTop } from 'xfzh-ui-vue'
+import { XfBackTop } from 'xfzh-ui-vue'
 
 const scroller = ref<HTMLElement | null>(null)
 </script>
@@ -10,7 +10,7 @@ const scroller = ref<HTMLElement | null>(null)
     <div ref="scroller" class="doc-backtop-stage__scroll">
       <p v-for="n in 24" :key="n">在区域内滚动，超过设定高度后右下角出现按钮。第 {{ n }} 行。</p>
     </div>
-    <x-back-top
+    <xf-back-top
       v-if="scroller"
       :target="scroller"
       :visibility-height="80"

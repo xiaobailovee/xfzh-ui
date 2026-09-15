@@ -1,7 +1,9 @@
 <script setup lang="ts">
-import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
+import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
 import { activeTocId, collectDocToc, scrollToAnchor, type DocTocItem } from '../outline'
 
+const route = useRoute()
 const items = ref<DocTocItem[]>([])
 const active = ref('')
 let frame = 0
@@ -35,6 +37,14 @@ function jump(id: string) {
   active.value = id
   scrollToAnchor(id)
 }
+
+watch(
+  () => route.path,
+  () => {
+    pinned = false
+    nextTick(collect)
+  },
+)
 
 onMounted(() => {
   nextTick(collect)

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { XIcon, XTooltip, message } from 'xfzh-ui-vue'
+import { XfIcon, XfTooltip, message } from 'xfzh-ui-vue'
 import { iconGroups } from 'xfzh-icons'
 import { tocId } from '../../outline'
 
@@ -22,12 +22,12 @@ async function copyName(name: string) {
     >
       <h4>{{ group.group }} · {{ group.names.length }}</h4>
       <div class="doc-icon-grid">
-        <x-tooltip v-for="name in group.names" :key="name" :content="name">
+        <xf-tooltip v-for="name in group.names" :key="name" :content="name">
           <button type="button" class="doc-icon-cell" @click="copyName(name)">
-            <x-icon :name="name" :size="22" />
+            <xf-icon :name="name" :size="22" />
             <span>{{ name }}</span>
           </button>
-        </x-tooltip>
+        </xf-tooltip>
       </div>
     </section>
   </div>

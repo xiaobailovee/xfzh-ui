@@ -1,4 +1,4 @@
-.x-message {
+.xf-message {
   position: fixed;
   top: 24px;
   right: 0;
@@ -70,26 +70,26 @@
   }
 }
 
-.x-message-enter-active,
-.x-message-leave-active,
-.x-message-move {
+.xf-message-enter-active,
+.xf-message-leave-active,
+.xf-message-move {
   transition:
     opacity var(--xf-duration-slow) var(--xf-easing),
     transform var(--xf-duration-slow) var(--xf-easing);
 }
 
-.x-message-leave-active {
+.xf-message-leave-active {
   position: absolute;
   left: 50%;
   translate: -50% 0;
 }
 
-.x-message-enter-from {
+.xf-message-enter-from {
   opacity: 0;
   transform: translateY(-16px) scale(0.96);
 }
 
-.x-message-leave-to {
+.xf-message-leave-to {
   opacity: 0;
   transform: translateY(-8px) scale(0.96);
 }

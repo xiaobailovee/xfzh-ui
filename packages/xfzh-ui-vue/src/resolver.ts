@@ -1,0 +1,70 @@
+export interface XfzhVueResolverOptions {
+  /**
+   * 自动注入样式。默认 true，会带上主题变量与组件样式。
+   * 当前样式仍是整包 `style.css`，多次引用会被打包器去重。
+   */
+  importStyle?: boolean
+}
+
+export interface XfzhVueResolveResult {
+  name: string
+  as?: string
+  from: string
+  sideEffects?: string[]
+}
+
+const COMPONENTS: Record<string, { dir: string; name: string }> = {
+  XfConfigProvider: { dir: 'config-provider', name: 'XfConfigProvider' },
+  XfButton: { dir: 'button', name: 'XfButton' },
+  XfIcon: { dir: 'icon', name: 'XfIcon' },
+  XfLink: { dir: 'link', name: 'XfLink' },
+  XfTitle: { dir: 'typography', name: 'XfTitle' },
+  XfText: { dir: 'typography', name: 'XfText' },
+  XfParagraph: { dir: 'typography', name: 'XfParagraph' },
+  XfDivider: { dir: 'divider', name: 'XfDivider' },
+  XfSpace: { dir: 'space', name: 'XfSpace' },
+  XfAlert: { dir: 'alert', name: 'XfAlert' },
+  XfTooltip: { dir: 'tooltip', name: 'XfTooltip' },
+  XfBackTop: { dir: 'back-top', name: 'XfBackTop' },
+  XfPagination: { dir: 'pagination', name: 'XfPagination' },
+  XfTable: { dir: 'table', name: 'XfTable' },
+}
+
+const APIS: Record<string, { dir: string; name: string; as?: string }> = {
+  message: { dir: 'message', name: 'message' },
+  XfMessage: { dir: 'message', name: 'message', as: 'XfMessage' },
+}
+
+function sideEffectsOf(importStyle: boolean): string[] | undefined {
+  if (!importStyle) return undefined
+  return ['xfzh-theme/variables.css', 'xfzh-theme/scrollbar.css', 'xfzh-ui-vue/style.css']
+}
+
+export function XfzhVueResolver(options: XfzhVueResolverOptions = {}) {
+  const importStyle = options.importStyle !== false
+  const sideEffects = sideEffectsOf(importStyle)
+
+  return {
+    type: 'component' as const,
+    resolve(name: string): XfzhVueResolveResult | undefined {
+      const api = APIS[name]
+      if (api) {
+        return {
+          name: api.name,
+          ...(api.as ? { as: api.as } : {}),
+          from: `xfzh-ui-vue/components/${api.dir}`,
+          ...(sideEffects ? { sideEffects } : {}),
+        }
+      }
+      const component = COMPONENTS[name]
+      if (!component) return undefined
+      return {
+        name: component.name,
+        from: `xfzh-ui-vue/components/${component.dir}`,
+        ...(sideEffects ? { sideEffects } : {}),
+      }
+    },
+  }
+}
+
+export const xfzhVueComponentNames = Object.keys(COMPONENTS)

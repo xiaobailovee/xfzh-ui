@@ -1,16 +1,16 @@
 /** 溪浮札痕线性图标 */
-export interface XIconNode {
+export interface XfIconNode {
   tag: 'path' | 'circle' | 'rect' | 'line' | 'polyline' | 'polygon'
   attrs: Record<string, string | number | boolean>
 }
 
-export interface XIconDefinition {
+export interface XfIconDefinition {
   name: string
   viewBox: string
-  nodes: XIconNode[]
+  nodes: XfIconNode[]
 }
 
-function icon(name: string, nodes: XIconNode[]): XIconDefinition {
+function icon(name: string, nodes: XfIconNode[]): XfIconDefinition {
   return { name, viewBox: '0 0 24 24', nodes }
 }
 
@@ -1145,11 +1145,11 @@ export const icons = {
     { tag: 'circle', attrs: {"cx":"12","cy":"12","r":"10"} },
     { tag: 'path', attrs: {"d":"M8 12h8"} },
   ]),
-} as const satisfies Record<string, XIconDefinition>
+} as const satisfies Record<string, XfIconDefinition>
 
-export type XIconName = keyof typeof icons
+export type XfIconName = keyof typeof icons
 
-export const iconGroups: { group: string; names: XIconName[] }[] = [
+export const iconGroups: { group: string; names: XfIconName[] }[] = [
   { group: '方向', names: ['arrow-up', 'arrow-down', 'arrow-left', 'arrow-right', 'arrow-up-left', 'arrow-up-right', 'arrow-down-left', 'arrow-down-right', 'chevron-up', 'chevron-down', 'chevron-left', 'chevron-right', 'chevrons-up', 'chevrons-down', 'chevrons-left', 'chevrons-right', 'corner-up-left', 'corner-up-right', 'move-up', 'move-down', 'undo', 'redo'] },
   { group: '操作', names: ['plus', 'minus', 'close', 'check', 'search', 'pencil', 'trash', 'copy', 'clipboard', 'paste', 'save', 'share', 'download', 'upload', 'refresh-cw', 'rotate-ccw', 'rotate-cw', 'filter', 'settings', 'sliders', 'more', 'more-vertical', 'external', 'link', 'unlink', 'lock', 'unlock', 'eye', 'eye-off', 'zoom-in', 'zoom-out', 'maximize', 'minimize', 'expand', 'collapse', 'move', 'pin', 'pin-off', 'scissors', 'replace'] },
   { group: '提示', names: ['info', 'warning', 'success', 'error', 'circle-alert', 'circle-help', 'ban', 'badge-check', 'shield', 'shield-check', 'shield-alert'] },
@@ -1167,8 +1167,8 @@ export const iconGroups: { group: string; names: XIconName[] }[] = [
   { group: '其他', names: ['palette', 'brush', 'pipette', 'wand-sparkles', 'wrench', 'hammer', 'lightbulb', 'flag', 'award', 'trophy', 'crown', 'gem', 'rocket', 'plane', 'car', 'building', 'store', 'coffee', 'utensils', 'power', 'activity', 'chart-column', 'chart-line', 'chart-pie', 'trending-up', 'trending-down', 'loading', 'hash', 'circle-plus', 'circle-minus'] },
 ]
 
-export function getIcon(name: string): XIconDefinition | undefined {
-  return icons[name as XIconName]
+export function getIcon(name: string): XfIconDefinition | undefined {
+  return icons[name as XfIconName]
 }
 
-export const iconNames = Object.keys(icons) as XIconName[]
+export const iconNames = Object.keys(icons) as XfIconName[]

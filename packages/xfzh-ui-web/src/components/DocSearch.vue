@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
-import { XIcon } from 'xfzh-ui-vue'
+import { XfIcon } from 'xfzh-ui-vue'
 import { catalog, guideLinks } from '../catalog'
 
 type Seg = { text: string; hit: boolean }
@@ -144,7 +144,7 @@ function onKeydown(event: KeyboardEvent) {
 
 <template>
   <div ref="root" class="doc-search" @focusout="onFocusOut">
-    <x-icon name="search" :size="14" />
+    <xf-icon name="search" :size="14" />
     <input
       v-model="keyword"
       type="search"
@@ -159,7 +159,7 @@ function onKeydown(event: KeyboardEvent) {
     />
     <div v-if="showPanel" id="doc-search-list" class="doc-search__panel" role="listbox">
       <p v-if="!suggestions.length" class="doc-search__empty">
-        <x-icon name="search" :size="22" />
+        <xf-icon name="search" :size="22" />
         <span>没有找到「{{ query }}」</span>
         <small>试试中文名、英文名或分组</small>
       </p>

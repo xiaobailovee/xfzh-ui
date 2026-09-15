@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { XIcon } from 'xfzh-ui-vue'
+import { XfIcon } from 'xfzh-ui-vue'
 import { tocId } from '../outline'
 
 const props = defineProps<{
@@ -34,11 +34,11 @@ async function copy() {
       <h3>{{ title }}</h3>
       <div class="doc-demo__actions">
         <button type="button" @click="copy">
-          <x-icon :name="copied ? 'check' : 'copy'" :size="14" />
+          <xf-icon :name="copied ? 'check' : 'copy'" :size="14" />
           {{ copied ? '已复制' : '复制' }}
         </button>
         <button type="button" @click="open = !open">
-          <x-icon name="code" :size="14" />
+          <xf-icon name="code" :size="14" />
           {{ open ? '收起' : '源码' }}
         </button>
       </div>

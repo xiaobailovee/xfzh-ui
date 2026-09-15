@@ -1,1 +1,1 @@
-export type XAlertType = 'success' | 'warning' | 'danger' | 'info'
+export type XfAlertType = 'success' | 'warning' | 'danger' | 'info'

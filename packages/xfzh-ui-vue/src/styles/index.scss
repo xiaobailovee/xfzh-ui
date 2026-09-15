@@ -8,7 +8,9 @@
 @use '../components/tooltip/tooltip';
 @use '../components/message/message';
 @use '../components/back-top/back-top';
+@use '../components/pagination/pagination';
+@use '../components/table/table';
 
-.x-config-provider {
+.xf-config-provider {
   display: contents;
 }

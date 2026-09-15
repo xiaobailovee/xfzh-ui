@@ -1,5 +1,5 @@
-import XBackTop from './BackTop.vue'
+import XfBackTop from './BackTop.vue'
 
-export { XBackTop }
-export type { XBackTopProps } from './back-top'
-export default XBackTop
+export { XfBackTop }
+export type { XfBackTopProps } from './back-top'
+export default XfBackTop

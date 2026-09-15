@@ -1,6 +1,6 @@
 @use 'xfzh-theme/mixins' as *;
 
-.x-button {
+.xf-button {
   @include xf-reset-button;
 
   display: inline-flex;
@@ -120,7 +120,7 @@
     background: var(--xf-color-bg-elevated);
     color: var(--xf-color-text);
 
-    &.x-button--primary {
+    &.xf-button--primary {
       background: var(--xf-color-primary-soft);
       color: var(--xf-color-primary);
       border-color: color-mix(in srgb, var(--xf-color-primary) 35%, var(--xf-color-border));
@@ -132,7 +132,7 @@
       }
     }
 
-    &.x-button--success {
+    &.xf-button--success {
       background: var(--xf-color-success-soft);
       color: var(--xf-color-success);
       border-color: color-mix(in srgb, var(--xf-color-success) 35%, var(--xf-color-border));
@@ -144,7 +144,7 @@
       }
     }
 
-    &.x-button--warning {
+    &.xf-button--warning {
       background: var(--xf-color-warning-soft);
       color: var(--xf-color-warning);
       border-color: color-mix(in srgb, var(--xf-color-warning) 35%, var(--xf-color-border));
@@ -156,7 +156,7 @@
       }
     }
 
-    &.x-button--danger {
+    &.xf-button--danger {
       background: var(--xf-color-danger-soft);
       color: var(--xf-color-danger);
       border-color: color-mix(in srgb, var(--xf-color-danger) 35%, var(--xf-color-border));
@@ -168,7 +168,7 @@
       }
     }
 
-    &.x-button--info {
+    &.xf-button--info {
       background: var(--xf-color-info-soft);
       color: var(--xf-color-info);
       border-color: color-mix(in srgb, var(--xf-color-info) 35%, var(--xf-color-border));
@@ -194,23 +194,23 @@
       background: var(--xf-color-bg-muted);
     }
 
-    &.x-button--primary {
+    &.xf-button--primary {
       color: var(--xf-color-primary);
     }
 
-    &.x-button--success {
+    &.xf-button--success {
       color: var(--xf-color-success);
     }
 
-    &.x-button--warning {
+    &.xf-button--warning {
       color: var(--xf-color-warning);
     }
 
-    &.x-button--danger {
+    &.xf-button--danger {
       color: var(--xf-color-danger);
     }
 
-    &.x-button--info {
+    &.xf-button--info {
       color: var(--xf-color-info);
     }
   }
@@ -228,11 +228,11 @@
     padding: 0;
     border-radius: var(--xf-radius-full);
 
-    &.x-button--sm {
+    &.xf-button--sm {
       width: var(--xf-control-height-sm);
     }
 
-    &.x-button--lg {
+    &.xf-button--lg {
       width: var(--xf-control-height-lg);
     }
   }

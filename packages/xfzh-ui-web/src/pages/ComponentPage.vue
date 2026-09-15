@@ -32,7 +32,7 @@ const currentApis = computed(() => (item.value ? apis[item.value.name] ?? [] : [
 
     <div v-else class="doc-empty">
       <p>该组件尚未实现。目录中保留此项，避免出现无效链接。</p>
-      <p>预定标签 <code>&lt;x-{{ item.name }}&gt;</code>，组件名 <code>X{{ item.title }}</code>。</p>
+      <p>预定标签 <code>&lt;xf-{{ item.name }}&gt;</code>，组件名 <code>Xf{{ item.title }}</code>。</p>
     </div>
   </article>
   <article v-else class="doc-prose">

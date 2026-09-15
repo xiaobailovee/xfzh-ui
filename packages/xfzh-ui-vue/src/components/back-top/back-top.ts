@@ -1,4 +1,4 @@
-export interface XBackTopProps {
+export interface XfBackTopProps {
   /** 滚动超过该高度后显示，单位 px */
   visibilityHeight?: number
   /** 滚动容器，CSS 选择器或元素。默认监听 window */

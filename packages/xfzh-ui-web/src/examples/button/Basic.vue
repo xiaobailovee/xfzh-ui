@@ -1,13 +1,13 @@
 <script setup lang="ts">
-import { XButton, XSpace } from 'xfzh-ui-vue'
+import { XfButton, XfSpace } from 'xfzh-ui-vue'
 </script>
 
 <template>
-  <x-space>
-    <x-button>默认按钮</x-button>
-    <x-button type="primary">主要按钮</x-button>
-    <x-button type="primary" plain>朴素按钮</x-button>
-    <x-button dashed>虚线按钮</x-button>
-    <x-button text>文字按钮</x-button>
-  </x-space>
+  <xf-space>
+    <xf-button>默认按钮</xf-button>
+    <xf-button type="primary">主要按钮</xf-button>
+    <xf-button type="primary" plain>朴素按钮</xf-button>
+    <xf-button dashed>虚线按钮</xf-button>
+    <xf-button text>文字按钮</xf-button>
+  </xf-space>
 </template>

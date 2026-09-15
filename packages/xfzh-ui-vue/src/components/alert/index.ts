@@ -1,5 +1,5 @@
-import XAlert from './Alert.vue'
+import XfAlert from './Alert.vue'
 
-export { XAlert }
-export type { XAlertType } from './alert'
-export default XAlert
+export { XfAlert }
+export type { XfAlertType } from './alert'
+export default XfAlert

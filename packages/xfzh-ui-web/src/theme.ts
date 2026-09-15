@@ -1,19 +1,19 @@
 import { computed, ref } from 'vue'
-import { applyTheme, resolveTheme, type XThemeMode } from 'xfzh-ui-vue'
+import { applyTheme, resolveTheme, type XfThemeMode } from 'xfzh-ui-vue'
 
 const KEY = 'xf-docs-theme'
 
-function read(): XThemeMode {
+function read(): XfThemeMode {
   if (typeof localStorage === 'undefined') return 'system'
-  const saved = localStorage.getItem(KEY) as XThemeMode | null
+  const saved = localStorage.getItem(KEY) as XfThemeMode | null
   return saved === 'light' || saved === 'dark' || saved === 'system' ? saved : 'system'
 }
 
-const theme = ref<XThemeMode>(read())
+const theme = ref<XfThemeMode>(read())
 const resolved = computed(() => resolveTheme(theme.value))
 
 export function useDocTheme() {
-  function setTheme(value: XThemeMode) {
+  function setTheme(value: XfThemeMode) {
     theme.value = value
     localStorage.setItem(KEY, value)
     applyTheme(value)

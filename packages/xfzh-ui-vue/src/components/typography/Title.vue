@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import { useNamespace } from '../../composables/useNamespace'
 
-defineOptions({ name: 'XTitle' })
+defineOptions({ name: 'XfTitle' })
 
 const props = withDefaults(
   defineProps<{

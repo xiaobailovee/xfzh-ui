@@ -42,7 +42,7 @@ export const catalog: CatalogItem[] = [
   item('navbar', 'Navbar', '导航栏', '导航', 'planned', '顶部品牌与操作栏'),
   item('breadcrumb', 'Breadcrumb', '面包屑', '导航', 'planned', '展示层级路径'),
   item('tabs', 'Tabs', '标签页', '导航', 'planned', '在内容分区之间切换'),
-  item('pagination', 'Pagination', '分页', '导航', 'planned', '长列表分页'),
+  item('pagination', 'Pagination', '分页', '导航', 'done', '页码、每页条数与跳转，档位可配置'),
   item('steps', 'Steps', '步骤条', '导航', 'planned', '引导分步流程'),
   item('dropdown', 'Dropdown', '下拉菜单', '导航', 'planned', '点击或悬停展开的操作列表'),
   item('anchor', 'Anchor', '锚点', '导航', 'planned', '页内滚动定位'),
@@ -68,7 +68,7 @@ export const catalog: CatalogItem[] = [
   item('transfer', 'Transfer', '穿梭框', '数据录入', 'planned', '在两栏之间移动条目'),
   item('mentions', 'Mentions', '提及', '数据录入', 'planned', '输入 @ 触发提及列表'),
 
-  item('table', 'Table', '表格', '数据展示', 'planned', '结构化数据展示与排序筛选'),
+  item('table', 'Table', '表格', '数据展示', 'done', '结构化数据展示，含排序、筛选、固定列、展开与虚拟滚动'),
   item('tag', 'Tag', '标签', '数据展示', 'planned', '标记分类或状态'),
   item('avatar', 'Avatar', '头像', '数据展示', 'planned', '用户或实体的形象'),
   item('badge', 'Badge', '徽标', '数据展示', 'planned', '在元素上叠加数量或红点'),
