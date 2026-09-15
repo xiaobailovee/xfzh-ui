@@ -9,6 +9,7 @@ import { XfSpace } from './components/space'
 import { XfAlert } from './components/alert'
 import { XfTooltip } from './components/tooltip'
 import { XfBackTop } from './components/back-top'
+import { XfThemeToggle } from './components/theme-toggle'
 import { XfPagination } from './components/pagination'
 import { XfTable } from './components/table'
 import { message, XfMessage } from './components/message'
@@ -30,6 +31,7 @@ const components = [
   XfAlert,
   XfTooltip,
   XfBackTop,
+  XfThemeToggle,
   XfPagination,
   XfTable,
 ]
@@ -56,6 +58,7 @@ export {
   XfAlert,
   XfTooltip,
   XfBackTop,
+  XfThemeToggle,
   XfPagination,
   XfTable,
   message,
@@ -69,6 +72,12 @@ export type { XfButtonProps, XfButtonType } from './components/button/button'
 export type { XfAlertType } from './components/alert/alert'
 export type { XfMessageOptions, XfMessageType } from './components/message/message'
 export type { XfBackTopProps } from './components/back-top/back-top'
+export type { XfThemeToggleProps } from './components/theme-toggle/theme-toggle'
+export type {
+  XfThemeTransition,
+  XfThemeTransitionMeta,
+  XfThemeTransitionOptions,
+} from './composables/theme-transition'
 export type { XfPaginationProps } from './components/pagination/pagination'
 export type {
   XfTableAction,
@@ -86,3 +95,11 @@ export { useConfig } from './composables/useConfig'
 export { useNamespace } from './composables/useNamespace'
 export { useZIndex } from './composables/useZIndex'
 export { applyTheme, resolveTheme } from './composables/useTheme'
+export {
+  XF_THEME_TRANSITION_META,
+  XF_THEME_TRANSITIONS,
+  currentTheme,
+  oppositeTheme,
+  themeTransitionKeyframes,
+  transitionTheme,
+} from './composables/theme-transition'

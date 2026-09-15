@@ -20,7 +20,23 @@
     <pre><code>&lt;xf-config-provider theme="dark"&gt;
   &lt;App /&gt;
 &lt;/xf-config-provider&gt;</code></pre>
-    <h2>文档站</h2>
-    <p>文档站右上角的主题按钮会切换该属性，组件颜色随变量一起变化。</p>
+    <h2>主题切换按钮</h2>
+    <p>
+      使用 <code>&lt;xf-theme-toggle&gt;</code> 在亮色与暗色之间切换。文档站右上角使用
+      <code>circle-click</code>，过渡从点击处向外扩散，覆盖整页（原生标签与组件库组件）。
+      另有中心扩散、四向与四角对角擦除、栅格、风车、双开门、菱形 / 矩形 / 十字展开、百叶窗、扇形扫描、四角扩散与旋涡。
+    </p>
+    <pre><code>&lt;xf-theme-toggle
+  v-model="theme"
+  transition="circle-click"
+/&gt;</code></pre>
+    <h2>过渡注意点</h2>
+    <ul>
+      <li>过渡拍的是整份文档快照，不需要给每个组件单独接动画。</li>
+      <li>颜色变化依赖 <code>--xf-*</code> 或 <code>[data-theme]</code>。硬编码色值不会换成另一套主题。</li>
+      <li>浏览器不支持整页视图过渡，或系统开启「减少动效」时，直接切换、不播放过渡。</li>
+      <li><code>canvas</code>、视频、iframe 内部画面会整块替换，不会逐像素过渡。</li>
+      <li>点击后写入 <code>light</code> 或 <code>dark</code>，不再保持 <code>system</code>。</li>
+    </ul>
   </article>
 </template>

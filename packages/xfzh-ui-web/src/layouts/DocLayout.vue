@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { useRoute } from 'vue-router'
-import { XfBackTop, XfIcon } from 'xfzh-ui-vue'
+import { XfBackTop, XfIcon, XfThemeToggle } from 'xfzh-ui-vue'
 import { catalogByGroup, guideLinks, progress } from '../catalog'
 import { useDocTheme } from '../theme'
 import DocSearch from '../components/DocSearch.vue'
 import DocToc from '../components/DocToc.vue'
 
 const route = useRoute()
-const { resolved, toggle } = useDocTheme()
+const { theme, setTheme } = useDocTheme()
 const grouped = catalogByGroup()
 const stats = progress()
 const open = ref(false)
@@ -39,9 +39,7 @@ function resetScroll() {
       <DocSearch />
       <div class="doc-top__right">
         <span class="doc-progress">{{ stats.done }}/{{ stats.total }}</span>
-        <button class="doc-theme" type="button" :aria-label="resolved === 'dark' ? '切换亮色' : '切换暗色'" @click="toggle">
-          <xf-icon :name="resolved === 'dark' ? 'sun' : 'moon'" />
-        </button>
+        <xf-theme-toggle :model-value="theme" transition="circle-click" @update:model-value="setTheme" />
       </div>
     </header>
 

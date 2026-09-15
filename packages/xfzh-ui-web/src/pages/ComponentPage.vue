@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { findComponent } from '../catalog'
-import { demos } from '../demos'
+import { demos, notes } from '../demos'
 import { apis } from '../apis'
 import DemoBlock from '../components/DemoBlock.vue'
 import ApiTable from '../components/ApiTable.vue'
@@ -11,6 +11,7 @@ import StatusBadge from '../components/StatusBadge.vue'
 const route = useRoute()
 const item = computed(() => findComponent(String(route.params.name)))
 const currentDemos = computed(() => (item.value ? demos[item.value.name] ?? [] : []))
+const currentNotes = computed(() => (item.value ? notes[item.value.name] : undefined))
 const currentApis = computed(() => (item.value ? apis[item.value.name] ?? [] : []))
 </script>
 
@@ -27,6 +28,10 @@ const currentApis = computed(() => (item.value ? apis[item.value.name] ?? [] : [
       <DemoBlock v-for="demo in currentDemos" :key="demo.title" :title="demo.title" :source="demo.source">
         <component :is="demo.component" />
       </DemoBlock>
+      <template v-if="currentNotes">
+        <h2>注意点</h2>
+        <component :is="currentNotes" />
+      </template>
       <ApiTable v-if="currentApis.length" :sections="currentApis" />
     </template>
 

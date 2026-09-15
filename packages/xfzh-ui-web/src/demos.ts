@@ -29,6 +29,11 @@ import MessageCustom from './examples/message/Custom.vue'
 import messageCustomSrc from './examples/message/Custom.vue?raw'
 import ConfigBasic from './examples/config-provider/Basic.vue'
 import configBasicSrc from './examples/config-provider/Basic.vue?raw'
+import ThemeToggleBasic from './examples/theme-toggle/Basic.vue'
+import themeToggleBasicSrc from './examples/theme-toggle/Basic.vue?raw'
+import ThemeToggleModes from './examples/theme-toggle/Modes.vue'
+import themeToggleModesSrc from './examples/theme-toggle/Modes.vue?raw'
+import ThemeToggleNotes from './examples/theme-toggle/Notes.vue'
 import BackTopBasic from './examples/backtop/Basic.vue'
 import backTopBasicSrc from './examples/backtop/Basic.vue?raw'
 import BackTopCustom from './examples/backtop/Custom.vue'
@@ -74,6 +79,10 @@ export interface DemoEntry {
   source: string
 }
 
+export const notes: Record<string, Component> = {
+  'theme-toggle': ThemeToggleNotes,
+}
+
 export const demos: Record<string, DemoEntry[]> = {
   button: [
     { title: '基础用法', component: ButtonBasic, source: buttonBasicSrc },
@@ -94,6 +103,10 @@ export const demos: Record<string, DemoEntry[]> = {
     { title: '自定义图标与颜色', component: MessageCustom, source: messageCustomSrc },
   ],
   'config-provider': [{ title: '全局尺寸', component: ConfigBasic, source: configBasicSrc }],
+  'theme-toggle': [
+    { title: '基础用法', component: ThemeToggleBasic, source: themeToggleBasicSrc },
+    { title: '过渡模式', component: ThemeToggleModes, source: themeToggleModesSrc },
+  ],
   backtop: [
     { title: '基础用法', component: BackTopBasic, source: backTopBasicSrc },
     { title: '自定义内容', component: BackTopCustom, source: backTopCustomSrc },

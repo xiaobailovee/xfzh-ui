@@ -24,6 +24,7 @@ export const groups = ['通用', '布局', '导航', '数据录入', '数据展�
 
 export const catalog: CatalogItem[] = [
   item('config-provider', 'ConfigProvider', '全局配置', '通用', 'done', '主题、尺寸、前缀与层级的全局注入'),
+  item('theme-toggle', 'ThemeToggle', '主题切换', '通用', 'done', '切换亮暗主题，支持从点击处扩散等多种整页过渡'),
   item('button', 'Button', '按钮', '通用', 'done', '触发操作的按钮，支持类型、尺寸、加载与禁用'),
   item('icon', 'Icon', '图标', '通用', 'done', '线性 SVG 图标，颜色跟随 currentColor'),
   item('link', 'Link', '链接', '通用', 'done', '文字链接，可带图标与下划线策略'),

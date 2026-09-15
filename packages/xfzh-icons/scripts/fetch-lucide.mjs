@@ -279,6 +279,58 @@ function serialize(value) {
   return JSON.stringify(value)
 }
 
+function emitIndex(defs, groupResult) {
+  const lines = [
+    '/** 溪浮札痕线性图标 */',
+    'export interface XfIconNode {',
+    "  tag: 'path' | 'circle' | 'rect' | 'line' | 'polyline' | 'polygon'",
+    '  attrs: Record<string, string | number | boolean>',
+    '}',
+    '',
+    'export interface XfIconDefinition {',
+    '  name: string',
+    '  viewBox: string',
+    '  nodes: XfIconNode[]',
+    '}',
+    '',
+    'function icon(name: string, nodes: XfIconNode[]): XfIconDefinition {',
+    "  return { name, viewBox: '0 0 24 24', nodes }",
+    '}',
+    '',
+    'export const icons = {',
+  ]
+
+  for (const d of defs) {
+    lines.push(`  '${d.name}': icon('${d.name}', [`)
+    for (const n of d.nodes) {
+      lines.push(`    { tag: '${n.tag}', attrs: ${serialize(n.attrs)} },`)
+    }
+    lines.push('  ]),')
+  }
+
+  lines.push('} as const satisfies Record<string, XfIconDefinition>', '')
+  lines.push('export type XfIconName = keyof typeof icons', '')
+  lines.push('export const iconGroups: { group: string; names: XfIconName[] }[] = [')
+
+  for (const g of groupResult) {
+    const names = g.names.map((n) => `'${n}'`).join(', ')
+    lines.push(`  { group: '${g.group}', names: [${names}] },`)
+  }
+
+  lines.push(
+    ']',
+    '',
+    'export function getIcon(name: string): XfIconDefinition | undefined {',
+    '  return icons[name as XfIconName]',
+    '}',
+    '',
+    'export const iconNames = Object.keys(icons) as XfIconName[]',
+    '',
+  )
+
+  return lines.join('\n')
+}
+
 const usedLucide = []
 const seenOur = new Set()
 const groupResult = []
@@ -308,52 +360,6 @@ for (const [group, names] of Object.entries(groups)) {
   if (groupNames.length) groupResult.push({ group, names: groupNames })
 }
 
-const body = defs
-  .map(
-    (d) =>
-      `  '${d.name}': icon('${d.name}', [\n${d.nodes
-        .map((n) => `    { tag: '${n.tag}', attrs: ${serialize(n.attrs)} },`)
-        .join('\n')}\n  ]),`,
-  )
-  .join('\n')
-
-const groupsSrc = groupResult
-  .map((g) => `  { group: '${g.group}', names: [${g.names.map((n) => `'${n}'`).join(', ')}] },`)
-  .join('\n')
-
-const out = `/** 溪浮札痕线性图标 */
-export interface XfIconNode {
-  tag: 'path' | 'circle' | 'rect' | 'line' | 'polyline' | 'polygon'
-  attrs: Record<string, string | number | boolean>
-}
-
-export interface XfIconDefinition {
-  name: string
-  viewBox: string
-  nodes: XfIconNode[]
-}
-
-function icon(name: string, nodes: XfIconNode[]): XfIconDefinition {
-  return { name, viewBox: '0 0 24 24', nodes }
-}
-
-export const icons = {
-${body}
-} as const satisfies Record<string, XfIconDefinition>
-
-	export type XfIconName = keyof typeof icons
-
-	export const iconGroups: { group: string; names: XfIconName[] }[] = [
-${groupsSrc}
-	]
-
-	export function getIcon(name: string): XfIconDefinition | undefined {
-	  return icons[name as XfIconName]
-	}
-
-	export const iconNames = Object.keys(icons) as XfIconName[]
-`
-
 const dest = path.resolve(__dirname, '../src/index.ts')
-fs.writeFileSync(dest, out)
+fs.writeFileSync(dest, emitIndex(defs, groupResult))
 process.stdout.write(`wrote ${defs.length} icons to ${dest}\n`)

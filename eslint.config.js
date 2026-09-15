@@ -6,9 +6,17 @@ import vueParser from 'vue-eslint-parser'
 
 export default [
   {
-    ignores: ['**/dist/**', '**/node_modules/**', 'coverage/**'],
+    ignores: ['**/dist/**', '**/node_modules/**', 'coverage/**', '**/.zcode/**'],
   },
   js.configs.recommended,
+  {
+    files: ['**/*.{js,mjs,cjs}'],
+    languageOptions: {
+      ecmaVersion: 2022,
+      sourceType: 'module',
+      globals: globals.node,
+    },
+  },
   ...tseslint.configs.recommended,
   ...pluginVue.configs['flat/recommended'],
   {

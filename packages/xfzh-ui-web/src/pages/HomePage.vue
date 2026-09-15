@@ -43,7 +43,7 @@ const stats = progress()
       </article>
       <article>
         <h2>亮暗主题</h2>
-        <p>内置 light / dark / system，由 <code>ConfigProvider</code> 或 <code>data-theme</code> 切换。</p>
+        <p>内置 light / dark / system，可用 <code>ThemeToggle</code> 或 <code>data-theme</code> 切换。</p>
       </article>
     </section>
   </div>

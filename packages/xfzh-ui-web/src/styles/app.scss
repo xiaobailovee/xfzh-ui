@@ -113,18 +113,6 @@ a {
   font-size: 12px;
 }
 
-.doc-theme {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border: 1px solid var(--xf-color-border);
-  border-radius: var(--xf-radius-s);
-  background: var(--xf-color-bg-elevated);
-  color: inherit;
-  cursor: pointer;
-}
-
 .doc-body {
   display: grid;
   grid-template-columns: 240px minmax(0, 1fr);
@@ -565,6 +553,10 @@ a {
 .doc-demo__stage {
   padding: 20px 24px;
   background: var(--xf-color-bg-elevated);
+}
+
+.doc-demo__stage .xf-table code {
+  font-size: 12px;
 }
 
 .doc-backtop-stage {

@@ -26,6 +26,7 @@ const COMPONENTS: Record<string, { dir: string; name: string }> = {
   XfAlert: { dir: 'alert', name: 'XfAlert' },
   XfTooltip: { dir: 'tooltip', name: 'XfTooltip' },
   XfBackTop: { dir: 'back-top', name: 'XfBackTop' },
+  XfThemeToggle: { dir: 'theme-toggle', name: 'XfThemeToggle' },
   XfPagination: { dir: 'pagination', name: 'XfPagination' },
   XfTable: { dir: 'table', name: 'XfTable' },
 }

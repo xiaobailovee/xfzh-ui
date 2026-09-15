@@ -44,4 +44,4 @@ createApp(App).use(XfzhUI).mount('#app')
 
 按需自动导入用 `unplugin-vue-components` + `unplugin-auto-import`，解析器从 `xfzh-ui-vue/resolver` 引入 `XfzhVueResolver`。
 
-第一期已实现：ConfigProvider、Button、Icon、Link、Typography、Divider、Space、Alert、Tooltip、Message、BackTop、Pagination、Table。其余组件在文档目录里标为「规划中」。
+第一期已实现：ConfigProvider、Button、Icon、Link、Typography、Divider、Space、Alert、Tooltip、Message、BackTop、ThemeToggle、Pagination、Table。其余组件在文档目录里标为「规划中」。

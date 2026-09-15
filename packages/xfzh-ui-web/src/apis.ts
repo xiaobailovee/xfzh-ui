@@ -148,6 +148,46 @@ export const apis: Record<string, ApiSection[]> = {
       ],
     },
   ],
+  'theme-toggle': [
+    {
+      title: 'Props',
+      rows: [
+        { name: 'modelValue', desc: '当前主题，支持 v-model。点击后写入 light 或 dark', type: "'light' | 'dark' | 'system'" },
+        {
+          name: 'transition',
+          desc: '整页过渡。circle-* 圆形扩散，wipe-* 方向/对角擦除，grid 栅格，pinwheel 风车，doors / doors-y 对开，diamond / rect / cross 中心展开，blinds 百叶窗，sweep 扇形，corners 四角，vortex 旋涡，fade 淡入，none 无动画',
+          type: "'circle-click' | 'circle-center' | 'wipe-up' | 'wipe-down' | 'wipe-left' | 'wipe-right' | 'wipe-diagonal' | 'wipe-diagonal-tr' | 'wipe-diagonal-bl' | 'wipe-diagonal-br' | 'grid' | 'pinwheel' | 'doors' | 'doors-y' | 'diamond' | 'rect' | 'cross' | 'blinds' | 'sweep' | 'corners' | 'vortex' | 'fade' | 'none'",
+          default: "'circle-click'",
+        },
+        { name: 'duration', desc: '过渡时长，毫秒', type: 'number', default: '2000' },
+        { name: 'size', desc: '尺寸，不传则跟随 ConfigProvider', type: "'sm' | 'md' | 'lg'" },
+        { name: 'round', desc: '圆形按钮', type: 'boolean', default: 'false' },
+        { name: 'disabled', desc: '禁用', type: 'boolean', default: 'false' },
+      ],
+    },
+    {
+      title: 'Events',
+      rows: [
+        { name: 'update:modelValue', desc: '主题变化，值为 light 或 dark', type: "(theme: 'light' | 'dark') => void" },
+        { name: 'change', desc: '主题变化', type: "(theme: 'light' | 'dark') => void" },
+        { name: 'click', desc: '点击按钮时触发', type: '(event: MouseEvent) => void' },
+      ],
+    },
+    {
+      title: 'Slots',
+      rows: [{ name: 'default', desc: '自定义按钮内容，默认按当前主题显示月亮或太阳图标', type: 'slot' }],
+    },
+    {
+      title: 'transitionTheme',
+      rows: [
+        { name: 'theme', desc: '目标主题', type: "'light' | 'dark' | 'system'" },
+        { name: 'options.mode', desc: '过渡模式，同 transition', type: 'XfThemeTransition', default: "'fade'" },
+        { name: 'options.duration', desc: '时长，毫秒', type: 'number', default: '2000' },
+        { name: 'options.origin', desc: '扩散原点，视口坐标。circle-click 使用点击位置', type: '{ x: number; y: number }' },
+        { name: 'options.update', desc: '切换时同步更新的回调，会等它完成后再拍新快照', type: '() => void | Promise<void>' },
+      ],
+    },
+  ],
   pagination: [
     {
       title: 'Props',
