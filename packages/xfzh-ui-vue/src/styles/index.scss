@@ -11,6 +11,8 @@
 @use '../components/theme-toggle/theme-toggle';
 @use '../components/pagination/pagination';
 @use '../components/table/table';
+@use '../components/switch/switch';
+@use '../components/slider/slider';
 
 .xf-config-provider {
   display: contents;

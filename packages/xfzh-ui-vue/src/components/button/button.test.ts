@@ -24,4 +24,23 @@ describe('XfButton', () => {
     await wrapper.trigger('click')
     expect(wrapper.emitted('click')).toHaveLength(1)
   })
+
+  it('keeps dashed class with semantic types', () => {
+    const wrapper = mount(XfButton, {
+      props: { type: 'primary', dashed: true },
+      slots: { default: '主要按钮' },
+    })
+    expect(wrapper.classes()).toContain('is-dashed')
+    expect(wrapper.classes()).toContain('xf-button--primary')
+    expect(wrapper.text()).toBe('主要按钮')
+  })
+
+  it('hides label visually when circle has icon and text', () => {
+    const wrapper = mount(XfButton, {
+      props: { circle: true, icon: 'plus' },
+      slots: { default: '新增' },
+    })
+    expect(wrapper.find('.xf-button__text').classes()).toContain('is-hidden')
+    expect(wrapper.text()).toBe('新增')
+  })
 })

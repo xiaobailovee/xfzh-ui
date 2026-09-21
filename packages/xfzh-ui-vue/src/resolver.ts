@@ -29,6 +29,8 @@ const COMPONENTS: Record<string, { dir: string; name: string }> = {
   XfThemeToggle: { dir: 'theme-toggle', name: 'XfThemeToggle' },
   XfPagination: { dir: 'pagination', name: 'XfPagination' },
   XfTable: { dir: 'table', name: 'XfTable' },
+  XfSwitch: { dir: 'switch', name: 'XfSwitch' },
+  XfSlider: { dir: 'slider', name: 'XfSlider' },
 }
 
 const APIS: Record<string, { dir: string; name: string; as?: string }> = {

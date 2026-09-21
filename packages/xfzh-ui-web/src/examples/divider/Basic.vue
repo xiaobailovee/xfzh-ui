@@ -4,10 +4,8 @@ import { XfDivider } from 'xfzh-ui-vue'
 
 <template>
   <div>
-    <span>段落</span>
-    <xf-divider direction="vertical" />
-    <span>文本</span>
-    <xf-divider>标题</xf-divider>
-    <xf-divider dashed content-position="left">左侧标题</xf-divider>
+    <p>上方内容</p>
+    <xf-divider />
+    <p>下方内容</p>
   </div>
 </template>

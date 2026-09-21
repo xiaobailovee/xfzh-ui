@@ -24,7 +24,7 @@ export const apis: Record<string, ApiSection[]> = {
         { name: 'loading', desc: '加载中', type: 'boolean', default: 'false' },
         { name: 'block', desc: '撑满父宽', type: 'boolean', default: 'false' },
         { name: 'round', desc: '胶囊圆角', type: 'boolean', default: 'false' },
-        { name: 'circle', desc: '圆形，适合单图标', type: 'boolean', default: 'false' },
+        { name: 'circle', desc: '圆形。同时有图标和文字时只显示图标，文字仍用于无障碍名称', type: 'boolean', default: 'false' },
         { name: 'icon', desc: '前置图标名', type: 'string' },
         { name: 'nativeType', desc: '原生 type', type: "'button' | 'submit' | 'reset'", default: "'button'" },
       ],
@@ -33,12 +33,16 @@ export const apis: Record<string, ApiSection[]> = {
       title: 'Events',
       rows: [{ name: 'click', desc: '点击，禁用或加载时不触发', type: '(event: MouseEvent) => void' }],
     },
+    {
+      title: 'Slots',
+      rows: [{ name: 'default', desc: '按钮文字', type: 'slot' }],
+    },
   ],
   icon: [
     {
       title: 'Props',
       rows: [
-        { name: 'name', desc: '图标名，见 xfzh-icons', type: 'string' },
+        { name: 'name', desc: '图标名，见图标列表', type: 'string' },
         { name: 'size', desc: '边长', type: 'number | string', default: '18' },
         { name: 'color', desc: '颜色，默认继承', type: 'string' },
         { name: 'spin', desc: '旋转动画', type: 'boolean', default: 'false' },
@@ -51,11 +55,18 @@ export const apis: Record<string, ApiSection[]> = {
       rows: [
         { name: 'href', desc: '链接地址', type: 'string' },
         { name: 'target', desc: '打开方式', type: 'string' },
-        { name: 'type', desc: '语义色', type: '与 Button type 相同', default: "'default'" },
-        { name: 'underline', desc: '下划线', type: "boolean | 'hover'", default: "'hover'" },
+        { name: 'type', desc: '语义色', type: "'default' | 'primary' | 'success' | 'warning' | 'danger' | 'info'", default: "'default'" },
+        { name: 'underline', desc: '下划线。true 始终显示，false 不显示，hover 仅悬停显示', type: "boolean | 'hover'", default: "'hover'" },
+        { name: 'color', desc: '文字颜色，覆盖 type 的默认色', type: 'string' },
+        { name: 'hoverColor', desc: '悬停颜色', type: 'string' },
+        { name: 'size', desc: '尺寸，不传则继承周围字号', type: "'sm' | 'md' | 'lg'" },
         { name: 'disabled', desc: '禁用', type: 'boolean', default: 'false' },
         { name: 'icon', desc: '前置图标', type: 'string' },
       ],
+    },
+    {
+      title: 'Slots',
+      rows: [{ name: 'default', desc: '链接文字', type: 'slot' }],
     },
   ],
   typography: [
@@ -64,12 +75,33 @@ export const apis: Record<string, ApiSection[]> = {
       rows: [{ name: 'level', desc: '标题级别，渲染为 h1–h5', type: '1 | 2 | 3 | 4 | 5', default: '2' }],
     },
     {
+      title: 'XfTitle Slots',
+      rows: [{ name: 'default', desc: '标题内容', type: 'slot' }],
+    },
+    {
       title: 'XfText Props',
       rows: [
-        { name: 'type', desc: '语义色', type: '与 Button type 相同' },
+        { name: 'type', desc: '语义色', type: "'default' | 'primary' | 'success' | 'warning' | 'danger' | 'info'" },
         { name: 'size', desc: '字号', type: "'s' | 'm' | 'l'", default: "'m'" },
-        { name: 'strong / code / mark / underline / deleted / ellipsis', desc: '文字修饰', type: 'boolean' },
+        { name: 'strong', desc: '加粗', type: 'boolean', default: 'false' },
+        { name: 'code', desc: '行内代码样式。与 mark / underline / deleted 同时开启时，按 mark、code、underline、deleted 的优先顺序渲染', type: 'boolean', default: 'false' },
+        { name: 'mark', desc: '高亮', type: 'boolean', default: 'false' },
+        { name: 'underline', desc: '下划线', type: 'boolean', default: 'false' },
+        { name: 'deleted', desc: '删除线', type: 'boolean', default: 'false' },
+        { name: 'ellipsis', desc: '单行省略', type: 'boolean', default: 'false' },
       ],
+    },
+    {
+      title: 'XfText Slots',
+      rows: [{ name: 'default', desc: '文本内容', type: 'slot' }],
+    },
+    {
+      title: 'XfParagraph Props',
+      rows: [{ name: 'ellipsis', desc: '单行省略', type: 'boolean', default: 'false' }],
+    },
+    {
+      title: 'XfParagraph Slots',
+      rows: [{ name: 'default', desc: '段落内容', type: 'slot' }],
     },
   ],
   divider: [
@@ -78,8 +110,12 @@ export const apis: Record<string, ApiSection[]> = {
       rows: [
         { name: 'direction', desc: '方向', type: "'horizontal' | 'vertical'", default: "'horizontal'" },
         { name: 'dashed', desc: '虚线', type: 'boolean', default: 'false' },
-        { name: 'contentPosition', desc: '文字位置', type: "'left' | 'center' | 'right'", default: "'center'" },
+        { name: 'contentPosition', desc: '文字位置，仅水平方向且有默认插槽时生效', type: "'left' | 'center' | 'right'", default: "'center'" },
       ],
+    },
+    {
+      title: 'Slots',
+      rows: [{ name: 'default', desc: '水平分割线上的文字', type: 'slot' }],
     },
   ],
   space: [
@@ -90,6 +126,59 @@ export const apis: Record<string, ApiSection[]> = {
         { name: 'size', desc: '间距', type: 'number | string', default: '8' },
         { name: 'align', desc: '交叉轴对齐', type: "'start' | 'center' | 'end' | 'baseline'" },
         { name: 'wrap', desc: '换行', type: 'boolean', default: 'false' },
+      ],
+    },
+    {
+      title: 'Slots',
+      rows: [{ name: 'default', desc: '间距内的子节点', type: 'slot' }],
+    },
+  ],
+  switch: [
+    {
+      title: 'Props',
+      rows: [
+        { name: 'modelValue', desc: '是否打开，支持 v-model', type: 'boolean', default: 'false' },
+        { name: 'size', desc: '尺寸，不传则跟随 ConfigProvider', type: "'sm' | 'md' | 'lg'" },
+        { name: 'disabled', desc: '禁用', type: 'boolean', default: 'false' },
+        { name: 'loading', desc: '加载中，不可切换', type: 'boolean', default: 'false' },
+        { name: 'activeColor', desc: '打开时轨道颜色', type: 'string' },
+        { name: 'inactiveColor', desc: '关闭时轨道颜色', type: 'string' },
+      ],
+    },
+    {
+      title: 'Events',
+      rows: [
+        { name: 'update:modelValue', desc: '开关变化', type: '(value: boolean) => void' },
+        { name: 'change', desc: '开关变化', type: '(value: boolean) => void' },
+      ],
+    },
+  ],
+  slider: [
+    {
+      title: 'Props',
+      rows: [
+        { name: 'modelValue', desc: '当前值，支持 v-model。范围模式为 [min, max]', type: 'number | [number, number]', default: '0' },
+        { name: 'min', desc: '最小值', type: 'number', default: '0' },
+        { name: 'max', desc: '最大值', type: 'number', default: '100' },
+        { name: 'step', desc: '步长', type: 'number', default: '1' },
+        { name: 'disabled', desc: '禁用', type: 'boolean', default: 'false' },
+        { name: 'range', desc: '范围选择，显示两个滑块', type: 'boolean', default: 'false' },
+        { name: 'vertical', desc: '竖向', type: 'boolean', default: 'false' },
+        { name: 'height', desc: '竖向时的轨道高度', type: 'number | string', default: '200' },
+        { name: 'showStops', desc: '显示间断点', type: 'boolean', default: 'false' },
+        { name: 'showTooltip', desc: '悬停或拖动时显示当前值', type: 'boolean', default: 'true' },
+        { name: 'formatTooltip', desc: '格式化提示文案', type: '(value: number) => string' },
+        { name: 'marks', desc: '刻度标记，键为数值，值为文案', type: 'Record<number, string>' },
+        { name: 'size', desc: '尺寸，不传则跟随 ConfigProvider', type: "'sm' | 'md' | 'lg'" },
+        { name: 'placement', desc: '提示出现方向', type: "'top' | 'bottom' | 'left' | 'right'", default: "'top'" },
+      ],
+    },
+    {
+      title: 'Events',
+      rows: [
+        { name: 'update:modelValue', desc: '值变化', type: '(value: number | [number, number]) => void' },
+        { name: 'input', desc: '拖动过程中触发', type: '(value: number | [number, number]) => void' },
+        { name: 'change', desc: '松开或键盘调整结束后触发', type: '(value: number | [number, number]) => void' },
       ],
     },
   ],
@@ -103,6 +192,17 @@ export const apis: Record<string, ApiSection[]> = {
         { name: 'banner', desc: '通栏样式', type: 'boolean', default: 'false' },
       ],
     },
+    {
+      title: 'Events',
+      rows: [{ name: 'close', desc: '点击关闭按钮', type: '(event: MouseEvent) => void' }],
+    },
+    {
+      title: 'Slots',
+      rows: [
+        { name: 'title', desc: '标题，优先于 title 属性', type: 'slot' },
+        { name: 'default', desc: '正文', type: 'slot' },
+      ],
+    },
   ],
   tooltip: [
     {
@@ -114,13 +214,20 @@ export const apis: Record<string, ApiSection[]> = {
         { name: 'delay', desc: '显示延迟毫秒', type: 'number', default: '80' },
       ],
     },
+    {
+      title: 'Slots',
+      rows: [
+        { name: 'default', desc: '触发元素', type: 'slot' },
+        { name: 'content', desc: '提示内容，优先于 content 属性', type: 'slot' },
+      ],
+    },
   ],
   message: [
     {
       title: '方法',
       rows: [
-        { name: 'message.success / info / warning / danger', desc: '弹出对应类型提示，第二个参数为时长或传入配置对象', type: '(content: string | options, duration?: number) => number' },
-        { name: 'message.open', desc: '完整配置', type: '(options | string) => number' },
+        { name: 'message.success / info / warning / danger', desc: '弹出对应类型提示，返回实例 id。第二个参数为时长，或传入配置对象', type: '(content: string | options, duration?: number) => number' },
+        { name: 'message.open', desc: '完整配置，返回实例 id', type: '(options | string) => number' },
         { name: 'message.close', desc: '关闭指定提示', type: '(id: number) => void' },
         { name: 'message.closeAll', desc: '关闭全部提示', type: '() => void' },
       ],
@@ -146,6 +253,10 @@ export const apis: Record<string, ApiSection[]> = {
         { name: 'size', desc: '控件默认尺寸', type: "'sm' | 'md' | 'lg'", default: "'md'" },
         { name: 'zIndex', desc: '弹层起始层级', type: 'number', default: '2000' },
       ],
+    },
+    {
+      title: 'Slots',
+      rows: [{ name: 'default', desc: '受配置影响的子树', type: 'slot' }],
     },
   ],
   'theme-toggle': [

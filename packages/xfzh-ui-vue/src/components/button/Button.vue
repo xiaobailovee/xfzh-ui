@@ -20,6 +20,8 @@ const ns = useNamespace('button')
 const config = useConfig()
 const size = computed(() => props.size ?? config.value.size)
 
+const iconOnly = computed(() => Boolean(props.circle && (props.icon || props.loading)))
+
 const classes = computed(() => [
   ns.b(),
   ns.m(props.type),
@@ -55,7 +57,7 @@ function onClick(event: MouseEvent) {
   >
     <xf-icon v-if="loading" class="xf-button__icon" name="loading" spin />
     <xf-icon v-else-if="icon" class="xf-button__icon" :name="icon" />
-    <span v-if="$slots.default" class="xf-button__text">
+    <span v-if="$slots.default" :class="[ns.e('text'), ns.is('hidden', iconOnly)]">
       <slot />
     </span>
   </button>

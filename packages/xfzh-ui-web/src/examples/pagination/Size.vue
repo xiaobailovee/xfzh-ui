@@ -4,7 +4,8 @@ import { XfPagination, XfSpace } from 'xfzh-ui-vue'
 
 <template>
   <xf-space direction="vertical" :size="16">
-    <xf-pagination :total="500" show-quick-jumper />
-    <xf-pagination :total="80" simple />
+    <xf-pagination size="sm" :total="95" />
+    <xf-pagination size="md" :total="95" />
+    <xf-pagination size="lg" :total="95" />
   </xf-space>
 </template>

@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfButton, XfConfigProvider, XfSpace } from 'xfzh-ui-vue'
+import { XfButton, XfConfigProvider, XfPagination, XfSpace, XfSwitch } from 'xfzh-ui-vue'
 
 const size = ref<'sm' | 'md' | 'lg'>('md')
+const on = ref(true)
 </script>
 
 <template>
@@ -19,10 +20,12 @@ const size = ref<'sm' | 'md' | 'lg'>('md')
           lg
         </xf-button>
       </xf-space>
-      <xf-space>
+      <xf-space align="center" wrap>
         <xf-button>默认按钮</xf-button>
         <xf-button type="primary">主要按钮</xf-button>
+        <xf-switch v-model="on" />
       </xf-space>
+      <xf-pagination :total="42" />
     </xf-space>
   </xf-config-provider>
 </template>

@@ -20,6 +20,8 @@ describe('XfzhVueResolver', () => {
     expect(resolver.resolve('XfTable')?.from).toBe('xfzh-ui-vue/components/table')
     expect(resolver.resolve('XfPagination')?.from).toBe('xfzh-ui-vue/components/pagination')
     expect(resolver.resolve('XfThemeToggle')?.from).toBe('xfzh-ui-vue/components/theme-toggle')
+    expect(resolver.resolve('XfSwitch')?.from).toBe('xfzh-ui-vue/components/switch')
+    expect(resolver.resolve('XfSlider')?.from).toBe('xfzh-ui-vue/components/slider')
     expect(resolver.resolve('XfParagraph')?.from).toBe('xfzh-ui-vue/components/typography')
     expect(resolver.resolve('XfParagraph')?.name).toBe('XfParagraph')
   })

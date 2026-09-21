@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { XfTable, type XfTableColumn, type XfTableRow } from 'xfzh-ui-vue'
+import { ref } from 'vue'
+import { XfSwitch, XfTable, type XfTableColumn, type XfTableRow } from 'xfzh-ui-vue'
 
 const columns: XfTableColumn[] = [
   { key: 'name', title: '姓名', width: 100 },
@@ -33,13 +34,29 @@ const data: XfTableRow[] = [
     email: 'suwan@example.com',
   },
 ]
+
+const expandRowByClick = ref(false)
 </script>
 
 <template>
-  <xf-table :columns="columns" :data="data" :toolbar="false" expandable>
-    <template #expand="{ row }">
-      <p>电话：{{ row.phone }}</p>
-      <p>邮箱：{{ row.email }}</p>
-    </template>
-  </xf-table>
+  <div class="doc-demo-play">
+    <xf-table
+      :columns="columns"
+      :data="data"
+      :toolbar="false"
+      expandable
+      :expand-row-by-click="expandRowByClick"
+    >
+      <template #expand="{ row }">
+        <p>电话：{{ row.phone }}</p>
+        <p>邮箱：{{ row.email }}</p>
+      </template>
+    </xf-table>
+    <div class="doc-demo-toolbar">
+      <label class="doc-demo-field">
+        <span>点击行展开</span>
+        <xf-switch v-model="expandRowByClick" />
+      </label>
+    </div>
+  </div>
 </template>

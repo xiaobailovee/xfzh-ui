@@ -3,6 +3,8 @@ import { XfConfigProvider } from './components/config-provider'
 import { XfButton } from './components/button'
 import { XfIcon } from './components/icon'
 import { XfLink } from './components/link'
+import { XfSwitch } from './components/switch'
+import { XfSlider } from './components/slider'
 import { XfTitle, XfText, XfParagraph } from './components/typography'
 import { XfDivider } from './components/divider'
 import { XfSpace } from './components/space'
@@ -34,6 +36,8 @@ const components = [
   XfThemeToggle,
   XfPagination,
   XfTable,
+  XfSwitch,
+  XfSlider,
 ]
 
 export const XfzhUI: Plugin = {
@@ -61,6 +65,8 @@ export {
   XfThemeToggle,
   XfPagination,
   XfTable,
+  XfSwitch,
+  XfSlider,
   message,
   XfMessage,
 }
@@ -69,6 +75,9 @@ export default XfzhUI
 
 export type { XfConfig, XfSize, XfThemeMode } from './composables/useConfig'
 export type { XfButtonProps, XfButtonType } from './components/button/button'
+export type { XfLinkProps, XfLinkUnderline } from './components/link/link'
+export type { XfSwitchProps } from './components/switch/switch'
+export type { XfSliderMarks, XfSliderProps, XfSliderValue } from './components/slider/slider'
 export type { XfAlertType } from './components/alert/alert'
 export type { XfMessageOptions, XfMessageType } from './components/message/message'
 export type { XfBackTopProps } from './components/back-top/back-top'

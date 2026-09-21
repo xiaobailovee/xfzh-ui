@@ -1,31 +1,51 @@
 .xf-link {
+  --xf-link-color: var(--xf-color-text);
+  --xf-link-hover-color: var(--xf-color-primary-hover);
+
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  color: var(--xf-color-text);
+  color: var(--xf-link-color);
   text-decoration: none;
   cursor: pointer;
   font-size: inherit;
   transition: color var(--xf-duration-fast) var(--xf-easing);
 
+  &--sm {
+    font-size: var(--xf-font-size-s);
+  }
+
+  &--md {
+    font-size: var(--xf-font-size-m);
+  }
+
+  &--lg {
+    font-size: var(--xf-font-size-l);
+  }
+
   &--primary {
-    color: var(--xf-color-primary);
+    --xf-link-color: var(--xf-color-primary);
+    --xf-link-hover-color: var(--xf-color-primary-hover);
   }
 
   &--success {
-    color: var(--xf-color-success);
+    --xf-link-color: var(--xf-color-success);
+    --xf-link-hover-color: var(--xf-color-success-hover);
   }
 
   &--warning {
-    color: var(--xf-color-warning);
+    --xf-link-color: var(--xf-color-warning);
+    --xf-link-hover-color: var(--xf-color-warning-hover);
   }
 
   &--danger {
-    color: var(--xf-color-danger);
+    --xf-link-color: var(--xf-color-danger);
+    --xf-link-hover-color: var(--xf-color-danger-hover);
   }
 
   &--info {
-    color: var(--xf-color-info);
+    --xf-link-color: var(--xf-color-info);
+    --xf-link-hover-color: var(--xf-color-info-hover);
   }
 
   &.is-underline {
@@ -39,7 +59,7 @@
   }
 
   &:hover:not(.is-disabled) {
-    color: var(--xf-color-primary-hover);
+    color: var(--xf-link-hover-color);
   }
 
   &.is-disabled {
