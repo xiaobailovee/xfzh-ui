@@ -101,6 +101,136 @@ import SpaceAlign from './examples/space/Align.vue'
 import spaceAlignSrc from './examples/space/Align.vue?raw'
 import SpaceWrap from './examples/space/Wrap.vue'
 import spaceWrapSrc from './examples/space/Wrap.vue?raw'
+import GridBasic from './examples/grid/Basic.vue'
+import gridBasicSrc from './examples/grid/Basic.vue?raw'
+import GridGutter from './examples/grid/Gutter.vue'
+import gridGutterSrc from './examples/grid/Gutter.vue?raw'
+import GridOffset from './examples/grid/Offset.vue'
+import gridOffsetSrc from './examples/grid/Offset.vue?raw'
+import GridJustify from './examples/grid/Justify.vue'
+import gridJustifySrc from './examples/grid/Justify.vue?raw'
+import GridAlign from './examples/grid/Align.vue'
+import gridAlignSrc from './examples/grid/Align.vue?raw'
+import GridResponsive from './examples/grid/Responsive.vue'
+import gridResponsiveSrc from './examples/grid/Responsive.vue?raw'
+import GridNested from './examples/grid/Nested.vue'
+import gridNestedSrc from './examples/grid/Nested.vue?raw'
+import GridFlex from './examples/grid/Flex.vue'
+import gridFlexSrc from './examples/grid/Flex.vue?raw'
+import GridOrder from './examples/grid/Order.vue'
+import gridOrderSrc from './examples/grid/Order.vue?raw'
+import GridWrap from './examples/grid/Wrap.vue'
+import gridWrapSrc from './examples/grid/Wrap.vue?raw'
+import GridColumns from './examples/grid/Columns.vue'
+import gridColumnsSrc from './examples/grid/Columns.vue?raw'
+import LayoutBasic from './examples/layout/Basic.vue'
+import layoutBasicSrc from './examples/layout/Basic.vue?raw'
+import LayoutSider from './examples/layout/Sider.vue'
+import layoutSiderSrc from './examples/layout/Sider.vue?raw'
+import LayoutNested from './examples/layout/Nested.vue'
+import layoutNestedSrc from './examples/layout/Nested.vue?raw'
+import LayoutHeaderSider from './examples/layout/HeaderSider.vue'
+import layoutHeaderSiderSrc from './examples/layout/HeaderSider.vue?raw'
+import LayoutCollapsible from './examples/layout/Collapsible.vue'
+import layoutCollapsibleSrc from './examples/layout/Collapsible.vue?raw'
+import LayoutCustomTrigger from './examples/layout/CustomTrigger.vue'
+import layoutCustomTriggerSrc from './examples/layout/CustomTrigger.vue?raw'
+import LayoutSize from './examples/layout/Size.vue'
+import layoutSizeSrc from './examples/layout/Size.vue?raw'
+import LayoutTheme from './examples/layout/Theme.vue'
+import layoutThemeSrc from './examples/layout/Theme.vue?raw'
+import LayoutPlacement from './examples/layout/Placement.vue'
+import layoutPlacementSrc from './examples/layout/Placement.vue?raw'
+import LayoutResponsive from './examples/layout/Responsive.vue'
+import layoutResponsiveSrc from './examples/layout/Responsive.vue?raw'
+import LayoutSticky from './examples/layout/Sticky.vue'
+import layoutStickySrc from './examples/layout/Sticky.vue?raw'
+import LayoutOverlay from './examples/layout/Overlay.vue'
+import layoutOverlaySrc from './examples/layout/Overlay.vue?raw'
+import MenuBasic from './examples/menu/Basic.vue'
+import menuBasicSrc from './examples/menu/Basic.vue?raw'
+import MenuHorizontal from './examples/menu/Horizontal.vue'
+import menuHorizontalSrc from './examples/menu/Horizontal.vue?raw'
+import MenuVertical from './examples/menu/Vertical.vue'
+import menuVerticalSrc from './examples/menu/Vertical.vue?raw'
+import MenuCollapse from './examples/menu/Collapse.vue'
+import menuCollapseSrc from './examples/menu/Collapse.vue?raw'
+import MenuAccordion from './examples/menu/Accordion.vue'
+import menuAccordionSrc from './examples/menu/Accordion.vue?raw'
+import MenuGroup from './examples/menu/Group.vue'
+import menuGroupSrc from './examples/menu/Group.vue?raw'
+import MenuTheme from './examples/menu/Theme.vue'
+import menuThemeSrc from './examples/menu/Theme.vue?raw'
+import MenuColor from './examples/menu/Color.vue'
+import menuColorSrc from './examples/menu/Color.vue?raw'
+import MenuDisabled from './examples/menu/Disabled.vue'
+import menuDisabledSrc from './examples/menu/Disabled.vue?raw'
+import MenuSlot from './examples/menu/Slot.vue'
+import menuSlotSrc from './examples/menu/Slot.vue?raw'
+import MenuIndent from './examples/menu/Indent.vue'
+import menuIndentSrc from './examples/menu/Indent.vue?raw'
+import MenuSider from './examples/menu/Sider.vue'
+import menuSiderSrc from './examples/menu/Sider.vue?raw'
+import NavbarBasic from './examples/navbar/Basic.vue'
+import navbarBasicSrc from './examples/navbar/Basic.vue?raw'
+import NavbarExtra from './examples/navbar/Extra.vue'
+import navbarExtraSrc from './examples/navbar/Extra.vue?raw'
+import NavbarMenu from './examples/navbar/Menu.vue'
+import navbarMenuSrc from './examples/navbar/Menu.vue?raw'
+import NavbarGhost from './examples/navbar/Ghost.vue'
+import navbarGhostSrc from './examples/navbar/Ghost.vue?raw'
+import NavbarTheme from './examples/navbar/Theme.vue'
+import navbarThemeSrc from './examples/navbar/Theme.vue?raw'
+import NavbarLayout from './examples/navbar/Layout.vue'
+import navbarLayoutSrc from './examples/navbar/Layout.vue?raw'
+import BreadcrumbBasic from './examples/breadcrumb/Basic.vue'
+import breadcrumbBasicSrc from './examples/breadcrumb/Basic.vue?raw'
+import BreadcrumbSeparator from './examples/breadcrumb/Separator.vue'
+import breadcrumbSeparatorSrc from './examples/breadcrumb/Separator.vue?raw'
+import BreadcrumbSeparatorIcon from './examples/breadcrumb/SeparatorIcon.vue'
+import breadcrumbSeparatorIconSrc from './examples/breadcrumb/SeparatorIcon.vue?raw'
+import BreadcrumbIcon from './examples/breadcrumb/Icon.vue'
+import breadcrumbIconSrc from './examples/breadcrumb/Icon.vue?raw'
+import BreadcrumbDropdown from './examples/breadcrumb/Dropdown.vue'
+import breadcrumbDropdownSrc from './examples/breadcrumb/Dropdown.vue?raw'
+import BreadcrumbOverflow from './examples/breadcrumb/Overflow.vue'
+import breadcrumbOverflowSrc from './examples/breadcrumb/Overflow.vue?raw'
+import BreadcrumbSize from './examples/breadcrumb/Size.vue'
+import breadcrumbSizeSrc from './examples/breadcrumb/Size.vue?raw'
+import BreadcrumbSlot from './examples/breadcrumb/Slot.vue'
+import breadcrumbSlotSrc from './examples/breadcrumb/Slot.vue?raw'
+import BreadcrumbLayout from './examples/breadcrumb/Layout.vue'
+import breadcrumbLayoutSrc from './examples/breadcrumb/Layout.vue?raw'
+import TabsBasic from './examples/tabs/Basic.vue'
+import tabsBasicSrc from './examples/tabs/Basic.vue?raw'
+import TabsSlot from './examples/tabs/Slot.vue'
+import tabsSlotSrc from './examples/tabs/Slot.vue?raw'
+import TabsType from './examples/tabs/Type.vue'
+import tabsTypeSrc from './examples/tabs/Type.vue?raw'
+import TabsPosition from './examples/tabs/Position.vue'
+import tabsPositionSrc from './examples/tabs/Position.vue?raw'
+import TabsEditable from './examples/tabs/Editable.vue'
+import tabsEditableSrc from './examples/tabs/Editable.vue?raw'
+import TabsDisabled from './examples/tabs/Disabled.vue'
+import tabsDisabledSrc from './examples/tabs/Disabled.vue?raw'
+import TabsStretch from './examples/tabs/Stretch.vue'
+import tabsStretchSrc from './examples/tabs/Stretch.vue?raw'
+import TabsExtra from './examples/tabs/Extra.vue'
+import tabsExtraSrc from './examples/tabs/Extra.vue?raw'
+import TabsGutter from './examples/tabs/Gutter.vue'
+import tabsGutterSrc from './examples/tabs/Gutter.vue?raw'
+import TabsSize from './examples/tabs/Size.vue'
+import tabsSizeSrc from './examples/tabs/Size.vue?raw'
+import TabsIcon from './examples/tabs/Icon.vue'
+import tabsIconSrc from './examples/tabs/Icon.vue?raw'
+import TabsLazy from './examples/tabs/Lazy.vue'
+import tabsLazySrc from './examples/tabs/Lazy.vue?raw'
+import TabsBeforeLeave from './examples/tabs/BeforeLeave.vue'
+import tabsBeforeLeaveSrc from './examples/tabs/BeforeLeave.vue?raw'
+import TabsCentered from './examples/tabs/Centered.vue'
+import tabsCenteredSrc from './examples/tabs/Centered.vue?raw'
+import TabsOverflow from './examples/tabs/Overflow.vue'
+import tabsOverflowSrc from './examples/tabs/Overflow.vue?raw'
 import AlertBasic from './examples/alert/Basic.vue'
 import alertBasicSrc from './examples/alert/Basic.vue?raw'
 import AlertClosable from './examples/alert/Closable.vue'
@@ -272,6 +402,83 @@ export const demos: Record<string, DemoEntry[]> = {
     { title: '间距', component: SpaceSize, source: spaceSizeSrc },
     { title: '对齐', component: SpaceAlign, source: spaceAlignSrc },
     { title: '换行', component: SpaceWrap, source: spaceWrapSrc },
+  ],
+  grid: [
+    { title: '基础栏数', component: GridBasic, source: gridBasicSrc },
+    { title: '区块间隔', component: GridGutter, source: gridGutterSrc },
+    { title: '左右偏移', component: GridOffset, source: gridOffsetSrc },
+    { title: '水平对齐', component: GridJustify, source: gridJustifySrc },
+    { title: '垂直对齐', component: GridAlign, source: gridAlignSrc },
+    { title: '响应式', component: GridResponsive, source: gridResponsiveSrc },
+    { title: '栅格嵌套', component: GridNested, source: gridNestedSrc },
+    { title: 'Flex 填充', component: GridFlex, source: gridFlexSrc },
+    { title: '排序与推移', component: GridOrder, source: gridOrderSrc },
+    { title: '换行', component: GridWrap, source: gridWrapSrc },
+    { title: '自定义栏数', component: GridColumns, source: gridColumnsSrc },
+  ],
+  layout: [
+    { title: '基础结构', component: LayoutBasic, source: layoutBasicSrc },
+    { title: '侧栏', component: LayoutSider, source: layoutSiderSrc },
+    { title: '侧栏通高', component: LayoutNested, source: layoutNestedSrc },
+    { title: '页头通栏', component: LayoutHeaderSider, source: layoutHeaderSiderSrc },
+    { title: '可折叠', component: LayoutCollapsible, source: layoutCollapsibleSrc },
+    { title: '自定义触发', component: LayoutCustomTrigger, source: layoutCustomTriggerSrc },
+    { title: '尺寸', component: LayoutSize, source: layoutSizeSrc },
+    { title: '浅色与深色', component: LayoutTheme, source: layoutThemeSrc },
+    { title: '右侧侧栏', component: LayoutPlacement, source: layoutPlacementSrc },
+    { title: '响应式', component: LayoutResponsive, source: layoutResponsiveSrc },
+    { title: '吸顶页头', component: LayoutSticky, source: layoutStickySrc },
+    { title: '覆盖式侧栏', component: LayoutOverlay, source: layoutOverlaySrc },
+  ],
+  menu: [
+    { title: '内嵌菜单', component: MenuBasic, source: menuBasicSrc },
+    { title: '水平菜单', component: MenuHorizontal, source: menuHorizontalSrc },
+    { title: '垂直菜单', component: MenuVertical, source: menuVerticalSrc },
+    { title: '收起', component: MenuCollapse, source: menuCollapseSrc },
+    { title: '手风琴', component: MenuAccordion, source: menuAccordionSrc },
+    { title: '分组与分割', component: MenuGroup, source: menuGroupSrc },
+    { title: '浅色与深色', component: MenuTheme, source: menuThemeSrc },
+    { title: '颜色', component: MenuColor, source: menuColorSrc },
+    { title: '禁用与危险', component: MenuDisabled, source: menuDisabledSrc },
+    { title: '插槽结构', component: MenuSlot, source: menuSlotSrc },
+    { title: '缩进', component: MenuIndent, source: menuIndentSrc },
+    { title: '侧栏中使用', component: MenuSider, source: menuSiderSrc },
+  ],
+  navbar: [
+    { title: '基础用法', component: NavbarBasic, source: navbarBasicSrc },
+    { title: '品牌与操作', component: NavbarExtra, source: navbarExtraSrc },
+    { title: '嵌入水平菜单', component: NavbarMenu, source: navbarMenuSrc },
+    { title: '透明', component: NavbarGhost, source: navbarGhostSrc },
+    { title: '深色', component: NavbarTheme, source: navbarThemeSrc },
+    { title: '在布局中使用', component: NavbarLayout, source: navbarLayoutSrc },
+  ],
+  breadcrumb: [
+    { title: '基础用法', component: BreadcrumbBasic, source: breadcrumbBasicSrc },
+    { title: '分隔符', component: BreadcrumbSeparator, source: breadcrumbSeparatorSrc },
+    { title: '图标分隔', component: BreadcrumbSeparatorIcon, source: breadcrumbSeparatorIconSrc },
+    { title: '图标', component: BreadcrumbIcon, source: breadcrumbIconSrc },
+    { title: '下拉子项', component: BreadcrumbDropdown, source: breadcrumbDropdownSrc },
+    { title: '溢出折叠', component: BreadcrumbOverflow, source: breadcrumbOverflowSrc },
+    { title: '不同尺寸', component: BreadcrumbSize, source: breadcrumbSizeSrc },
+    { title: '插槽结构', component: BreadcrumbSlot, source: breadcrumbSlotSrc },
+    { title: '在布局中使用', component: BreadcrumbLayout, source: breadcrumbLayoutSrc },
+  ],
+  tabs: [
+    { title: '基础用法', component: TabsBasic, source: tabsBasicSrc },
+    { title: '插槽结构', component: TabsSlot, source: tabsSlotSrc },
+    { title: '样式', component: TabsType, source: tabsTypeSrc },
+    { title: '位置', component: TabsPosition, source: tabsPositionSrc },
+    { title: '可编辑', component: TabsEditable, source: tabsEditableSrc },
+    { title: '禁用', component: TabsDisabled, source: tabsDisabledSrc },
+    { title: '拉伸', component: TabsStretch, source: tabsStretchSrc },
+    { title: '额外操作', component: TabsExtra, source: tabsExtraSrc },
+    { title: '间距', component: TabsGutter, source: tabsGutterSrc },
+    { title: '不同尺寸', component: TabsSize, source: tabsSizeSrc },
+    { title: '图标', component: TabsIcon, source: tabsIconSrc },
+    { title: '延迟渲染', component: TabsLazy, source: tabsLazySrc },
+    { title: '切换前确认', component: TabsBeforeLeave, source: tabsBeforeLeaveSrc },
+    { title: '居中', component: TabsCentered, source: tabsCenteredSrc },
+    { title: '溢出滚动', component: TabsOverflow, source: tabsOverflowSrc },
   ],
   alert: [
     { title: '提示类型', component: AlertBasic, source: alertBasicSrc },

@@ -62,9 +62,13 @@
   --xf-color-info: #7a9bb8;
   --xf-color-info-hover: #93b0c8;
   --xf-color-info-soft: rgb(122 155 184 / 16%);
+  --xf-layout-sider-dark-bg: #101214;
+  --xf-layout-sider-dark-color: #e8e6e1;
   --xf-shadow-s: 0 1px 2px rgb(0 0 0 / 40%);
   --xf-shadow-m: 0 4px 16px rgb(0 0 0 / 45%);
   --xf-shadow-l: 0 16px 48px rgb(0 0 0 / 55%);
+  --xf-layout-sider-dark-bg: #101214;
+  --xf-layout-sider-dark-color: #e8e6e1;
 }
 
 :root {
@@ -81,6 +85,11 @@
   --xf-space-8: 32px;
   --xf-space-10: 40px;
   --xf-space-12: 48px;
+  --xf-screen-sm: 576px;
+  --xf-screen-md: 768px;
+  --xf-screen-lg: 992px;
+  --xf-screen-xl: 1200px;
+  --xf-screen-xxl: 1600px;
   --xf-font-sans: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
   --xf-font-serif: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
   --xf-font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
@@ -111,6 +120,10 @@
   --xf-scrollbar-thumb: var(--xf-color-primary);
   --xf-scrollbar-thumb-hover: var(--xf-color-primary-hover);
   --xf-scrollbar-track: transparent;
+  --xf-layout-header-height: 56px;
+  --xf-layout-footer-height: 56px;
+  --xf-layout-sider-dark-bg: #1c1e20;
+  --xf-layout-sider-dark-color: #e8e6e1;
 }
 
 html,

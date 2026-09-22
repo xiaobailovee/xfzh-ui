@@ -61,6 +61,11 @@ const shared = tokens.shared
       <code>--xf-space-{{ key }}</code> · {{ value }}
     </p>
 
+    <h2>断点</h2>
+    <p v-for="(value, key) in shared.screen" :key="key">
+      <code>--xf-screen-{{ key }}</code> · {{ value }}
+    </p>
+
     <h2>动效</h2>
     <p>duration {{ shared.duration.normal }} · easing {{ shared.easing }}</p>
   </article>

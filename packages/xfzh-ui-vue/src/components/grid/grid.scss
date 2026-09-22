@@ -1,0 +1,57 @@
+.xf-row {
+  display: flex;
+  flex-wrap: wrap;
+  box-sizing: border-box;
+  min-width: 0;
+  margin-inline: calc(var(--xf-row-gutter-x, 0px) / -2);
+  row-gap: var(--xf-row-gutter-y, 0px);
+  transition:
+    margin-inline var(--xf-duration-normal) var(--xf-easing),
+    row-gap var(--xf-duration-normal) var(--xf-easing);
+
+  &.is-nowrap {
+    flex-wrap: nowrap;
+  }
+}
+
+.xf-col {
+  box-sizing: border-box;
+  min-width: 0;
+  flex: 0 0 auto;
+  width: calc(100% * var(--xf-col-span, 24) / var(--xf-row-columns, 24));
+  max-width: calc(100% * var(--xf-col-span, 24) / var(--xf-row-columns, 24));
+  margin-inline-start: calc(100% * var(--xf-col-offset, 0) / var(--xf-row-columns, 24));
+  padding-inline: calc(var(--xf-row-gutter-x, 0px) / 2);
+  order: var(--xf-col-order, 0);
+  transition:
+    width var(--xf-duration-normal) var(--xf-easing),
+    max-width var(--xf-duration-normal) var(--xf-easing),
+    margin-inline-start var(--xf-duration-normal) var(--xf-easing),
+    padding-inline var(--xf-duration-fast) var(--xf-easing),
+    inset-inline-start var(--xf-duration-normal) var(--xf-easing),
+    order var(--xf-duration-fast) var(--xf-easing);
+
+  &.is-shifted {
+    position: relative;
+    inset-inline-start: calc(
+      100% * (var(--xf-col-push, 0) - var(--xf-col-pull, 0)) / var(--xf-row-columns, 24)
+    );
+  }
+
+  &.is-flex {
+    flex: var(--xf-col-flex);
+    width: auto;
+    max-width: none;
+  }
+
+  &.is-hidden {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xf-row,
+  .xf-col {
+    transition: none;
+  }
+}

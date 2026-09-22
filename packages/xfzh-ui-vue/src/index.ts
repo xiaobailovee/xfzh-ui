@@ -8,6 +8,12 @@ import { XfSlider } from './components/slider'
 import { XfTitle, XfText, XfParagraph } from './components/typography'
 import { XfDivider } from './components/divider'
 import { XfSpace } from './components/space'
+import { XfRow, XfCol } from './components/grid'
+import { XfLayout, XfHeader, XfFooter, XfContent, XfSider } from './components/layout'
+import { XfMenu, XfMenuItem, XfSubMenu, XfMenuGroup, XfMenuDivider } from './components/menu'
+import { XfNavbar } from './components/navbar'
+import { XfBreadcrumb, XfBreadcrumbItem } from './components/breadcrumb'
+import { XfTabs, XfTabPane } from './components/tabs'
 import { XfAlert } from './components/alert'
 import { XfTooltip } from './components/tooltip'
 import { XfBackTop } from './components/back-top'
@@ -30,6 +36,23 @@ const components = [
   XfParagraph,
   XfDivider,
   XfSpace,
+  XfRow,
+  XfCol,
+  XfLayout,
+  XfHeader,
+  XfFooter,
+  XfContent,
+  XfSider,
+  XfMenu,
+  XfMenuItem,
+  XfSubMenu,
+  XfMenuGroup,
+  XfMenuDivider,
+  XfNavbar,
+  XfBreadcrumb,
+  XfBreadcrumbItem,
+  XfTabs,
+  XfTabPane,
   XfAlert,
   XfTooltip,
   XfBackTop,
@@ -59,6 +82,23 @@ export {
   XfParagraph,
   XfDivider,
   XfSpace,
+  XfRow,
+  XfCol,
+  XfLayout,
+  XfHeader,
+  XfFooter,
+  XfContent,
+  XfSider,
+  XfMenu,
+  XfMenuItem,
+  XfSubMenu,
+  XfMenuGroup,
+  XfMenuDivider,
+  XfNavbar,
+  XfBreadcrumb,
+  XfBreadcrumbItem,
+  XfTabs,
+  XfTabPane,
   XfAlert,
   XfTooltip,
   XfBackTop,
@@ -78,6 +118,59 @@ export type { XfButtonProps, XfButtonType } from './components/button/button'
 export type { XfLinkProps, XfLinkUnderline } from './components/link/link'
 export type { XfSwitchProps } from './components/switch/switch'
 export type { XfSliderMarks, XfSliderProps, XfSliderValue } from './components/slider/slider'
+export type {
+  XfBreakpoint,
+  XfColProps,
+  XfColSize,
+  XfColSizeObject,
+  XfGutter,
+  XfResponsive,
+  XfRowAlign,
+  XfRowGutter,
+  XfRowJustify,
+  XfRowProps,
+} from './components/grid/grid'
+export { XF_BREAKPOINT_MIN, XF_BREAKPOINTS } from './components/grid/grid'
+export type {
+  XfContentProps,
+  XfFooterProps,
+  XfHeaderProps,
+  XfLayoutDirection,
+  XfLayoutOverflow,
+  XfLayoutProps,
+  XfSiderCollapseType,
+  XfSiderPlacement,
+  XfSiderProps,
+  XfSiderTheme,
+} from './components/layout/layout'
+export type {
+  XfMenuClickInfo,
+  XfMenuGroupProps,
+  XfMenuItemData,
+  XfMenuItemProps,
+  XfMenuItemType,
+  XfMenuMode,
+  XfMenuProps,
+  XfMenuTheme,
+  XfMenuTrigger,
+  XfSubMenuProps,
+} from './components/menu/menu'
+export type { XfNavbarProps } from './components/navbar/navbar'
+export type {
+  XfBreadcrumbClickInfo,
+  XfBreadcrumbItemData,
+  XfBreadcrumbItemProps,
+  XfBreadcrumbProps,
+  XfBreadcrumbTo,
+} from './components/breadcrumb/breadcrumb'
+export type {
+  XfTabItemData,
+  XfTabPaneProps,
+  XfTabPosition,
+  XfTabsEditAction,
+  XfTabsProps,
+  XfTabsType,
+} from './components/tabs/tabs'
 export type { XfAlertType } from './components/alert/alert'
 export type { XfMessageOptions, XfMessageType } from './components/message/message'
 export type { XfBackTopProps } from './components/back-top/back-top'
@@ -100,6 +193,7 @@ export type {
   XfTableSortOrder,
   XfTableSortState,
 } from './components/table/table'
+export { useBreakpoint } from './composables/useBreakpoint'
 export { useConfig } from './composables/useConfig'
 export { useNamespace } from './composables/useNamespace'
 export { useZIndex } from './composables/useZIndex'
