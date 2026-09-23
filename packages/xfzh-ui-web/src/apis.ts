@@ -26,8 +26,8 @@ export const apis: Record<string, ApiSection[]> = {
         { name: 'round', desc: '胶囊圆角', type: 'boolean', default: 'false' },
         { name: 'circle', desc: '圆形。同时有图标和文字时只显示图标，文字仍用于无障碍名称', type: 'boolean', default: 'false' },
         { name: 'icon', desc: '前置图标名', type: 'string' },
-        { name: 'nativeType', desc: '原生 type', type: "'button' | 'submit' | 'reset'", default: "'button'" },
-      ],
+        { name: 'nativeType', desc: '原生 type', type: "'button' | 'submit' | 'reset'", default: "'button'" }
+],
     },
     {
       title: 'Events',
@@ -36,8 +36,8 @@ export const apis: Record<string, ApiSection[]> = {
     {
       title: 'Slots',
       rows: [{ name: 'default', desc: '按钮文字', type: 'slot' }],
-    },
-  ],
+    }
+],
   icon: [
     {
       title: 'Props',
@@ -45,10 +45,10 @@ export const apis: Record<string, ApiSection[]> = {
         { name: 'name', desc: '图标名，见图标列表', type: 'string' },
         { name: 'size', desc: '边长', type: 'number | string', default: '18' },
         { name: 'color', desc: '颜色，默认继承', type: 'string' },
-        { name: 'spin', desc: '旋转动画', type: 'boolean', default: 'false' },
-      ],
-    },
-  ],
+        { name: 'spin', desc: '旋转动画', type: 'boolean', default: 'false' }
+],
+    }
+],
   link: [
     {
       title: 'Props',
@@ -61,18 +61,19 @@ export const apis: Record<string, ApiSection[]> = {
         { name: 'hoverColor', desc: '悬停颜色', type: 'string' },
         { name: 'size', desc: '尺寸，不传则继承周围字号', type: "'sm' | 'md' | 'lg'" },
         { name: 'disabled', desc: '禁用', type: 'boolean', default: 'false' },
-        { name: 'icon', desc: '前置图标', type: 'string' },
-      ],
+        { name: 'icon', desc: '前置图标', type: 'string' }
+],
     },
     {
       title: 'Slots',
       rows: [{ name: 'default', desc: '链接文字', type: 'slot' }],
-    },
-  ],
+    }
+],
   typography: [
     {
       title: 'XfTitle Props',
-      rows: [{ name: 'level', desc: '标题级别，渲染为 h1–h5', type: '1 | 2 | 3 | 4 | 5', default: '2' }],
+      rows: [{ name: 'level', desc: '标题级别，渲染为 h1–h5', type: '1 | 2 | 3 | 4 | 5', default: '2' }
+],
     },
     {
       title: 'XfTitle Slots',
@@ -88,8 +89,8 @@ export const apis: Record<string, ApiSection[]> = {
         { name: 'mark', desc: '高亮', type: 'boolean', default: 'false' },
         { name: 'underline', desc: '下划线', type: 'boolean', default: 'false' },
         { name: 'deleted', desc: '删除线', type: 'boolean', default: 'false' },
-        { name: 'ellipsis', desc: '单行省略', type: 'boolean', default: 'false' },
-      ],
+        { name: 'ellipsis', desc: '单行省略', type: 'boolean', default: 'false' }
+],
     },
     {
       title: 'XfText Slots',
@@ -97,27 +98,28 @@ export const apis: Record<string, ApiSection[]> = {
     },
     {
       title: 'XfParagraph Props',
-      rows: [{ name: 'ellipsis', desc: '单行省略', type: 'boolean', default: 'false' }],
+      rows: [{ name: 'ellipsis', desc: '单行省略', type: 'boolean', default: 'false' }
+],
     },
     {
       title: 'XfParagraph Slots',
       rows: [{ name: 'default', desc: '段落内容', type: 'slot' }],
-    },
-  ],
+    }
+],
   divider: [
     {
       title: 'Props',
       rows: [
         { name: 'direction', desc: '方向', type: "'horizontal' | 'vertical'", default: "'horizontal'" },
         { name: 'dashed', desc: '虚线', type: 'boolean', default: 'false' },
-        { name: 'contentPosition', desc: '文字位置，仅水平方向且有默认插槽时生效', type: "'left' | 'center' | 'right'", default: "'center'" },
-      ],
+        { name: 'contentPosition', desc: '文字位置，仅水平方向且有默认插槽时生效', type: "'left' | 'center' | 'right'", default: "'center'" }
+],
     },
     {
       title: 'Slots',
       rows: [{ name: 'default', desc: '水平分割线上的文字', type: 'slot' }],
-    },
-  ],
+    }
+],
   space: [
     {
       title: 'Props',
@@ -125,14 +127,14 @@ export const apis: Record<string, ApiSection[]> = {
         { name: 'direction', desc: '排列方向', type: "'horizontal' | 'vertical'", default: "'horizontal'" },
         { name: 'size', desc: '间距', type: 'number | string', default: '8' },
         { name: 'align', desc: '交叉轴对齐', type: "'start' | 'center' | 'end' | 'baseline'" },
-        { name: 'wrap', desc: '换行', type: 'boolean', default: 'false' },
-      ],
+        { name: 'wrap', desc: '换行', type: 'boolean', default: 'false' }
+],
     },
     {
       title: 'Slots',
       rows: [{ name: 'default', desc: '间距内的子节点', type: 'slot' }],
-    },
-  ],
+    }
+],
   grid: [
     {
       title: 'XfRow Props',
@@ -142,8 +144,8 @@ export const apis: Record<string, ApiSection[]> = {
         { name: 'align', desc: '垂直对齐。可按断点传入对象', type: "'top' | 'middle' | 'bottom' | 'stretch' | 'start' | 'center' | 'end' | Partial<Record<Breakpoint, ...>>", default: "'top'" },
         { name: 'wrap', desc: '是否换行', type: 'boolean', default: 'true' },
         { name: 'columns', desc: '总栏数，默认 24，子栏 span 按此计算', type: 'number', default: '24' },
-        { name: 'tag', desc: '根节点标签', type: 'string', default: "'div'" },
-      ],
+        { name: 'tag', desc: '根节点标签', type: 'string', default: "'div'" }
+],
     },
     {
       title: 'XfRow Slots',
@@ -164,8 +166,8 @@ export const apis: Record<string, ApiSection[]> = {
         { name: 'lg', desc: '≥ 992px', type: 'number | ColSize' },
         { name: 'xl', desc: '≥ 1200px', type: 'number | ColSize' },
         { name: 'xxl', desc: '≥ 1600px', type: 'number | ColSize' },
-        { name: 'tag', desc: '根节点标签', type: 'string', default: "'div'" },
-      ],
+        { name: 'tag', desc: '根节点标签', type: 'string', default: "'div'" }
+],
     },
     {
       title: 'XfCol Slots',
@@ -174,10 +176,10 @@ export const apis: Record<string, ApiSection[]> = {
     {
       title: 'Composables',
       rows: [
-        { name: 'useBreakpoint', desc: '读取当前视口断点，阈值对应 --xf-screen-*', type: "() => Ref<'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'xxl'>" },
-      ],
-    },
-  ],
+        { name: 'useBreakpoint', desc: '读取当前视口断点，阈值对应 --xf-screen-*', type: "() => Ref<'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'xxl'>" }
+],
+    }
+],
   layout: [
     {
       title: 'XfLayout Props',
@@ -185,8 +187,8 @@ export const apis: Record<string, ApiSection[]> = {
         { name: 'direction', desc: '排列方向。auto 时含页头或页脚则纵向，含侧栏则横向', type: "'auto' | 'horizontal' | 'vertical'", default: "'auto'" },
         { name: 'hasSider', desc: '是否按侧栏横向排列。不传则根据子节点推断', type: 'boolean' },
         { name: 'fill', desc: '高度撑满父容器', type: 'boolean', default: 'false' },
-        { name: 'tag', desc: '根节点标签', type: 'string', default: "'div'" },
-      ],
+        { name: 'tag', desc: '根节点标签', type: 'string', default: "'div'" }
+],
     },
     {
       title: 'XfLayout Slots',
@@ -199,16 +201,16 @@ export const apis: Record<string, ApiSection[]> = {
         { name: 'padding', desc: '水平内边距，页头可用', type: 'number | string', default: '16' },
         { name: 'sticky', desc: '在滚动容器内吸顶或吸底', type: 'boolean', default: 'false' },
         { name: 'bordered', desc: '显示分隔线', type: 'boolean', default: 'true' },
-        { name: 'tag', desc: '根节点标签', type: 'string', default: "header 为 'header'，footer 为 'footer'" },
-      ],
+        { name: 'tag', desc: '根节点标签', type: 'string', default: "header 为 'header'，footer 为 'footer'" }
+],
     },
     {
       title: 'XfContent Props',
       rows: [
         { name: 'padding', desc: '内边距', type: 'number | string', default: '16' },
         { name: 'overflow', desc: '溢出方式', type: "'auto' | 'hidden' | 'visible'", default: "'auto'" },
-        { name: 'tag', desc: '根节点标签', type: 'string', default: "'main'" },
-      ],
+        { name: 'tag', desc: '根节点标签', type: 'string', default: "'main'" }
+],
     },
     {
       title: 'XfSider Props',
@@ -225,32 +227,32 @@ export const apis: Record<string, ApiSection[]> = {
         { name: 'theme', desc: '侧栏配色', type: "'light' | 'dark'", default: "'light'" },
         { name: 'overlay', desc: '浮于内容之上，不挤占主栏宽度', type: 'boolean', default: 'false' },
         { name: 'zeroWidthTriggerStyle', desc: '宽度为 0 时边缘按钮的样式', type: 'CSSProperties' },
-        { name: 'tag', desc: '根节点标签', type: 'string', default: "'aside'" },
-      ],
+        { name: 'tag', desc: '根节点标签', type: 'string', default: "'aside'" }
+],
     },
     {
       title: 'XfSider Events',
       rows: [
         { name: 'update:collapsed', desc: '收起状态变化', type: '(collapsed: boolean) => void' },
         { name: 'collapse', desc: '收起状态变化，type 为 click 或 responsive', type: "(collapsed: boolean, type: 'click' | 'responsive') => void" },
-        { name: 'breakpoint', desc: '当前视口是否小于指定断点', type: '(broken: boolean) => void' },
-      ],
+        { name: 'breakpoint', desc: '当前视口是否小于指定断点', type: '(broken: boolean) => void' }
+],
     },
     {
       title: 'XfSider Slots',
       rows: [
         { name: 'default', desc: '侧栏内容，作用域参数 collapsed', type: '{ collapsed: boolean }' },
-        { name: 'trigger', desc: '折叠触发器，作用域参数 collapsed', type: '{ collapsed: boolean }' },
-      ],
+        { name: 'trigger', desc: '折叠触发器，作用域参数 collapsed', type: '{ collapsed: boolean }' }
+],
     },
     {
       title: '样式约定',
       rows: [
         { name: 'xf-sider-label', desc: '侧栏文案。收起时隐藏，只保留图标', type: 'class' },
-        { name: 'XfMenu', desc: '放入侧栏时自动继承收起状态与配色；收起后子菜单以浮层展开', type: '约定' },
-      ],
-    },
-  ],
+        { name: 'XfMenu', desc: '放入侧栏时自动继承收起状态与配色；收起后子菜单以浮层展开', type: '约定' }
+],
+    }
+],
   menu: [
     {
       title: 'XfMenu Props',
@@ -275,8 +277,8 @@ export const apis: Record<string, ApiSection[]> = {
         { name: 'activeBackgroundColor', desc: '选中项背景色', type: 'string' },
         { name: 'activeTextColor', desc: '选中项文字颜色', type: 'string' },
         { name: 'items', desc: '数据驱动的菜单项，可与插槽混用', type: 'XfMenuItemData[]' },
-        { name: 'tag', desc: '根节点标签', type: 'string', default: "'nav'" },
-      ],
+        { name: 'tag', desc: '根节点标签', type: 'string', default: "'nav'" }
+],
     },
     {
       title: 'XfMenu Events',
@@ -285,8 +287,8 @@ export const apis: Record<string, ApiSection[]> = {
         { name: 'update:openKeys', desc: '展开项变化', type: '(keys: string[]) => void' },
         { name: 'click', desc: '点击条目，禁用项不触发', type: '(info: { index: string; path: string[]; event: Event }) => void' },
         { name: 'select', desc: '选中变化', type: '(info: { index: string; path: string[]; event: Event }) => void' },
-        { name: 'openChange', desc: '展开项变化', type: '(keys: string[]) => void' },
-      ],
+        { name: 'openChange', desc: '展开项变化', type: '(keys: string[]) => void' }
+],
     },
     {
       title: 'XfMenu Slots',
@@ -304,8 +306,8 @@ export const apis: Record<string, ApiSection[]> = {
         { name: 'target', desc: '链接打开方式', type: 'string' },
         { name: 'title', desc: '收起时的提示文案，默认与 label 相同', type: 'string' },
         { name: 'type', desc: '节点类型。有 children 且非 group/item 时视为子菜单', type: "'item' | 'submenu' | 'group' | 'divider'" },
-        { name: 'children', desc: '子项', type: 'XfMenuItemData[]' },
-      ],
+        { name: 'children', desc: '子项', type: 'XfMenuItemData[]' }
+],
     },
     {
       title: 'XfMenuItem Props',
@@ -316,8 +318,8 @@ export const apis: Record<string, ApiSection[]> = {
         { name: 'danger', desc: '危险样式', type: 'boolean', default: 'false' },
         { name: 'href', desc: '渲染为链接', type: 'string' },
         { name: 'target', desc: '链接打开方式', type: 'string' },
-        { name: 'title', desc: '收起时的提示文案', type: 'string' },
-      ],
+        { name: 'title', desc: '收起时的提示文案', type: 'string' }
+],
     },
     {
       title: 'XfSubMenu Props',
@@ -325,14 +327,14 @@ export const apis: Record<string, ApiSection[]> = {
         { name: 'index', desc: '唯一标识', type: 'string' },
         { name: 'icon', desc: '图标名', type: 'string' },
         { name: 'disabled', desc: '禁用', type: 'boolean', default: 'false' },
-        { name: 'title', desc: '标题。也可通过 title 插槽传入', type: 'string' },
-      ],
+        { name: 'title', desc: '标题。也可通过 title 插槽传入', type: 'string' }
+],
     },
     {
       title: 'XfMenuGroup Props',
       rows: [{ name: 'title', desc: '分组标题', type: 'string' }],
-    },
-  ],
+    }
+],
   navbar: [
     {
       title: 'Props',
@@ -342,18 +344,18 @@ export const apis: Record<string, ApiSection[]> = {
         { name: 'sticky', desc: '吸顶', type: 'boolean', default: 'false' },
         { name: 'ghost', desc: '透明底', type: 'boolean', default: 'false' },
         { name: 'theme', desc: '配色', type: "'light' | 'dark'", default: "'light'" },
-        { name: 'tag', desc: '根节点标签', type: 'string', default: "'div'" },
-      ],
+        { name: 'tag', desc: '根节点标签', type: 'string', default: "'div'" }
+],
     },
     {
       title: 'Slots',
       rows: [
         { name: 'brand', desc: '左侧品牌区', type: 'slot' },
         { name: 'default', desc: '中部内容，可放入水平菜单', type: 'slot' },
-        { name: 'extra', desc: '右侧操作区', type: 'slot' },
-      ],
-    },
-  ],
+        { name: 'extra', desc: '右侧操作区', type: 'slot' }
+],
+    }
+],
   breadcrumb: [
     {
       title: 'XfBreadcrumb Props',
@@ -363,8 +365,8 @@ export const apis: Record<string, ApiSection[]> = {
         { name: 'items', desc: '数据驱动的路径项，可与插槽二选一', type: 'XfBreadcrumbItemData[]' },
         { name: 'maxCount', desc: '最多显示的项数，超出时中间折叠为下拉', type: 'number' },
         { name: 'size', desc: '尺寸，不传则跟随 ConfigProvider', type: "'sm' | 'md' | 'lg'" },
-        { name: 'tag', desc: '根节点标签', type: 'string', default: "'nav'" },
-      ],
+        { name: 'tag', desc: '根节点标签', type: 'string', default: "'nav'" }
+],
     },
     {
       title: 'XfBreadcrumb Events',
@@ -374,8 +376,8 @@ export const apis: Record<string, ApiSection[]> = {
       title: 'XfBreadcrumb Slots',
       rows: [
         { name: 'default', desc: '路径项，可使用 xf-breadcrumb-item', type: 'slot' },
-        { name: 'separator', desc: '自定义分隔符', type: 'slot' },
-      ],
+        { name: 'separator', desc: '自定义分隔符', type: 'slot' }
+],
     },
     {
       title: 'XfBreadcrumbItemData',
@@ -388,8 +390,8 @@ export const apis: Record<string, ApiSection[]> = {
         { name: 'target', desc: '链接打开方式', type: 'string' },
         { name: 'icon', desc: '前置图标名', type: 'string' },
         { name: 'disabled', desc: '禁用', type: 'boolean' },
-        { name: 'children', desc: '下拉子项', type: 'XfBreadcrumbItemData[]' },
-      ],
+        { name: 'children', desc: '下拉子项', type: 'XfBreadcrumbItemData[]' }
+],
     },
     {
       title: 'XfBreadcrumbItem Props',
@@ -400,10 +402,10 @@ export const apis: Record<string, ApiSection[]> = {
         { name: 'target', desc: '链接打开方式', type: 'string' },
         { name: 'icon', desc: '前置图标名', type: 'string' },
         { name: 'disabled', desc: '禁用', type: 'boolean', default: 'false' },
-        { name: 'isLast', desc: '是否为当前页。不传则按在列表中的位置推断', type: 'boolean' },
-      ],
-    },
-  ],
+        { name: 'isLast', desc: '是否为当前页。不传则按在列表中的位置推断', type: 'boolean' }
+],
+    }
+],
   tabs: [
     {
       title: 'XfTabs Props',
@@ -423,8 +425,8 @@ export const apis: Record<string, ApiSection[]> = {
         { name: 'destroyOnHide', desc: '隐藏时销毁面板', type: 'boolean', default: 'false' },
         { name: 'lazy', desc: '首次选中后再渲染面板', type: 'boolean', default: 'false' },
         { name: 'beforeLeave', desc: '切换前钩子，返回 false 则取消', type: '(active, previous) => boolean | Promise<boolean>' },
-        { name: 'items', desc: '数据驱动的标签项，可与插槽混用', type: 'XfTabItemData[]' },
-      ],
+        { name: 'items', desc: '数据驱动的标签项，可与插槽混用', type: 'XfTabItemData[]' }
+],
     },
     {
       title: 'XfTabs Events',
@@ -434,8 +436,8 @@ export const apis: Record<string, ApiSection[]> = {
         { name: 'tab-change / change', desc: '当前项变化', type: '(name: string) => void' },
         { name: 'tab-remove', desc: '点击关闭', type: '(name: string) => void' },
         { name: 'tab-add', desc: '点击新增', type: '() => void' },
-        { name: 'edit', desc: '新增或关闭', type: "(name: string | undefined, action: 'add' | 'remove') => void" },
-      ],
+        { name: 'edit', desc: '新增或关闭', type: "(name: string | undefined, action: 'add' | 'remove') => void" }
+],
     },
     {
       title: 'XfTabs Slots',
@@ -445,8 +447,8 @@ export const apis: Record<string, ApiSection[]> = {
         { name: 'extra-left', desc: '标签栏左侧操作', type: 'slot' },
         { name: 'add-icon', desc: '新增按钮内容', type: 'slot' },
         { name: 'panel', desc: '数据项面板。参数 { item }', type: 'slot' },
-        { name: '[item.name]', desc: '指定数据项的面板', type: 'slot' },
-      ],
+        { name: '[item.name]', desc: '指定数据项的面板', type: 'slot' }
+],
     },
     {
       title: 'XfTabItemData',
@@ -457,8 +459,8 @@ export const apis: Record<string, ApiSection[]> = {
         { name: 'disabled', desc: '禁用', type: 'boolean' },
         { name: 'closable', desc: '是否显示关闭。false 时即使 editable 也不显示', type: 'boolean' },
         { name: 'lazy', desc: '该项按需渲染', type: 'boolean' },
-        { name: 'content', desc: '面板文案，也可用 panel 插槽', type: 'string' },
-      ],
+        { name: 'content', desc: '面板文案，也可用 panel 插槽', type: 'string' }
+],
     },
     {
       title: 'XfTabPane Props',
@@ -469,14 +471,14 @@ export const apis: Record<string, ApiSection[]> = {
         { name: 'disabled', desc: '禁用', type: 'boolean', default: 'false' },
         { name: 'closable', desc: '是否显示关闭', type: 'boolean' },
         { name: 'lazy', desc: '首次选中后再渲染', type: 'boolean', default: 'false' },
-        { name: 'forceRender', desc: '即使未选中也预先渲染', type: 'boolean', default: 'false' },
-      ],
+        { name: 'forceRender', desc: '即使未选中也预先渲染', type: 'boolean', default: 'false' }
+],
     },
     {
       title: 'XfTabPane Slots',
       rows: [{ name: 'default', desc: '面板内容', type: 'slot' }],
-    },
-  ],
+    }
+],
   modal: [
     {
       title: 'XfModal Props',
@@ -518,8 +520,8 @@ export const apis: Record<string, ApiSection[]> = {
         { name: 'loading', desc: '内容区加载状态', type: 'boolean', default: 'false' },
         { name: 'bodyStyle', desc: '内容区样式', type: 'Record<string, string>' },
         { name: 'panelClass', desc: '面板类名', type: 'string' },
-        { name: 'beforeClose', desc: '关闭前回调，返回 false 则取消关闭', type: '(reason: XfModalCloseReason) => boolean | void | Promise<boolean | void>' },
-      ],
+        { name: 'beforeClose', desc: '关闭前回调，返回 false 则取消关闭', type: '(reason: XfModalCloseReason) => boolean | void | Promise<boolean | void>' }
+],
     },
     {
       title: 'XfModal Events',
@@ -531,8 +533,8 @@ export const apis: Record<string, ApiSection[]> = {
         { name: 'closed', desc: '关闭动画结束', type: '() => void' },
         { name: 'ok', desc: '点击确定，或 actions 中 key 为 ok 的按钮', type: '() => void' },
         { name: 'cancel', desc: '点击取消，或 actions 中 key 为 cancel 的按钮', type: '() => void' },
-        { name: 'action', desc: '点击 actions 中的任意按钮', type: '(action: XfModalAction) => void' },
-      ],
+        { name: 'action', desc: '点击 actions 中的任意按钮', type: '(action: XfModalAction) => void' }
+],
     },
     {
       title: 'XfModal Slots',
@@ -543,8 +545,8 @@ export const apis: Record<string, ApiSection[]> = {
         { name: 'subtitle', desc: '副标题', type: 'slot' },
         { name: 'extra', desc: '标题栏右侧、关闭按钮之前', type: 'slot' },
         { name: 'close-icon', desc: '关闭按钮图标', type: 'slot' },
-        { name: 'footer', desc: '底部。参数 { actions, close }', type: 'slot' },
-      ],
+        { name: 'footer', desc: '底部。参数 { actions, close }', type: 'slot' }
+],
     },
     {
       title: 'XfModalAction',
@@ -560,10 +562,10 @@ export const apis: Record<string, ApiSection[]> = {
         { name: 'loading', desc: '加载中', type: 'boolean' },
         { name: 'icon', desc: '图标名', type: 'string' },
         { name: 'autofocus', desc: '打开后聚焦该按钮', type: 'boolean' },
-        { name: 'close', desc: '点击后关闭。ok 默认跟随 closeOnOk，cancel 默认为 true，其余默认为 false', type: 'boolean' },
-      ],
-    },
-  ],
+        { name: 'close', desc: '点击后关闭。ok 默认跟随 closeOnOk，cancel 默认为 true，其余默认为 false', type: 'boolean' }
+],
+    }
+],
   switch: [
     {
       title: 'Props',
@@ -573,17 +575,17 @@ export const apis: Record<string, ApiSection[]> = {
         { name: 'disabled', desc: '禁用', type: 'boolean', default: 'false' },
         { name: 'loading', desc: '加载中，不可切换', type: 'boolean', default: 'false' },
         { name: 'activeColor', desc: '打开时轨道颜色', type: 'string' },
-        { name: 'inactiveColor', desc: '关闭时轨道颜色', type: 'string' },
-      ],
+        { name: 'inactiveColor', desc: '关闭时轨道颜色', type: 'string' }
+],
     },
     {
       title: 'Events',
       rows: [
         { name: 'update:modelValue', desc: '开关变化', type: '(value: boolean) => void' },
-        { name: 'change', desc: '开关变化', type: '(value: boolean) => void' },
-      ],
-    },
-  ],
+        { name: 'change', desc: '开关变化', type: '(value: boolean) => void' }
+],
+    }
+],
   slider: [
     {
       title: 'Props',
@@ -601,18 +603,18 @@ export const apis: Record<string, ApiSection[]> = {
         { name: 'formatTooltip', desc: '格式化提示文案', type: '(value: number) => string' },
         { name: 'marks', desc: '刻度标记，键为数值，值为文案', type: 'Record<number, string>' },
         { name: 'size', desc: '尺寸，不传则跟随 ConfigProvider', type: "'sm' | 'md' | 'lg'" },
-        { name: 'placement', desc: '提示出现方向', type: "'top' | 'bottom' | 'left' | 'right'", default: "'top'" },
-      ],
+        { name: 'placement', desc: '提示出现方向', type: "'top' | 'bottom' | 'left' | 'right'", default: "'top'" }
+],
     },
     {
       title: 'Events',
       rows: [
         { name: 'update:modelValue', desc: '值变化', type: '(value: number | [number, number]) => void' },
         { name: 'input', desc: '拖动过程中触发', type: '(value: number | [number, number]) => void' },
-        { name: 'change', desc: '松开或键盘调整结束后触发', type: '(value: number | [number, number]) => void' },
-      ],
-    },
-  ],
+        { name: 'change', desc: '松开或键盘调整结束后触发', type: '(value: number | [number, number]) => void' }
+],
+    }
+],
   alert: [
     {
       title: 'Props',
@@ -620,8 +622,8 @@ export const apis: Record<string, ApiSection[]> = {
         { name: 'type', desc: '状态', type: "'success' | 'warning' | 'danger' | 'info'", default: "'info'" },
         { name: 'title', desc: '标题', type: 'string' },
         { name: 'closable', desc: '显示关闭按钮', type: 'boolean', default: 'false' },
-        { name: 'banner', desc: '通栏样式', type: 'boolean', default: 'false' },
-      ],
+        { name: 'banner', desc: '通栏样式', type: 'boolean', default: 'false' }
+],
     },
     {
       title: 'Events',
@@ -631,10 +633,66 @@ export const apis: Record<string, ApiSection[]> = {
       title: 'Slots',
       rows: [
         { name: 'title', desc: '标题，优先于 title 属性', type: 'slot' },
-        { name: 'default', desc: '正文', type: 'slot' },
-      ],
+        { name: 'default', desc: '正文', type: 'slot' }
+],
+    }
+],
+  timeline: [
+    {
+      title: 'XfTimeline Props',
+      rows: [
+        { name: 'mode', desc: '节点与内容的相对位置。alternate 时奇偶项分列两侧', type: "'left' | 'right' | 'alternate'", default: "'left'" },
+        { name: 'direction', desc: '轴线方向', type: "'vertical' | 'horizontal'", default: "'vertical'" },
+        { name: 'reverse', desc: '反转 items 的顺序。尾节点仍留在末尾。插槽内容请自行排列', type: 'boolean', default: 'false' },
+        { name: 'pending', desc: '在末尾追加尾节点。传入字符串作为文案；true 时显示「进行中」', type: 'boolean | string', default: 'false' },
+        { name: 'size', desc: '尺寸，不传则跟随 ConfigProvider', type: "'sm' | 'md' | 'lg'" },
+        { name: 'items', desc: '数据驱动的节点。传入后不再渲染默认插槽', type: 'XfTimelineItemData[]' }
+],
     },
-  ],
+    {
+      title: 'XfTimeline Slots',
+      rows: [
+        { name: 'default', desc: '节点，可使用 xf-timeline-item。传入 items 时不渲染', type: 'slot' },
+        { name: 'pending', desc: '尾节点正文，优先于 pending 文案', type: 'slot' }
+],
+    },
+    {
+      title: 'XfTimelineItemData',
+      rows: [
+        { name: 'key', desc: '唯一标识', type: 'string' },
+        { name: 'time', desc: '时间', type: 'string' },
+        { name: 'title', desc: '标题', type: 'string' },
+        { name: 'content', desc: '正文', type: 'string' },
+        { name: 'type', desc: '节点语义色', type: "'primary' | 'success' | 'warning' | 'danger' | 'info'", default: "'primary'" },
+        { name: 'color', desc: '自定义节点颜色，优先于 type', type: 'string' },
+        { name: 'icon', desc: '节点图标名。传入后节点改为圆形图标', type: 'string' },
+        { name: 'hollow', desc: '空心节点', type: 'boolean', default: 'false' },
+        { name: 'placement', desc: '横向时内容在轴线上方或下方', type: "'top' | 'bottom'" }
+],
+    },
+    {
+      title: 'XfTimelineItem Props',
+      rows: [
+        { name: 'time', desc: '时间', type: 'string' },
+        { name: 'title', desc: '标题', type: 'string' },
+        { name: 'type', desc: '节点语义色', type: "'primary' | 'success' | 'warning' | 'danger' | 'info'", default: "'primary'" },
+        { name: 'color', desc: '自定义节点颜色，优先于 type', type: 'string' },
+        { name: 'icon', desc: '节点图标名', type: 'string' },
+        { name: 'hollow', desc: '空心节点', type: 'boolean', default: 'false' },
+        { name: 'placement', desc: '横向时内容在轴线上方或下方', type: "'top' | 'bottom'" },
+        { name: 'pending', desc: '作为尾节点，连线改为虚线', type: 'boolean', default: 'false' }
+],
+    },
+    {
+      title: 'XfTimelineItem Slots',
+      rows: [
+        { name: 'default', desc: '正文', type: 'slot' },
+        { name: 'title', desc: '标题，优先于 title 属性', type: 'slot' },
+        { name: 'time', desc: '时间，优先于 time 属性', type: 'slot' },
+        { name: 'dot', desc: '自定义节点', type: 'slot' }
+],
+    }
+],
   tooltip: [
     {
       title: 'Props',
@@ -642,17 +700,17 @@ export const apis: Record<string, ApiSection[]> = {
         { name: 'content', desc: '提示文案，也可用 content 插槽', type: 'string' },
         { name: 'placement', desc: '方向', type: "'top' | 'bottom' | 'left' | 'right'", default: "'top'" },
         { name: 'disabled', desc: '禁用', type: 'boolean', default: 'false' },
-        { name: 'delay', desc: '显示延迟毫秒', type: 'number', default: '80' },
-      ],
+        { name: 'delay', desc: '显示延迟毫秒', type: 'number', default: '80' }
+],
     },
     {
       title: 'Slots',
       rows: [
         { name: 'default', desc: '触发元素', type: 'slot' },
-        { name: 'content', desc: '提示内容，优先于 content 属性', type: 'slot' },
-      ],
-    },
-  ],
+        { name: 'content', desc: '提示内容，优先于 content 属性', type: 'slot' }
+],
+    }
+],
   message: [
     {
       title: '方法',
@@ -660,8 +718,8 @@ export const apis: Record<string, ApiSection[]> = {
         { name: 'message.success / info / warning / danger', desc: '弹出对应类型提示，返回实例 id。第二个参数为时长，或传入配置对象', type: '(content: string | options, duration?: number) => number' },
         { name: 'message.open', desc: '完整配置，返回实例 id', type: '(options | string) => number' },
         { name: 'message.close', desc: '关闭指定提示', type: '(id: number) => void' },
-        { name: 'message.closeAll', desc: '关闭全部提示', type: '() => void' },
-      ],
+        { name: 'message.closeAll', desc: '关闭全部提示', type: '() => void' }
+],
     },
     {
       title: 'Options',
@@ -671,10 +729,10 @@ export const apis: Record<string, ApiSection[]> = {
         { name: 'duration', desc: '自动关闭的毫秒数，0 表示不自动关闭', type: 'number', default: '3000' },
         { name: 'closable', desc: '显示关闭按钮。duration 为 0 时默认 true', type: 'boolean', default: 'false' },
         { name: 'icon', desc: '自定义图标名', type: 'string' },
-        { name: 'color', desc: '自定义文字与图标颜色', type: 'string' },
-      ],
-    },
-  ],
+        { name: 'color', desc: '自定义文字与图标颜色', type: 'string' }
+],
+    }
+],
   'config-provider': [
     {
       title: 'Props',
@@ -682,14 +740,14 @@ export const apis: Record<string, ApiSection[]> = {
         { name: 'prefix', desc: '类名前缀', type: 'string', default: "'xf'" },
         { name: 'theme', desc: '主题', type: "'light' | 'dark' | 'system'", default: "'system'" },
         { name: 'size', desc: '控件默认尺寸', type: "'sm' | 'md' | 'lg'", default: "'md'" },
-        { name: 'zIndex', desc: '弹层起始层级', type: 'number', default: '2000' },
-      ],
+        { name: 'zIndex', desc: '弹层起始层级', type: 'number', default: '2000' }
+],
     },
     {
       title: 'Slots',
       rows: [{ name: 'default', desc: '受配置影响的子树', type: 'slot' }],
-    },
-  ],
+    }
+],
   'theme-toggle': [
     {
       title: 'Props',
@@ -704,16 +762,16 @@ export const apis: Record<string, ApiSection[]> = {
         { name: 'duration', desc: '过渡时长，毫秒', type: 'number', default: '2000' },
         { name: 'size', desc: '尺寸，不传则跟随 ConfigProvider', type: "'sm' | 'md' | 'lg'" },
         { name: 'round', desc: '圆形按钮', type: 'boolean', default: 'false' },
-        { name: 'disabled', desc: '禁用', type: 'boolean', default: 'false' },
-      ],
+        { name: 'disabled', desc: '禁用', type: 'boolean', default: 'false' }
+],
     },
     {
       title: 'Events',
       rows: [
         { name: 'update:modelValue', desc: '主题变化，值为 light 或 dark', type: "(theme: 'light' | 'dark') => void" },
         { name: 'change', desc: '主题变化', type: "(theme: 'light' | 'dark') => void" },
-        { name: 'click', desc: '点击按钮时触发', type: '(event: MouseEvent) => void' },
-      ],
+        { name: 'click', desc: '点击按钮时触发', type: '(event: MouseEvent) => void' }
+],
     },
     {
       title: 'Slots',
@@ -726,10 +784,10 @@ export const apis: Record<string, ApiSection[]> = {
         { name: 'options.mode', desc: '过渡模式，同 transition', type: 'XfThemeTransition', default: "'fade'" },
         { name: 'options.duration', desc: '时长，毫秒', type: 'number', default: '2000' },
         { name: 'options.origin', desc: '扩散原点，视口坐标。circle-click 使用点击位置', type: '{ x: number; y: number }' },
-        { name: 'options.update', desc: '切换时同步更新的回调，会等它完成后再拍新快照', type: '() => void | Promise<void>' },
-      ],
-    },
-  ],
+        { name: 'options.update', desc: '切换时同步更新的回调，会等它完成后再拍新快照', type: '() => void | Promise<void>' }
+],
+    }
+],
   pagination: [
     {
       title: 'Props',
@@ -744,18 +802,18 @@ export const apis: Record<string, ApiSection[]> = {
         { name: 'hideOnSinglePage', desc: '仅一页时隐藏', type: 'boolean', default: 'false' },
         { name: 'simple', desc: '简洁模式，只显示当前页 / 总页数', type: 'boolean', default: 'false' },
         { name: 'disabled', desc: '禁用', type: 'boolean', default: 'false' },
-        { name: 'size', desc: '尺寸，不传则跟随 ConfigProvider', type: "'sm' | 'md' | 'lg'" },
-      ],
+        { name: 'size', desc: '尺寸，不传则跟随 ConfigProvider', type: "'sm' | 'md' | 'lg'" }
+],
     },
     {
       title: 'Events',
       rows: [
         { name: 'update:current', desc: '当前页变化', type: '(page: number) => void' },
         { name: 'update:pageSize', desc: '每页条数变化', type: '(size: number) => void' },
-        { name: 'change', desc: '页码或每页条数变化', type: '(current: number, pageSize: number) => void' },
-      ],
-    },
-  ],
+        { name: 'change', desc: '页码或每页条数变化', type: '(current: number, pageSize: number) => void' }
+],
+    }
+],
   backtop: [
     {
       title: 'Props',
@@ -763,8 +821,8 @@ export const apis: Record<string, ApiSection[]> = {
         { name: 'target', desc: '滚动容器，CSS 选择器或元素。默认监听 window', type: 'string | HTMLElement' },
         { name: 'visibilityHeight', desc: '滚动超过该高度后显示', type: 'number', default: '200' },
         { name: 'right', desc: '距离右边缘', type: 'number', default: '40' },
-        { name: 'bottom', desc: '距离底边缘', type: 'number', default: '40' },
-      ],
+        { name: 'bottom', desc: '距离底边缘', type: 'number', default: '40' }
+],
     },
     {
       title: 'Events',
@@ -773,8 +831,8 @@ export const apis: Record<string, ApiSection[]> = {
     {
       title: 'Slots',
       rows: [{ name: 'default', desc: '自定义按钮内容', type: 'slot' }],
-    },
-  ],
+    }
+],
   table: [
     {
       title: 'Props',
@@ -826,8 +884,8 @@ export const apis: Record<string, ApiSection[]> = {
         { name: 'spanMethod', desc: '合并单元格', type: '(param) => [rowspan, colspan] | { rowspan, colspan }' },
         { name: 'pagination', desc: '分页。true 为前端分页，默认每页 10 条；传入 total 时按服务端分页。档位见 pageSizeOptions', type: 'boolean | XfTablePagination', default: 'false' },
         { name: 'rowClassName', desc: '行类名', type: 'string | ((row, index) => string)' },
-        { name: 'showOverflowTooltip', desc: '省略内容时显示 Tooltip', type: 'boolean', default: 'false' },
-      ],
+        { name: 'showOverflowTooltip', desc: '省略内容时显示 Tooltip', type: 'boolean', default: 'false' }
+],
     },
     {
       title: 'Column',
@@ -853,8 +911,8 @@ export const apis: Record<string, ApiSection[]> = {
         { name: 'filterMethod / onFilter', desc: '筛选函数', type: '(value, row, column?) => boolean' },
         { name: 'filteredValue / defaultFilteredValue', desc: '受控 / 默认筛选值', type: 'Array<string | number | boolean>' },
         { name: 'resizable', desc: '拖拽调整列宽', type: 'boolean', default: 'false' },
-        { name: 'actions', desc: '该列作为操作列时的图标按钮，优先于表格 actions', type: 'XfTableAction[]' },
-      ],
+        { name: 'actions', desc: '该列作为操作列时的图标按钮，优先于表格 actions', type: 'XfTableAction[]' }
+],
     },
     {
       title: 'Pagination',
@@ -868,8 +926,8 @@ export const apis: Record<string, ApiSection[]> = {
         { name: 'showTotal', desc: '显示总条数', type: 'boolean', default: 'true' },
         { name: 'hideOnSinglePage', desc: '仅一页时隐藏', type: 'boolean', default: 'false' },
         { name: 'simple', desc: '简洁页码', type: 'boolean', default: 'false' },
-        { name: 'disabled', desc: '禁用', type: 'boolean', default: 'false' },
-      ],
+        { name: 'disabled', desc: '禁用', type: 'boolean', default: 'false' }
+],
     },
     {
       title: 'Action',
@@ -880,8 +938,8 @@ export const apis: Record<string, ApiSection[]> = {
         { name: 'type', desc: '危险操作用 danger，图标为朱砂色', type: "'default' | 'danger'", default: "'default'" },
         { name: 'disabled', desc: '禁用该操作', type: 'boolean | ((row, index) => boolean)' },
         { name: 'hidden', desc: '隐藏该操作', type: 'boolean | ((row, index) => boolean)' },
-        { name: 'onClick', desc: '点击回调。也可监听表格 action 事件', type: '(row, index) => void' },
-      ],
+        { name: 'onClick', desc: '点击回调。也可监听表格 action 事件', type: '(row, index) => void' }
+],
     },
     {
       title: 'Events',
@@ -902,8 +960,8 @@ export const apis: Record<string, ApiSection[]> = {
         { name: 'page-change', desc: '分页变化', type: '(current, pageSize) => void' },
         { name: 'change', desc: '排序、筛选或分页变化', type: '(payload) => void' },
         { name: 'visible-change', desc: '列显示变化', type: '(keys: string[]) => void' },
-        { name: 'action', desc: '点击操作列图标', type: '(action, row, index) => void' },
-      ],
+        { name: 'action', desc: '点击操作列图标', type: '(action, row, index) => void' }
+],
     },
     {
       title: 'Methods',
@@ -918,8 +976,8 @@ export const apis: Record<string, ApiSection[]> = {
         { name: 'clearFilter', desc: '清空筛选，可传入列 key', type: '(keys?: string[]) => void' },
         { name: 'sort', desc: '手动排序', type: "(key, order) => void" },
         { name: 'scrollTo', desc: '滚动内容区', type: '(options | number) => void' },
-        { name: 'doLayout', desc: '重新计算固定列与滚动状态', type: '() => void' },
-      ],
+        { name: 'doLayout', desc: '重新计算固定列与滚动状态', type: '() => void' }
+],
     },
     {
       title: 'Slots',
@@ -931,8 +989,8 @@ export const apis: Record<string, ApiSection[]> = {
         { name: 'expand', desc: '展开行内容。参数 { row, index }', type: 'slot' },
         { name: 'empty', desc: '空状态', type: 'slot' },
         { name: 'summary', desc: '合计单元格。参数 { index, column, value }', type: 'slot' },
-        { name: 'footer', desc: '表格底部、分页上方', type: 'slot' },
-      ],
-    },
-  ],
+        { name: 'footer', desc: '表格底部、分页上方', type: 'slot' }
+],
+    }
+],
 }

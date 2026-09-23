@@ -108,6 +108,7 @@ const ns = useNamespace('table')
 const config = useConfig()
 const slots = useSlots()
 const rootRef = ref<HTMLElement | null>(null)
+
 const scrollerRef = ref<HTMLElement | null>(null)
 const settingRef = ref<HTMLElement | null>(null)
 const filterPanelRef = ref<HTMLElement | null>(null)
@@ -1250,6 +1251,7 @@ defineExpose({
       v-if="filterColumn"
       ref="filterPanelRef"
       :class="[ns.e('panel'), ns.e('filter-panel')]"
+
       :style="{ top: `${filterPos.top}px`, left: `${filterPos.left}px` }"
       @click.stop
     >

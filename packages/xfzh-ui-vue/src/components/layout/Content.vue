@@ -19,7 +19,7 @@ const style = computed(() => ({
 </script>
 
 <template>
-  <component :is="tag" :class="ns.b()" :style="style">
+  <component :is="tag" :class="[ns.b()]" :style="style">
     <slot />
   </component>
 </template>

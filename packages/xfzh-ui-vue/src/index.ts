@@ -14,6 +14,7 @@ import { XfMenu, XfMenuItem, XfSubMenu, XfMenuGroup, XfMenuDivider } from './com
 import { XfNavbar } from './components/navbar'
 import { XfBreadcrumb, XfBreadcrumbItem } from './components/breadcrumb'
 import { XfTabs, XfTabPane } from './components/tabs'
+import { XfTimeline, XfTimelineItem } from './components/timeline'
 import { XfModal } from './components/modal'
 import { XfAlert } from './components/alert'
 import { XfTooltip } from './components/tooltip'
@@ -54,6 +55,8 @@ const components = [
   XfBreadcrumbItem,
   XfTabs,
   XfTabPane,
+  XfTimeline,
+  XfTimelineItem,
   XfModal,
   XfAlert,
   XfTooltip,
@@ -101,6 +104,8 @@ export {
   XfBreadcrumbItem,
   XfTabs,
   XfTabPane,
+  XfTimeline,
+  XfTimelineItem,
   XfModal,
   XfAlert,
   XfTooltip,
@@ -174,6 +179,15 @@ export type {
   XfTabsProps,
   XfTabsType,
 } from './components/tabs/tabs'
+export type {
+  XfTimelineDirection,
+  XfTimelineItemData,
+  XfTimelineItemProps,
+  XfTimelineMode,
+  XfTimelinePlacement,
+  XfTimelineProps,
+  XfTimelineType,
+} from './components/timeline/timeline'
 export type {
   XfModalAction,
   XfModalAlign,

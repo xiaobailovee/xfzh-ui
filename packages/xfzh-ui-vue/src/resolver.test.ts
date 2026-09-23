@@ -33,6 +33,8 @@ describe('XfzhVueResolver', () => {
     expect(resolver.resolve('XfBreadcrumbItem')?.name).toBe('XfBreadcrumbItem')
     expect(resolver.resolve('XfTabs')?.from).toBe('xfzh-ui-vue/components/tabs')
     expect(resolver.resolve('XfTabPane')?.name).toBe('XfTabPane')
+    expect(resolver.resolve('XfTimeline')?.from).toBe('xfzh-ui-vue/components/timeline')
+    expect(resolver.resolve('XfTimelineItem')?.name).toBe('XfTimelineItem')
     expect(resolver.resolve('XfModal')?.from).toBe('xfzh-ui-vue/components/modal')
     expect(resolver.resolve('XfParagraph')?.from).toBe('xfzh-ui-vue/components/typography')
     expect(resolver.resolve('XfParagraph')?.name).toBe('XfParagraph')

@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
+import { inject, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { useNamespace } from '../../composables/useNamespace'
 import { useZIndex } from '../../composables/useZIndex'
+import { breadcrumbContextKey } from './breadcrumb'
 
 defineOptions({ name: 'XfBreadcrumbOverlay' })
 
@@ -16,6 +17,7 @@ const emit = defineEmits<{
 }>()
 
 const ns = useNamespace('breadcrumb')
+const breadcrumb = inject(breadcrumbContextKey, null)
 const { next } = useZIndex()
 const popperRef = ref<HTMLElement | null>(null)
 const pos = ref({ top: '0px', left: '0px', zIndex: 0 })
@@ -66,7 +68,7 @@ onBeforeUnmount(() => document.removeEventListener('mousedown', onDoc, true))
     <div
       v-if="visible"
       ref="popperRef"
-      :class="ns.e('overlay')"
+      :class="[ns.e('overlay')]"
       :style="pos"
       role="menu"
       @mouseenter="emit('enter')"

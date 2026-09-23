@@ -22,6 +22,7 @@ function iconName(item: XfMessageItem) {
   if (item.type === 'danger') return 'error'
   return 'info'
 }
+
 </script>
 
 <template>
@@ -33,6 +34,7 @@ function iconName(item: XfMessageItem) {
         :class="[ns.e('item'), ns.em('item', item.type)]"
         :style="item.color ? { color: item.color } : undefined"
         role="status"
+
       >
         <xf-icon :name="iconName(item)" :size="16" />
         <span :class="ns.e('content')">{{ item.content }}</span>

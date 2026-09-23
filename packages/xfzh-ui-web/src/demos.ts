@@ -372,6 +372,22 @@ import TableIndex from './examples/table/Index.vue'
 import tableIndexSrc from './examples/table/Index.vue?raw'
 import TableResize from './examples/table/Resize.vue'
 import tableResizeSrc from './examples/table/Resize.vue?raw'
+import TimelineBasic from './examples/timeline/Basic.vue'
+import timelineBasicSrc from './examples/timeline/Basic.vue?raw'
+import TimelineMode from './examples/timeline/Mode.vue'
+import timelineModeSrc from './examples/timeline/Mode.vue?raw'
+import TimelineNode from './examples/timeline/Node.vue'
+import timelineNodeSrc from './examples/timeline/Node.vue?raw'
+import TimelineHorizontal from './examples/timeline/Horizontal.vue'
+import timelineHorizontalSrc from './examples/timeline/Horizontal.vue?raw'
+import TimelineReverse from './examples/timeline/Reverse.vue'
+import timelineReverseSrc from './examples/timeline/Reverse.vue?raw'
+import TimelinePending from './examples/timeline/Pending.vue'
+import timelinePendingSrc from './examples/timeline/Pending.vue?raw'
+import TimelineSize from './examples/timeline/Size.vue'
+import timelineSizeSrc from './examples/timeline/Size.vue?raw'
+import TimelineSlot from './examples/timeline/Slot.vue'
+import timelineSlotSrc from './examples/timeline/Slot.vue?raw'
 
 export interface DemoEntry {
   title: string
@@ -541,6 +557,16 @@ export const demos: Record<string, DemoEntry[]> = {
     { title: '禁用', component: TooltipDisabled, source: tooltipDisabledSrc },
     { title: '延迟', component: TooltipDelay, source: tooltipDelaySrc },
     { title: '自定义内容', component: TooltipContent, source: tooltipContentSrc },
+  ],
+  timeline: [
+    { title: '基础用法', component: TimelineBasic, source: timelineBasicSrc },
+    { title: '位置', component: TimelineMode, source: timelineModeSrc },
+    { title: '节点', component: TimelineNode, source: timelineNodeSrc },
+    { title: '横向', component: TimelineHorizontal, source: timelineHorizontalSrc },
+    { title: '倒序', component: TimelineReverse, source: timelineReverseSrc },
+    { title: '尾节点', component: TimelinePending, source: timelinePendingSrc },
+    { title: '不同尺寸', component: TimelineSize, source: timelineSizeSrc },
+    { title: '插槽', component: TimelineSlot, source: timelineSlotSrc },
   ],
   message: [
     { title: '基础用法', component: MessageBasic, source: messageBasicSrc },

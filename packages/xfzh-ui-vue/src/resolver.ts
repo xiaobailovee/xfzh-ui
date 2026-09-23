@@ -40,6 +40,8 @@ const COMPONENTS: Record<string, { dir: string; name: string }> = {
   XfBreadcrumbItem: { dir: 'breadcrumb', name: 'XfBreadcrumbItem' },
   XfTabs: { dir: 'tabs', name: 'XfTabs' },
   XfTabPane: { dir: 'tabs', name: 'XfTabPane' },
+  XfTimeline: { dir: 'timeline', name: 'XfTimeline' },
+  XfTimelineItem: { dir: 'timeline', name: 'XfTimelineItem' },
   XfModal: { dir: 'modal', name: 'XfModal' },
   XfAlert: { dir: 'alert', name: 'XfAlert' },
   XfTooltip: { dir: 'tooltip', name: 'XfTooltip' },

@@ -81,7 +81,7 @@ export const catalog: CatalogItem[] = [
   item('tooltip', 'Tooltip', '文字提示', '数据展示', 'done', '悬停或聚焦时的轻量说明'),
   item('popover', 'Popover', '气泡卡片', '数据展示', 'planned', '带操作的浮层'),
   item('tree', 'Tree', '树形控件', '数据展示', 'planned', '层级数据浏览'),
-  item('timeline', 'Timeline', '时间轴', '数据展示', 'planned', '按时间排列的事件'),
+  item('timeline', 'Timeline', '时间轴', '数据展示', 'done', '按时间排列事件，支持左右与交替、横向、倒序、尾节点和节点样式'),
   item('statistic', 'Statistic', '统计数值', '数据展示', 'planned', '突出展示关键数字'),
   item('skeleton', 'Skeleton', '骨架屏', '数据展示', 'planned', '内容加载前的占位'),
   item('carousel', 'Carousel', '走马灯', '数据展示', 'planned', '轮播一组内容'),

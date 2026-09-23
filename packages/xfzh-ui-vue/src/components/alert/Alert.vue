@@ -24,6 +24,7 @@ const emit = defineEmits<{
 }>()
 
 const ns = useNamespace('alert')
+const rootRef = ref<HTMLElement | null>(null)
 const visible = ref(true)
 
 const iconName = computed(() => {
@@ -42,6 +43,7 @@ function onClose(event: MouseEvent) {
 <template>
   <div
     v-if="visible"
+    ref="rootRef"
     :class="[ns.b(), ns.m(type), ns.is('banner', banner)]"
     role="alert"
   >
