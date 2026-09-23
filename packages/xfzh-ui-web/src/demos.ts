@@ -231,6 +231,38 @@ import TabsCentered from './examples/tabs/Centered.vue'
 import tabsCenteredSrc from './examples/tabs/Centered.vue?raw'
 import TabsOverflow from './examples/tabs/Overflow.vue'
 import tabsOverflowSrc from './examples/tabs/Overflow.vue?raw'
+import ModalBasic from './examples/modal/Basic.vue'
+import modalBasicSrc from './examples/modal/Basic.vue?raw'
+import ModalFooter from './examples/modal/Footer.vue'
+import modalFooterSrc from './examples/modal/Footer.vue?raw'
+import ModalActions from './examples/modal/Actions.vue'
+import modalActionsSrc from './examples/modal/Actions.vue?raw'
+import ModalSlot from './examples/modal/Slot.vue'
+import modalSlotSrc from './examples/modal/Slot.vue?raw'
+import ModalSize from './examples/modal/Size.vue'
+import modalSizeSrc from './examples/modal/Size.vue?raw'
+import ModalPlacement from './examples/modal/Placement.vue'
+import modalPlacementSrc from './examples/modal/Placement.vue?raw'
+import ModalFullscreen from './examples/modal/Fullscreen.vue'
+import modalFullscreenSrc from './examples/modal/Fullscreen.vue?raw'
+import ModalClose from './examples/modal/Close.vue'
+import modalCloseSrc from './examples/modal/Close.vue?raw'
+import ModalLoading from './examples/modal/Loading.vue'
+import modalLoadingSrc from './examples/modal/Loading.vue?raw'
+import ModalBeforeClose from './examples/modal/BeforeClose.vue'
+import modalBeforeCloseSrc from './examples/modal/BeforeClose.vue?raw'
+import ModalDraggable from './examples/modal/Draggable.vue'
+import modalDraggableSrc from './examples/modal/Draggable.vue?raw'
+import ModalDestroy from './examples/modal/Destroy.vue'
+import modalDestroySrc from './examples/modal/Destroy.vue?raw'
+import ModalScroll from './examples/modal/Scroll.vue'
+import modalScrollSrc from './examples/modal/Scroll.vue?raw'
+import ModalNested from './examples/modal/Nested.vue'
+import modalNestedSrc from './examples/modal/Nested.vue?raw'
+import ModalColor from './examples/modal/Color.vue'
+import modalColorSrc from './examples/modal/Color.vue?raw'
+import ModalHeader from './examples/modal/Header.vue'
+import modalHeaderSrc from './examples/modal/Header.vue?raw'
 import AlertBasic from './examples/alert/Basic.vue'
 import alertBasicSrc from './examples/alert/Basic.vue?raw'
 import AlertClosable from './examples/alert/Closable.vue'
@@ -479,6 +511,24 @@ export const demos: Record<string, DemoEntry[]> = {
     { title: '切换前确认', component: TabsBeforeLeave, source: tabsBeforeLeaveSrc },
     { title: '居中', component: TabsCentered, source: tabsCenteredSrc },
     { title: '溢出滚动', component: TabsOverflow, source: tabsOverflowSrc },
+  ],
+  modal: [
+    { title: '基础用法', component: ModalBasic, source: modalBasicSrc },
+    { title: '底部按钮', component: ModalFooter, source: modalFooterSrc },
+    { title: '自定义按钮', component: ModalActions, source: modalActionsSrc },
+    { title: '自定义底部', component: ModalSlot, source: modalSlotSrc },
+    { title: '尺寸', component: ModalSize, source: modalSizeSrc },
+    { title: '位置', component: ModalPlacement, source: modalPlacementSrc },
+    { title: '全屏', component: ModalFullscreen, source: modalFullscreenSrc },
+    { title: '关闭方式', component: ModalClose, source: modalCloseSrc },
+    { title: '加载', component: ModalLoading, source: modalLoadingSrc },
+    { title: '关闭前确认', component: ModalBeforeClose, source: modalBeforeCloseSrc },
+    { title: '拖拽', component: ModalDraggable, source: modalDraggableSrc },
+    { title: '关闭后销毁', component: ModalDestroy, source: modalDestroySrc },
+    { title: '内容滚动', component: ModalScroll, source: modalScrollSrc },
+    { title: '多层', component: ModalNested, source: modalNestedSrc },
+    { title: '遮罩颜色', component: ModalColor, source: modalColorSrc },
+    { title: '标题栏', component: ModalHeader, source: modalHeaderSrc },
   ],
   alert: [
     { title: '提示类型', component: AlertBasic, source: alertBasicSrc },

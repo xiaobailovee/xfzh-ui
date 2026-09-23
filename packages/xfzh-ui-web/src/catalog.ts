@@ -91,7 +91,7 @@ export const catalog: CatalogItem[] = [
   item('descriptions', 'Descriptions', '描述列表', '数据展示', 'planned', '字段名与字段值的对齐展示'),
 
   item('alert', 'Alert', '警告', '反馈', 'done', '静态的状态提示条'),
-  item('dialog', 'Dialog', '对话框', '反馈', 'planned', '需要确认的模态对话'),
+  item('modal', 'Modal', '弹窗', '反馈', 'done', '在当前页面上打开的内容层，底部按钮按需配置'),
   item('drawer', 'Drawer', '抽屉', '反馈', 'planned', '从边缘滑出的面板'),
   item('message', 'Message', '全局提示', '反馈', 'done', '轻量的顶部反馈'),
   item('notification', 'Notification', '通知', '反馈', 'planned', '带标题的角落通知'),

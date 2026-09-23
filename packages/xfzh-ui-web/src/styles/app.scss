@@ -590,6 +590,24 @@ a {
   font-size: 13px;
 }
 
+.doc-modal-input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 36px;
+  margin: 0 0 12px;
+  padding: 0 12px;
+  border: 1px solid var(--xf-color-border);
+  border-radius: var(--xf-radius-s);
+  background: var(--xf-color-bg);
+  color: var(--xf-color-text);
+  font: inherit;
+}
+
+.doc-modal-hint {
+  margin: 0;
+  color: var(--xf-color-danger);
+}
+
 .doc-chips {
   display: inline-flex;
   flex-wrap: wrap;

@@ -14,6 +14,7 @@ import { XfMenu, XfMenuItem, XfSubMenu, XfMenuGroup, XfMenuDivider } from './com
 import { XfNavbar } from './components/navbar'
 import { XfBreadcrumb, XfBreadcrumbItem } from './components/breadcrumb'
 import { XfTabs, XfTabPane } from './components/tabs'
+import { XfModal } from './components/modal'
 import { XfAlert } from './components/alert'
 import { XfTooltip } from './components/tooltip'
 import { XfBackTop } from './components/back-top'
@@ -53,6 +54,7 @@ const components = [
   XfBreadcrumbItem,
   XfTabs,
   XfTabPane,
+  XfModal,
   XfAlert,
   XfTooltip,
   XfBackTop,
@@ -99,6 +101,7 @@ export {
   XfBreadcrumbItem,
   XfTabs,
   XfTabPane,
+  XfModal,
   XfAlert,
   XfTooltip,
   XfBackTop,
@@ -171,6 +174,14 @@ export type {
   XfTabsProps,
   XfTabsType,
 } from './components/tabs/tabs'
+export type {
+  XfModalAction,
+  XfModalAlign,
+  XfModalCloseReason,
+  XfModalFooterAlign,
+  XfModalProps,
+  XfModalSize,
+} from './components/modal/modal'
 export type { XfAlertType } from './components/alert/alert'
 export type { XfMessageOptions, XfMessageType } from './components/message/message'
 export type { XfBackTopProps } from './components/back-top/back-top'
