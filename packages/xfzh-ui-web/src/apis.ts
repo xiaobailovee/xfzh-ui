@@ -993,4 +993,471 @@ export const apis: Record<string, ApiSection[]> = {
 ],
     }
 ],
+  form: [
+    {
+      title: 'XfForm Props',
+      rows: [
+        { name: 'model', desc: '表单数据对象', type: 'Record<string, unknown>' },
+        { name: 'rules', desc: '按字段名配置的校验规则', type: 'Record<string, Rule | Rule[]>' },
+        { name: 'labelWidth', desc: '标签宽度', type: 'number | string' },
+        { name: 'labelPosition', desc: '标签位置', type: "'left' | 'right' | 'top'", default: "'right'" },
+        { name: 'inline', desc: '行内排列', type: 'boolean', default: 'false' },
+        { name: 'disabled', desc: '禁用整表', type: 'boolean', default: 'false' },
+        { name: 'size', desc: '尺寸，不传则跟随 ConfigProvider', type: "'sm' | 'md' | 'lg'" },
+        { name: 'showMessage', desc: '显示校验提示', type: 'boolean', default: 'true' },
+        { name: 'hideRequiredAsterisk', desc: '隐藏必填星号', type: 'boolean', default: 'false' },
+        { name: 'requireAsteriskPosition', desc: '必填星号在标签前或标签后', type: "'left' | 'right'", default: "'left'" },
+        { name: 'labelSuffix', desc: '标签后的后缀，例如冒号', type: 'string', default: "''" },
+        { name: 'statusIcon', desc: '在控件旁显示校验中、成功或失败图标', type: 'boolean', default: 'false' },
+        { name: 'inlineMessage', desc: '错误文案跟在控件右侧', type: 'boolean', default: 'false' },
+        { name: 'scrollToError', desc: '校验失败后滚到第一处错误', type: 'boolean', default: 'false' },
+        { name: 'validateOnRuleChange', desc: '规则变化后重新校验', type: 'boolean', default: 'true' },
+      ],
+    },
+    {
+      title: 'XfForm Events',
+      rows: [
+        { name: 'submit', desc: '提交表单，已阻止浏览器默认提交', type: '(model) => void' },
+        { name: 'validate', desc: '某一项校验结束', type: '(prop, valid, message?) => void' },
+      ],
+    },
+    {
+      title: 'XfForm Methods',
+      rows: [
+        { name: 'validate', desc: '校验全部字段，失败时拒绝', type: '() => Promise<true>' },
+        { name: 'validateField', desc: '校验指定字段', type: '(prop) => Promise<string | undefined>' },
+        { name: 'resetFields', desc: '恢复到挂载时的值并清除提示', type: '() => void' },
+        { name: 'clearValidate', desc: '清除提示，可指定字段', type: '(prop?: string | string[]) => void' },
+        { name: 'scrollToField', desc: '滚到指定字段', type: '(prop: string) => void' },
+      ],
+    },
+    {
+      title: 'XfFormItem Props',
+      rows: [
+        { name: 'label', desc: '标签', type: 'string' },
+        { name: 'prop', desc: '对应 model 的字段路径，支持 a.b', type: 'string' },
+        { name: 'required', desc: '强制显示必填星号', type: 'boolean' },
+        { name: 'rules', desc: '该项单独的规则，会与表单规则合并', type: 'Rule | Rule[]' },
+        { name: 'help', desc: '无错误时的说明', type: 'string' },
+        { name: 'extra', desc: '补充说明', type: 'string' },
+        { name: 'error', desc: '手动指定错误文案', type: 'string' },
+        { name: 'labelWidth', desc: '覆盖表单的标签宽度', type: 'number | string' },
+        { name: 'labelPosition', desc: '覆盖表单的标签位置', type: "'left' | 'right' | 'top'" },
+        { name: 'validateStatus', desc: '手动指定校验状态', type: "'success' | 'error' | 'validating'" },
+        { name: 'showMessage', desc: '是否显示该项提示', type: 'boolean' },
+      ],
+    },
+    {
+      title: 'XfFormRule',
+      rows: [
+        { name: 'required', desc: '空字符串、空数组、null 与 undefined 视为未填', type: 'boolean' },
+        { name: 'message', desc: '失败文案', type: 'string' },
+        { name: 'trigger', desc: '触发时机。提交时会跑全部规则', type: "'blur' | 'change' | Array" },
+        { name: 'type', desc: '值类型', type: "'string' | 'number' | 'email' | 'url' | 'array'" },
+        { name: 'min', desc: '数字下限，或文本、数组的最小长度', type: 'number' },
+        { name: 'max', desc: '数字上限，或文本、数组的最大长度', type: 'number' },
+        { name: 'len', desc: '文本或数组的固定长度', type: 'number' },
+        { name: 'pattern', desc: '文本正则', type: 'RegExp' },
+        { name: 'validator', desc: '自定义校验。返回 false 或错误文案即失败', type: '(value, model) => boolean | string | Promise' },
+      ],
+    },
+    {
+      title: 'XfFormItem Slots',
+      rows: [
+        { name: 'default', desc: '控件', type: 'slot' },
+        { name: 'label', desc: '标签', type: 'slot' },
+        { name: 'extra', desc: '补充说明', type: 'slot' },
+      ],
+    },
+  ],
+  input: [
+    {
+      title: 'Props',
+      rows: [
+        { name: 'modelValue', desc: '输入值，支持 v-model', type: 'string | number', default: "''" },
+        { name: 'type', desc: '文本或密码', type: "'text' | 'password' | 'search'", default: "'text'" },
+        { name: 'size', desc: '尺寸', type: "'sm' | 'md' | 'lg'" },
+        { name: 'placeholder', desc: '占位文案', type: 'string', default: "'请输入'" },
+        { name: 'disabled', desc: '禁用。表单禁用时也会禁用', type: 'boolean' },
+        { name: 'readonly', desc: '只读', type: 'boolean' },
+        { name: 'clearable', desc: '可清空', type: 'boolean' },
+        { name: 'maxlength', desc: '最大字数', type: 'number' },
+        { name: 'showWordLimit', desc: '显示字数', type: 'boolean' },
+        { name: 'prefixIcon', desc: '前缀图标名', type: 'string' },
+        { name: 'suffixIcon', desc: '后缀图标名', type: 'string' },
+        { name: 'status', desc: '校验状态。表单项出错时也会标红', type: "'error' | 'success'" },
+      ],
+    },
+    {
+      title: 'Events',
+      rows: [
+        { name: 'update:modelValue', desc: '输入变化', type: '(value: string) => void' },
+        { name: 'input', desc: '输入变化', type: '(value: string) => void' },
+        { name: 'change', desc: '原生 change', type: '(value: string) => void' },
+        { name: 'clear', desc: '点击清空', type: '() => void' },
+        { name: 'focus', desc: '获得焦点', type: '(event: FocusEvent) => void' },
+        { name: 'blur', desc: '失去焦点', type: '(event: FocusEvent) => void' },
+      ],
+    },
+    {
+      title: 'Slots',
+      rows: [
+        { name: 'prefix', desc: '输入框内前缀', type: 'slot' },
+        { name: 'suffix', desc: '输入框内后缀', type: 'slot' },
+        { name: 'prepend', desc: '输入框外前置', type: 'slot' },
+        { name: 'append', desc: '输入框外后置', type: 'slot' },
+      ],
+    },
+    { title: 'Methods', rows: [{ name: 'focus', desc: '聚焦', type: '() => void' }] },
+  ],
+  'input-number': [
+    {
+      title: 'Props',
+      rows: [
+        { name: 'modelValue', desc: '当前数字，支持 v-model。清空时为 null', type: 'number | null', default: 'null' },
+        { name: 'min', desc: '最小值', type: 'number' },
+        { name: 'max', desc: '最大值', type: 'number' },
+        { name: 'step', desc: '步长', type: 'number', default: '1' },
+        { name: 'precision', desc: '小数位数', type: 'number' },
+        { name: 'stepStrictly', desc: '只能输入步长的整数倍', type: 'boolean', default: 'false' },
+        { name: 'controls', desc: '显示增减按钮。按住持续增减', type: 'boolean', default: 'true' },
+        { name: 'disabled', desc: '禁用', type: 'boolean' },
+        { name: 'readonly', desc: '只读', type: 'boolean' },
+        { name: 'size', desc: '尺寸', type: "'sm' | 'md' | 'lg'" },
+        { name: 'placeholder', desc: '占位文案', type: 'string' },
+      ],
+    },
+    {
+      title: 'Events',
+      rows: [
+        { name: 'update:modelValue', desc: '值变化', type: '(value: number | null) => void' },
+        { name: 'change', desc: '值变化', type: '(value: number | null) => void' },
+      ],
+    },
+  ],
+  textarea: [
+    {
+      title: 'Props',
+      rows: [
+        { name: 'modelValue', desc: '文本，支持 v-model', type: 'string', default: "''" },
+        { name: 'rows', desc: '行数', type: 'number', default: '3' },
+        { name: 'autosize', desc: '按内容伸缩。可限制最少和最多行数', type: 'boolean | { minRows, maxRows }' },
+        { name: 'maxlength', desc: '最大字数', type: 'number' },
+        { name: 'showWordLimit', desc: '显示字数', type: 'boolean' },
+        { name: 'resize', desc: '拖拽方向', type: "'none' | 'vertical' | 'both'", default: "'vertical'" },
+        { name: 'disabled', desc: '禁用', type: 'boolean' },
+        { name: 'readonly', desc: '只读', type: 'boolean' },
+        { name: 'placeholder', desc: '占位文案', type: 'string' },
+        { name: 'status', desc: '校验状态', type: "'error' | 'success'" },
+      ],
+    },
+    {
+      title: 'Events',
+      rows: [
+        { name: 'update:modelValue', desc: '输入变化', type: '(value: string) => void' },
+        { name: 'input', desc: '输入变化', type: '(value: string) => void' },
+        { name: 'change', desc: '原生 change', type: '(value: string) => void' },
+      ],
+    },
+  ],
+  select: [
+    {
+      title: 'Props',
+      rows: [
+        { name: 'modelValue', desc: '选中值。多选时为数组', type: 'string | number | Array | null' },
+        { name: 'options', desc: '选项', type: '{ label, value, disabled? }[]' },
+        { name: 'multiple', desc: '多选', type: 'boolean', default: 'false' },
+        { name: 'clearable', desc: '可清空', type: 'boolean' },
+        { name: 'filterable', desc: '可搜索', type: 'boolean' },
+        { name: 'filterOption', desc: '自定义搜索', type: '(query, option) => boolean' },
+        { name: 'maxTagCount', desc: '多选时最多显示的标签数，其余收成 +N', type: 'number' },
+        { name: 'placeholder', desc: '占位文案', type: 'string', default: "'请选择'" },
+        { name: 'disabled', desc: '禁用', type: 'boolean' },
+        { name: 'size', desc: '尺寸', type: "'sm' | 'md' | 'lg'" },
+        { name: 'status', desc: '校验状态', type: "'error' | 'success'" },
+      ],
+    },
+    {
+      title: 'Events',
+      rows: [
+        { name: 'update:modelValue', desc: '选中变化', type: '(value) => void' },
+        { name: 'change', desc: '选中变化', type: '(value) => void' },
+        { name: 'clear', desc: '清空', type: '() => void' },
+        { name: 'search', desc: '搜索词变化', type: '(query: string) => void' },
+      ],
+    },
+    { title: 'Slots', rows: [{ name: 'option', desc: '自定义选项。参数 { option }', type: 'slot' }] },
+  ],
+  checkbox: [
+    {
+      title: 'XfCheckbox Props',
+      rows: [
+        { name: 'modelValue', desc: '是否选中。在组内时由组接管', type: 'boolean', default: 'false' },
+        { name: 'value', desc: '在组内代表的值', type: 'string | number | boolean' },
+        { name: 'label', desc: '文案', type: 'string' },
+        { name: 'disabled', desc: '禁用', type: 'boolean' },
+        { name: 'indeterminate', desc: '半选', type: 'boolean' },
+        { name: 'size', desc: '尺寸', type: "'sm' | 'md' | 'lg'" },
+      ],
+    },
+    {
+      title: 'XfCheckboxGroup Props',
+      rows: [
+        { name: 'modelValue', desc: '选中值数组', type: 'Array<string | number | boolean>', default: '[]' },
+        { name: 'options', desc: '选项。不传则使用默认插槽', type: '{ label, value, disabled? }[]' },
+        { name: 'disabled', desc: '禁用整组', type: 'boolean' },
+        { name: 'direction', desc: '排列方向', type: "'horizontal' | 'vertical'", default: "'horizontal'" },
+        { name: 'optionType', desc: '默认或按钮', type: "'default' | 'button'", default: "'default'" },
+        { name: 'size', desc: '尺寸', type: "'sm' | 'md' | 'lg'" },
+      ],
+    },
+    {
+      title: 'Events',
+      rows: [
+        { name: 'update:modelValue', desc: '选中变化', type: '(value) => void' },
+        { name: 'change', desc: '选中变化', type: '(value) => void' },
+      ],
+    },
+  ],
+  radio: [
+    {
+      title: 'XfRadio Props',
+      rows: [
+        { name: 'modelValue', desc: '单独使用时的选中值', type: 'string | number | boolean' },
+        { name: 'value', desc: '选项值', type: 'string | number | boolean' },
+        { name: 'label', desc: '文案', type: 'string' },
+        { name: 'disabled', desc: '禁用', type: 'boolean' },
+        { name: 'size', desc: '尺寸', type: "'sm' | 'md' | 'lg'" },
+      ],
+    },
+    {
+      title: 'XfRadioGroup Props',
+      rows: [
+        { name: 'modelValue', desc: '当前选中值', type: 'string | number | boolean' },
+        { name: 'options', desc: '选项。不传则使用默认插槽', type: '{ label, value, disabled? }[]' },
+        { name: 'disabled', desc: '禁用整组', type: 'boolean' },
+        { name: 'direction', desc: '排列方向', type: "'horizontal' | 'vertical'", default: "'horizontal'" },
+        { name: 'optionType', desc: '默认或按钮', type: "'default' | 'button'", default: "'default'" },
+        { name: 'size', desc: '尺寸', type: "'sm' | 'md' | 'lg'" },
+      ],
+    },
+    {
+      title: 'Events',
+      rows: [{ name: 'update:modelValue', desc: '选中变化', type: '(value) => void' }, { name: 'change', desc: '选中变化', type: '(value) => void' }],
+    },
+  ],
+  upload: [
+    {
+      title: 'Props',
+      rows: [
+        { name: 'modelValue', desc: '文件列表，支持 v-model', type: 'XfUploadFile[]', default: '[]' },
+        { name: 'accept', desc: '允许的文件类型', type: 'string' },
+        { name: 'multiple', desc: '多选', type: 'boolean', default: 'true' },
+        { name: 'drag', desc: '拖拽上传', type: 'boolean', default: 'false' },
+        { name: 'listType', desc: '列表样式。picture 在有预览地址时显示缩略图', type: "'text' | 'picture'", default: "'text'" },
+        { name: 'limit', desc: '数量上限，超出触发 exceed', type: 'number' },
+        { name: 'action', desc: '上传地址。不传则在本地标记为完成', type: 'string' },
+        { name: 'name', desc: '文件字段名', type: 'string', default: "'file'" },
+        { name: 'headers', desc: '请求头', type: 'Record<string, string>' },
+        { name: 'data', desc: '随文件提交的字段', type: 'Record<string, string>' },
+        { name: 'autoUpload', desc: '选择后立即上传', type: 'boolean', default: 'true' },
+        { name: 'showFileList', desc: '显示文件列表', type: 'boolean', default: 'true' },
+        { name: 'beforeUpload', desc: '返回 false 时跳过该文件', type: '(file, list) => boolean | Promise<boolean>' },
+        { name: 'customRequest', desc: '自定义上传，自行调用进度与结果回调', type: '(request) => void' },
+        { name: 'disabled', desc: '禁用', type: 'boolean' },
+      ],
+    },
+    {
+      title: 'XfUploadFile',
+      rows: [
+        { name: 'uid', desc: '唯一标识', type: 'string' },
+        { name: 'name', desc: '文件名', type: 'string' },
+        { name: 'size', desc: '字节数', type: 'number' },
+        { name: 'status', desc: '状态', type: "'ready' | 'uploading' | 'done' | 'error'" },
+        { name: 'percent', desc: '进度', type: 'number' },
+        { name: 'url', desc: '预览地址。图片会使用本地对象地址', type: 'string' },
+      ],
+    },
+    {
+      title: 'Events',
+      rows: [
+        { name: 'update:modelValue', desc: '列表变化', type: '(files) => void' },
+        { name: 'change', desc: '列表变化', type: '(files) => void' },
+        { name: 'remove', desc: '移除一个文件', type: '(file) => void' },
+        { name: 'success', desc: '上传成功', type: '(file) => void' },
+        { name: 'error', desc: '上传失败', type: '(file) => void' },
+        { name: 'exceed', desc: '超过数量上限', type: '(files: File[]) => void' },
+      ],
+    },
+    {
+      title: 'Methods',
+      rows: [
+        { name: 'open', desc: '打开文件选择', type: '() => void' },
+        { name: 'submit', desc: '上传状态为 ready 的文件', type: '() => void' },
+      ],
+    },
+    { title: 'Slots', rows: [{ name: 'default', desc: '触发器内容', type: 'slot' }] },
+  ],
+  rate: [
+    {
+      title: 'Props',
+      rows: [
+        { name: 'modelValue', desc: '当前分值', type: 'number', default: '0' },
+        { name: 'count', desc: '星星数量', type: 'number', default: '5' },
+        { name: 'allowHalf', desc: '允许半星', type: 'boolean', default: 'false' },
+        { name: 'allowClear', desc: '再次点击当前分值时清空', type: 'boolean', default: 'true' },
+        { name: 'disabled', desc: '只读', type: 'boolean' },
+        { name: 'size', desc: '尺寸', type: "'sm' | 'md' | 'lg'" },
+        { name: 'color', desc: '选中颜色', type: 'string' },
+        { name: 'voidColor', desc: '未选颜色', type: 'string' },
+        { name: 'texts', desc: '各分值文案', type: 'string[]' },
+        { name: 'showText', desc: '显示文案', type: 'boolean', default: 'false' },
+      ],
+    },
+    {
+      title: 'Events',
+      rows: [
+        { name: 'update:modelValue', desc: '分值变化', type: '(value: number) => void' },
+        { name: 'change', desc: '分值变化', type: '(value: number) => void' },
+      ],
+    },
+  ],
+  'color-picker': [
+    {
+      title: 'Props',
+      rows: [
+        { name: 'modelValue', desc: '颜色值，#RRGGBB 或带透明度的 #RRGGBBAA', type: 'string', default: "'#2e8ba8'" },
+        { name: 'showAlpha', desc: '调节透明度', type: 'boolean', default: 'false' },
+        { name: 'presets', desc: '预设色', type: 'string[]' },
+        { name: 'disabled', desc: '禁用', type: 'boolean' },
+        { name: 'size', desc: '尺寸', type: "'sm' | 'md' | 'lg'" },
+      ],
+    },
+    {
+      title: 'Events',
+      rows: [
+        { name: 'update:modelValue', desc: '颜色变化', type: '(value: string) => void' },
+        { name: 'change', desc: '颜色变化', type: '(value: string) => void' },
+      ],
+    },
+  ],
+  cascader: [
+    {
+      title: 'Props',
+      rows: [
+        { name: 'modelValue', desc: '选中路径', type: 'Array<string | number>', default: '[]' },
+        { name: 'options', desc: '树形选项', type: '{ label, value, disabled?, children? }[]' },
+        { name: 'changeOnSelect', desc: '选中非叶子节点也更新值', type: 'boolean', default: 'false' },
+        { name: 'showAllLevels', desc: '展示完整路径', type: 'boolean', default: 'true' },
+        { name: 'separator', desc: '路径分隔符', type: 'string', default: "' / '" },
+        { name: 'filterable', desc: '搜索叶子路径', type: 'boolean' },
+        { name: 'clearable', desc: '可清空', type: 'boolean' },
+        { name: 'disabled', desc: '禁用', type: 'boolean' },
+        { name: 'placeholder', desc: '占位文案', type: 'string' },
+        { name: 'size', desc: '尺寸', type: "'sm' | 'md' | 'lg'" },
+      ],
+    },
+    {
+      title: 'Events',
+      rows: [
+        { name: 'update:modelValue', desc: '路径变化', type: '(value) => void' },
+        { name: 'change', desc: '路径变化，第二参为对应节点', type: '(value, options) => void' },
+        { name: 'clear', desc: '清空', type: '() => void' },
+      ],
+    },
+  ],
+  'tree-select': [
+    {
+      title: 'Props',
+      rows: [
+        { name: 'modelValue', desc: '选中值。多选时为数组', type: 'string | number | Array | null' },
+        { name: 'data', desc: '树数据', type: '{ label, value, disabled?, children? }[]' },
+        { name: 'multiple', desc: '多选', type: 'boolean' },
+        { name: 'checkStrictly', desc: '父子不关联。默认勾选父节点会带上子孙', type: 'boolean', default: 'false' },
+        { name: 'defaultExpandAll', desc: '默认展开全部', type: 'boolean' },
+        { name: 'filterable', desc: '按标题搜索', type: 'boolean' },
+        { name: 'clearable', desc: '可清空', type: 'boolean' },
+        { name: 'disabled', desc: '禁用', type: 'boolean' },
+        { name: 'placeholder', desc: '占位文案', type: 'string' },
+        { name: 'size', desc: '尺寸', type: "'sm' | 'md' | 'lg'" },
+      ],
+    },
+    {
+      title: 'Events',
+      rows: [
+        { name: 'update:modelValue', desc: '选中变化', type: '(value) => void' },
+        { name: 'change', desc: '选中变化', type: '(value) => void' },
+        { name: 'clear', desc: '清空', type: '() => void' },
+      ],
+    },
+  ],
+  'auto-complete': [
+    {
+      title: 'Props',
+      rows: [
+        { name: 'modelValue', desc: '输入值', type: 'string', default: "''" },
+        { name: 'options', desc: '建议，字符串或 { value, label, disabled }', type: 'Array' },
+        { name: 'filterOption', desc: '自定义筛选', type: '(query, option) => boolean' },
+        { name: 'clearable', desc: '可清空', type: 'boolean' },
+        { name: 'disabled', desc: '禁用', type: 'boolean' },
+        { name: 'placeholder', desc: '占位文案', type: 'string' },
+        { name: 'size', desc: '尺寸', type: "'sm' | 'md' | 'lg'" },
+      ],
+    },
+    {
+      title: 'Events',
+      rows: [
+        { name: 'update:modelValue', desc: '输入或选中', type: '(value: string) => void' },
+        { name: 'select', desc: '选中一条建议', type: '(option) => void' },
+        { name: 'search', desc: '输入变化', type: '(query: string) => void' },
+        { name: 'clear', desc: '清空', type: '() => void' },
+      ],
+    },
+    { title: 'Slots', rows: [{ name: 'option', desc: '自定义建议。参数 { option }', type: 'slot' }] },
+  ],
+  transfer: [
+    {
+      title: 'Props',
+      rows: [
+        { name: 'modelValue', desc: '右侧条目的 key 列表', type: 'Array<string | number>', default: '[]' },
+        { name: 'data', desc: '数据源', type: '{ key, label, disabled?, description? }[]' },
+        { name: 'titles', desc: '左右标题', type: '[string, string]', default: "['可选项', '已选项']" },
+        { name: 'showSearch', desc: '显示搜索', type: 'boolean' },
+        { name: 'filterPlaceholder', desc: '搜索占位', type: 'string', default: "'搜索'" },
+        { name: 'oneWay', desc: '只能向右移动', type: 'boolean' },
+        { name: 'disabled', desc: '禁用', type: 'boolean' },
+      ],
+    },
+    {
+      title: 'Events',
+      rows: [
+        { name: 'update:modelValue', desc: '右侧列表变化', type: '(keys) => void' },
+        { name: 'change', desc: '移动完成。direction 为 left 或 right，moved 为本次移动的 key', type: '(keys, direction, moved) => void' },
+      ],
+    },
+  ],
+  mentions: [
+    {
+      title: 'Props',
+      rows: [
+        { name: 'modelValue', desc: '文本', type: 'string', default: "''" },
+        { name: 'options', desc: '提及项', type: '{ value, label?, disabled? }[]' },
+        { name: 'prefix', desc: '触发符，可以有多个', type: 'string | string[]', default: "'@'" },
+        { name: 'split', desc: '插入后追加的分隔', type: 'string', default: "' '" },
+        { name: 'rows', desc: '行数', type: 'number', default: '3' },
+        { name: 'filterOption', desc: '自定义筛选', type: '(query, option) => boolean' },
+        { name: 'placeholder', desc: '占位文案', type: 'string' },
+        { name: 'disabled', desc: '禁用', type: 'boolean' },
+      ],
+    },
+    {
+      title: 'Events',
+      rows: [
+        { name: 'update:modelValue', desc: '文本变化', type: '(value: string) => void' },
+        { name: 'search', desc: '触发符后的查询变化', type: '(query, prefix) => void' },
+        { name: 'select', desc: '选中一项', type: '(option, prefix) => void' },
+      ],
+    },
+    { title: 'Slots', rows: [{ name: 'option', desc: '自定义提及项。参数 { option }', type: 'slot' }] },
+  ],
 }

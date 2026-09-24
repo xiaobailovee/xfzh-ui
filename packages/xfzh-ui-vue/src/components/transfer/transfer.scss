@@ -1,0 +1,94 @@
+@use 'xfzh-theme/mixins' as *;
+@use '../../styles/control' as *;
+
+.xf-transfer {
+  display: inline-flex;
+  gap: 12px;
+  align-items: stretch;
+  color: var(--xf-color-text);
+
+  &__panel {
+    display: flex;
+    flex-direction: column;
+    width: 220px;
+    height: 280px;
+    overflow: hidden;
+    border: 1px solid var(--xf-color-border);
+    border-radius: var(--xf-radius-s);
+    background: var(--xf-color-bg-elevated);
+  }
+
+  &__head {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--xf-color-border);
+    font-size: var(--xf-font-size-s);
+  }
+
+  &__search {
+    @include xf-field;
+    height: 32px;
+    margin: 8px;
+    padding: 0 8px;
+    border: 1px solid var(--xf-color-border);
+    border-radius: var(--xf-radius-s);
+  }
+
+  &__list {
+    flex: 1;
+    margin: 0;
+    padding: 4px;
+    overflow: auto;
+    list-style: none;
+  }
+
+  &__item {
+    @include xf-option;
+    flex-direction: column;
+    align-items: flex-start;
+
+    small {
+      color: var(--xf-color-text-secondary);
+    }
+  }
+
+  &__empty {
+    padding: 16px 8px;
+    color: var(--xf-color-text-secondary);
+    text-align: center;
+  }
+
+  &__ops {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    justify-content: center;
+
+    button {
+      @include xf-reset-button;
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--xf-color-border);
+      border-radius: var(--xf-radius-s);
+      background: var(--xf-color-bg-elevated);
+      cursor: pointer;
+
+      &:disabled {
+        cursor: not-allowed;
+        opacity: 0.4;
+      }
+
+      &:hover:not(:disabled) {
+        color: var(--xf-color-primary);
+        border-color: var(--xf-color-primary);
+      }
+    }
+  }
+
+  &.is-disabled {
+    opacity: 0.6;
+  }
+}

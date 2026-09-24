@@ -1,0 +1,46 @@
+@use 'xfzh-theme/mixins' as *;
+
+.xf-rate {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--xf-color-text-secondary);
+  outline: none;
+
+  &:focus-visible {
+    @include xf-focus-ring;
+    border-radius: var(--xf-radius-s);
+  }
+
+  &__star {
+    @include xf-reset-button;
+    position: relative;
+    display: inline-flex;
+    padding: 0;
+    color: var(--xf-color-border-strong);
+    cursor: pointer;
+  }
+
+  &__fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    overflow: hidden;
+    color: var(--xf-color-warning);
+    pointer-events: none;
+  }
+
+  &__text {
+    margin-left: 6px;
+    color: var(--xf-color-text-secondary);
+    font-size: var(--xf-font-size-s);
+  }
+
+  &.is-disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  &.is-disabled &__star {
+    cursor: not-allowed;
+  }
+}

@@ -1,0 +1,64 @@
+@use 'xfzh-theme/mixins' as *;
+@use '../../styles/control' as *;
+
+.xf-input {
+  @include xf-shell;
+  @include xf-shell-size;
+  width: 240px;
+  padding: 0;
+
+  &__control {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    min-width: 0;
+    height: 100%;
+    padding: 0 10px;
+    gap: 6px;
+  }
+
+  &__inner {
+    @include xf-field;
+    min-width: 0;
+    height: 100%;
+  }
+
+  &__affix,
+  &__action {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    color: var(--xf-color-text-secondary);
+  }
+
+  &__action {
+    @include xf-reset-button;
+    padding: 0;
+    cursor: pointer;
+
+    &:hover {
+      color: var(--xf-color-text);
+    }
+  }
+
+  &__count {
+    font-size: var(--xf-font-size-xs);
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__addon {
+    display: inline-flex;
+    align-items: center;
+    align-self: stretch;
+    padding: 0 10px;
+    border-right: 1px solid var(--xf-color-border);
+    background: var(--xf-color-bg-muted);
+    color: var(--xf-color-text-secondary);
+    white-space: nowrap;
+
+    &:last-child {
+      border-right: 0;
+      border-left: 1px solid var(--xf-color-border);
+    }
+  }
+}

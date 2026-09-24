@@ -1,0 +1,27 @@
+@use 'xfzh-theme/mixins' as *;
+@use '../../styles/control' as *;
+
+.xf-auto-complete {
+  @include xf-shell;
+  @include xf-shell-size;
+  width: 240px;
+
+  &__control {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 0 10px;
+    gap: 6px;
+  }
+
+  &__inner { @include xf-field; height: 100%; }
+  &__clear {
+    @include xf-reset-button;
+    color: var(--xf-color-text-secondary);
+    cursor: pointer;
+  }
+
+  &__panel { @include xf-overlay-panel; }
+  &__option { @include xf-option; }
+}

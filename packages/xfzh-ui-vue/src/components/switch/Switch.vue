@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useConfig } from '../../composables/useConfig'
 import { useNamespace } from '../../composables/useNamespace'
+import { useFormControl } from '../form/useFormControl'
 import XfIcon from '../icon/Icon.vue'
 import type { XfSwitchProps } from './switch'
 
@@ -17,9 +17,8 @@ const emit = defineEmits<{
 }>()
 
 const ns = useNamespace('switch')
-const config = useConfig()
-const size = computed(() => props.size ?? config.value.size)
-const blocked = computed(() => props.disabled || props.loading)
+const { disabled, size, notify } = useFormControl(props)
+const blocked = computed(() => disabled.value || props.loading)
 
 const classes = computed(() => [
   ns.b(),
@@ -45,6 +44,7 @@ function toggle() {
   const next = !props.modelValue
   emit('update:modelValue', next)
   emit('change', next)
+  notify('change')
 }
 </script>
 

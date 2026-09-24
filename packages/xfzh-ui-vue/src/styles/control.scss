@@ -1,0 +1,122 @@
+@mixin xf-field {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  outline: none;
+
+  &::placeholder {
+    color: var(--xf-color-text-secondary);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+@mixin xf-shell {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-width: 0;
+  border: 1px solid var(--xf-color-border);
+  border-radius: var(--xf-radius-s);
+  background: var(--xf-color-bg-elevated);
+  color: var(--xf-color-text);
+  vertical-align: middle;
+  transition:
+    border-color var(--xf-duration-fast) var(--xf-easing),
+    box-shadow var(--xf-duration-fast) var(--xf-easing);
+
+  &:hover:not(.is-disabled) {
+    border-color: var(--xf-color-border-strong);
+  }
+
+  &:focus-within:not(.is-disabled) {
+    border-color: var(--xf-color-primary);
+    box-shadow: var(--xf-focus-ring);
+  }
+
+  &.is-disabled {
+    cursor: not-allowed;
+    color: var(--xf-color-text-secondary);
+    background: var(--xf-color-bg-muted);
+  }
+
+  &.is-error {
+    border-color: var(--xf-color-danger);
+  }
+
+  &.is-success {
+    border-color: var(--xf-color-success);
+  }
+}
+
+@mixin xf-shell-size {
+  &--sm {
+    height: var(--xf-control-height-sm);
+    font-size: var(--xf-font-size-s);
+  }
+
+  &--md {
+    height: var(--xf-control-height-md);
+    font-size: var(--xf-font-size-m);
+  }
+
+  &--lg {
+    height: var(--xf-control-height-lg);
+    font-size: var(--xf-font-size-l);
+  }
+}
+
+@mixin xf-overlay-panel {
+  position: absolute;
+  box-sizing: border-box;
+  max-height: 280px;
+  overflow: auto;
+  padding: 6px;
+  border: 1px solid var(--xf-color-border);
+  border-radius: var(--xf-radius-s);
+  background: var(--xf-color-bg-elevated);
+  box-shadow: var(--xf-shadow-m);
+  color: var(--xf-color-text);
+}
+
+@mixin xf-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 32px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: var(--xf-radius-s);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  & + & {
+    margin-top: 4px;
+  }
+
+  &:hover:not(:disabled):not(.is-disabled) {
+    background: var(--xf-color-bg-muted);
+  }
+
+  &.is-active,
+  &.is-selected {
+    color: var(--xf-color-primary);
+    background: var(--xf-color-primary-soft);
+  }
+
+  &:disabled,
+  &.is-disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+}

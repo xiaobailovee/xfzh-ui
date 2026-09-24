@@ -21,6 +21,21 @@
 @use '../components/table/table';
 @use '../components/switch/switch';
 @use '../components/slider/slider';
+@use '../components/form/form';
+@use '../components/input/input';
+@use '../components/input-number/input-number';
+@use '../components/textarea/textarea';
+@use '../components/select/select';
+@use '../components/checkbox/checkbox';
+@use '../components/radio/radio';
+@use '../components/upload/upload';
+@use '../components/rate/rate';
+@use '../components/color-picker/color-picker';
+@use '../components/cascader/cascader';
+@use '../components/tree-select/tree-select';
+@use '../components/auto-complete/auto-complete';
+@use '../components/transfer/transfer';
+@use '../components/mentions/mentions';
 
 .xf-config-provider {
   display: contents;

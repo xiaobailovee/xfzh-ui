@@ -1,0 +1,40 @@
+@use '../../styles/control' as *;
+
+.xf-textarea {
+  @include xf-shell;
+  position: relative;
+  display: inline-flex;
+  width: 320px;
+  height: auto;
+  align-items: stretch;
+
+  &__inner {
+    @include xf-field;
+    min-height: 72px;
+    padding: 8px 10px;
+    line-height: 22px;
+    resize: vertical;
+  }
+
+  &--fixed &__inner {
+    resize: none;
+  }
+
+  &--both &__inner {
+    resize: both;
+  }
+
+  &.is-disabled &__inner {
+    resize: none;
+  }
+
+  &__count {
+    position: absolute;
+    right: 10px;
+    bottom: 6px;
+    color: var(--xf-color-text-secondary);
+    font-size: var(--xf-font-size-xs);
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+  }
+}

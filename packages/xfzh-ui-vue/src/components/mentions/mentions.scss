@@ -1,0 +1,19 @@
+@use '../../styles/control' as *;
+
+.xf-mentions {
+  @include xf-shell;
+  position: relative;
+  width: 320px;
+  height: auto;
+
+  &__inner {
+    @include xf-field;
+    min-height: 72px;
+    padding: 8px 10px;
+    line-height: 22px;
+    resize: vertical;
+  }
+
+  &__panel { @include xf-overlay-panel; }
+  &__option { @include xf-option; }
+}

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useConfig } from '../../composables/useConfig'
 import { useNamespace } from '../../composables/useNamespace'
+import { useFormControl } from '../form/useFormControl'
 import XfIcon from '../icon/Icon.vue'
 import type { XfButtonProps } from './button'
 
@@ -17,8 +17,8 @@ const emit = defineEmits<{
 }>()
 
 const ns = useNamespace('button')
-const config = useConfig()
-const size = computed(() => props.size ?? config.value.size)
+const { disabled, size } = useFormControl(props)
+const blocked = computed(() => disabled.value || props.loading)
 
 const iconOnly = computed(() => Boolean(props.circle && (props.icon || props.loading)))
 
@@ -29,7 +29,7 @@ const classes = computed(() => [
   ns.is('plain', props.plain),
   ns.is('text', props.text),
   ns.is('dashed', props.dashed),
-  ns.is('disabled', props.disabled || props.loading),
+  ns.is('disabled', blocked.value),
   ns.is('loading', props.loading),
   ns.is('block', props.block),
   ns.is('round', props.round),
@@ -37,7 +37,7 @@ const classes = computed(() => [
 ])
 
 function onClick(event: MouseEvent) {
-  if (props.disabled || props.loading) {
+  if (blocked.value) {
     event.preventDefault()
     event.stopPropagation()
     return

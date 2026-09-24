@@ -5,6 +5,21 @@ import { XfIcon } from './components/icon'
 import { XfLink } from './components/link'
 import { XfSwitch } from './components/switch'
 import { XfSlider } from './components/slider'
+import { XfForm, XfFormItem } from './components/form'
+import { XfInput } from './components/input'
+import { XfInputNumber } from './components/input-number'
+import { XfTextarea } from './components/textarea'
+import { XfSelect } from './components/select'
+import { XfCheckbox, XfCheckboxGroup } from './components/checkbox'
+import { XfRadio, XfRadioGroup } from './components/radio'
+import { XfUpload } from './components/upload'
+import { XfRate } from './components/rate'
+import { XfColorPicker } from './components/color-picker'
+import { XfCascader } from './components/cascader'
+import { XfTreeSelect } from './components/tree-select'
+import { XfAutoComplete } from './components/auto-complete'
+import { XfTransfer } from './components/transfer'
+import { XfMentions } from './components/mentions'
 import { XfTitle, XfText, XfParagraph } from './components/typography'
 import { XfDivider } from './components/divider'
 import { XfSpace } from './components/space'
@@ -66,6 +81,24 @@ const components = [
   XfTable,
   XfSwitch,
   XfSlider,
+  XfForm,
+  XfFormItem,
+  XfInput,
+  XfInputNumber,
+  XfTextarea,
+  XfSelect,
+  XfCheckbox,
+  XfCheckboxGroup,
+  XfRadio,
+  XfRadioGroup,
+  XfUpload,
+  XfRate,
+  XfColorPicker,
+  XfCascader,
+  XfTreeSelect,
+  XfAutoComplete,
+  XfTransfer,
+  XfMentions,
 ]
 
 export const XfzhUI: Plugin = {
@@ -115,6 +148,24 @@ export {
   XfTable,
   XfSwitch,
   XfSlider,
+  XfForm,
+  XfFormItem,
+  XfInput,
+  XfInputNumber,
+  XfTextarea,
+  XfSelect,
+  XfCheckbox,
+  XfCheckboxGroup,
+  XfRadio,
+  XfRadioGroup,
+  XfUpload,
+  XfRate,
+  XfColorPicker,
+  XfCascader,
+  XfTreeSelect,
+  XfAutoComplete,
+  XfTransfer,
+  XfMentions,
   message,
   XfMessage,
 }
@@ -126,6 +177,29 @@ export type { XfButtonProps, XfButtonType } from './components/button/button'
 export type { XfLinkProps, XfLinkUnderline } from './components/link/link'
 export type { XfSwitchProps } from './components/switch/switch'
 export type { XfSliderMarks, XfSliderProps, XfSliderValue } from './components/slider/slider'
+export type {
+  XfAsteriskPosition,
+  XfFormItemProps,
+  XfFormLabelPosition,
+  XfFormProps,
+  XfFormRule,
+  XfFormTrigger,
+  XfFormValidateStatus,
+} from './components/form/form'
+export type { XfInputProps, XfInputType } from './components/input/input'
+export type { XfInputNumberProps } from './components/input-number/input-number'
+export type { XfTextareaAutosize, XfTextareaProps } from './components/textarea/textarea'
+export type { XfSelectOption, XfSelectProps } from './components/select/select'
+export type { XfCheckboxGroupProps, XfCheckboxOption, XfCheckboxProps, XfOptionValue } from './components/checkbox/checkbox'
+export type { XfRadioGroupProps, XfRadioOption, XfRadioProps } from './components/radio/radio'
+export type { XfUploadFile, XfUploadProps, XfUploadRequest, XfUploadStatus } from './components/upload/upload'
+export type { XfRateProps } from './components/rate/rate'
+export type { XfColorPickerProps } from './components/color-picker/color'
+export type { XfCascaderOption, XfCascaderProps } from './components/cascader/cascader'
+export type { XfTreeNode, XfTreeSelectProps } from './components/tree-select/tree-select'
+export type { XfAutoCompleteOption, XfAutoCompleteProps } from './components/auto-complete/auto-complete'
+export type { XfTransferItem, XfTransferProps } from './components/transfer/transfer'
+export type { XfMentionOption, XfMentionsProps } from './components/mentions/mentions'
 export type {
   XfBreakpoint,
   XfColProps,

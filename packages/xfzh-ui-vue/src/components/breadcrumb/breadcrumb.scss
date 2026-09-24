@@ -116,6 +116,9 @@
 
   &__overlay {
     position: absolute;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
     min-width: 132px;
     max-height: min(70vh, 320px);
     overflow: auto;

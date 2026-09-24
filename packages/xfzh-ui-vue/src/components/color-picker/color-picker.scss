@@ -1,0 +1,128 @@
+@use '../../styles/control' as *;
+
+.xf-color-picker {
+  @include xf-shell;
+  @include xf-shell-size;
+  width: 180px;
+  padding: 0 10px;
+
+  &__trigger {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  &__swatch {
+    width: 18px;
+    height: 18px;
+    border: 1px solid var(--xf-color-border);
+    border-radius: 4px;
+    background-image:
+      linear-gradient(45deg, var(--xf-color-border) 25%, transparent 25%),
+      linear-gradient(-45deg, var(--xf-color-border) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, var(--xf-color-border) 75%),
+      linear-gradient(-45deg, transparent 75%, var(--xf-color-border) 75%);
+    background-position: 0 0, 0 4px, 4px -4px, -4px 0;
+    background-size: 8px 8px;
+  }
+
+  &__text {
+    font-family: ui-monospace, monospace;
+    font-size: var(--xf-font-size-s);
+  }
+
+  &__panel {
+    @include xf-overlay-panel;
+    width: 232px;
+    padding: 12px;
+  }
+
+  &__sv {
+    position: relative;
+    height: 140px;
+    overflow: hidden;
+    border-radius: var(--xf-radius-s);
+    cursor: crosshair;
+    touch-action: none;
+  }
+
+  &__sv-white,
+  &__sv-black,
+  &__alpha-bar {
+    position: absolute;
+    inset: 0;
+  }
+
+  &__sv-white { background: linear-gradient(90deg, #fff, transparent); }
+  &__sv-black { background: linear-gradient(180deg, transparent, #000); }
+
+  &__slider {
+    position: relative;
+    height: 12px;
+    margin-top: 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    touch-action: none;
+  }
+
+  &__hue {
+    background: linear-gradient(90deg, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+  }
+
+  &__alpha {
+    background-image:
+      linear-gradient(45deg, var(--xf-color-border) 25%, transparent 25%),
+      linear-gradient(-45deg, var(--xf-color-border) 25%, transparent 25%);
+    background-size: 8px 8px;
+  }
+
+  &__knob {
+    position: absolute;
+    top: 50%;
+    width: 12px;
+    height: 12px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    box-shadow: var(--xf-shadow-s, 0 0 0 1px rgb(0 0 0 / 25%));
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  &__sv &__knob {
+    top: auto;
+  }
+
+  &__hex {
+    @include xf-field;
+    width: 100%;
+    height: 32px;
+    margin-top: 12px;
+    padding: 0 8px;
+    border: 1px solid var(--xf-color-border);
+    border-radius: var(--xf-radius-s);
+  }
+
+  &__presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  &__preset {
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: 1px solid var(--xf-color-border);
+    border-radius: 50%;
+    cursor: pointer;
+  }
+}

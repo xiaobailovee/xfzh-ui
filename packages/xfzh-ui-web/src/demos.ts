@@ -1,4 +1,5 @@
 import type { Component } from 'vue'
+import { formDemos } from './form-demos'
 import ButtonBasic from './examples/button/Basic.vue'
 import buttonBasicSrc from './examples/button/Basic.vue?raw'
 import ButtonTypes from './examples/button/Types.vue'
@@ -235,6 +236,8 @@ import ModalBasic from './examples/modal/Basic.vue'
 import modalBasicSrc from './examples/modal/Basic.vue?raw'
 import ModalFooter from './examples/modal/Footer.vue'
 import modalFooterSrc from './examples/modal/Footer.vue?raw'
+import ModalBody from './examples/modal/Body.vue'
+import modalBodySrc from './examples/modal/Body.vue?raw'
 import ModalActions from './examples/modal/Actions.vue'
 import modalActionsSrc from './examples/modal/Actions.vue?raw'
 import ModalSlot from './examples/modal/Slot.vue'
@@ -400,6 +403,7 @@ export const notes: Record<string, Component> = {
 }
 
 export const demos: Record<string, DemoEntry[]> = {
+  ...formDemos,
   button: [
     { title: '基础用法', component: ButtonBasic, source: buttonBasicSrc },
     { title: '不同类型', component: ButtonTypes, source: buttonTypesSrc },
@@ -531,6 +535,7 @@ export const demos: Record<string, DemoEntry[]> = {
   modal: [
     { title: '基础用法', component: ModalBasic, source: modalBasicSrc },
     { title: '底部按钮', component: ModalFooter, source: modalFooterSrc },
+    { title: '自定义主体', component: ModalBody, source: modalBodySrc },
     { title: '自定义按钮', component: ModalActions, source: modalActionsSrc },
     { title: '自定义底部', component: ModalSlot, source: modalSlotSrc },
     { title: '尺寸', component: ModalSize, source: modalSizeSrc },

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref } from 'vue'
-import { useConfig } from '../../composables/useConfig'
 import { useNamespace } from '../../composables/useNamespace'
+import { useFormControl } from '../form/useFormControl'
 import type { XfSliderMarks, XfSliderProps, XfSliderValue } from './slider'
 
 defineOptions({ name: 'XfSlider' })
@@ -22,8 +22,7 @@ const emit = defineEmits<{
 }>()
 
 const ns = useNamespace('slider')
-const config = useConfig()
-const size = computed(() => props.size ?? config.value.size)
+const { disabled, size, notify } = useFormControl(props)
 const runwayRef = ref<HTMLElement | null>(null)
 const dragging = ref<0 | 1 | null>(null)
 const hovering = ref<0 | 1 | null>(null)
@@ -110,6 +109,7 @@ function emitValue(next: [number, number], event: 'input' | 'change') {
   const value: XfSliderValue = rangeMode.value ? next : next[1]
   if (event === 'input') emit('update:modelValue', value)
   emit(event, value)
+  if (event === 'change') notify('change')
 }
 
 function valueFromPointer(event: PointerEvent) {
@@ -143,7 +143,7 @@ function setHandle(handle: 0 | 1, value: number, event: 'input' | 'change') {
 }
 
 function onPointerDown(event: PointerEvent, handle?: 0 | 1) {
-  if (props.disabled) return
+  if (disabled.value) return
   event.preventDefault()
   const value = valueFromPointer(event)
   const active = handle ?? nearestHandle(value)
@@ -154,7 +154,7 @@ function onPointerDown(event: PointerEvent, handle?: 0 | 1) {
 }
 
 function onPointerMove(event: PointerEvent) {
-  if (dragging.value === null || props.disabled) return
+  if (dragging.value === null || disabled.value) return
   setHandle(dragging.value, valueFromPointer(event), 'input')
 }
 
@@ -167,7 +167,7 @@ function onPointerUp(event: PointerEvent) {
 }
 
 function onKeydown(event: KeyboardEvent, handle: 0 | 1) {
-  if (props.disabled) return
+  if (disabled.value) return
   const step = props.step > 0 ? props.step : 1
   const origin = rangeMode.value ? pair.value[handle] : pair.value[1]
   let next = origin
@@ -190,7 +190,7 @@ onBeforeUnmount(() => {
 const classes = computed(() => [
   ns.b(),
   ns.m(size.value),
-  ns.is('disabled', props.disabled),
+  ns.is('disabled', disabled.value),
   ns.is('vertical', props.vertical),
   ns.is('range', rangeMode.value),
 ])
