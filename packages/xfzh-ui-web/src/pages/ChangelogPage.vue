@@ -2,6 +2,78 @@
   <article class="doc-prose doc-changelog">
     <h1>更新日志</h1>
     <xf-timeline>
+      <xf-timeline-item time="2026-09-24" hollow>
+        <template #title>
+          <span class="doc-changelog__ver" data-doc-toc data-toc-title="0.3.5">0.3.5</span>
+          <span class="doc-changelog__kind">日常更新</span>
+        </template>
+        <ul>
+          <li>Calendar：日期居中。保留上一年、上一月、下一月、下一年，也可点顶部年月直接选择，点面板外关闭。离开今天后可返回。选中、当天和外观可配置</li>
+        </ul>
+      </xf-timeline-item>
+      <xf-timeline-item time="2026-09-24" hollow>
+        <template #title>
+          <span class="doc-changelog__ver" data-doc-toc data-toc-title="0.3.4">0.3.4</span>
+          <span class="doc-changelog__kind">日常更新</span>
+        </template>
+        <ul>
+          <li>Calendar：可按导入的日期标注休假和调休，组件不会请求外网</li>
+        </ul>
+      </xf-timeline-item>
+      <xf-timeline-item time="2026-09-24" hollow>
+        <template #title>
+          <span class="doc-changelog__ver" data-doc-toc data-toc-title="0.3.3">0.3.3</span>
+          <span class="doc-changelog__kind">日常更新</span>
+        </template>
+        <ul>
+          <li>Calendar：可在日期下标出二十四节气、传统节日、法定节日与纪念日</li>
+        </ul>
+      </xf-timeline-item>
+      <xf-timeline-item time="2026-09-24" hollow>
+        <template #title>
+          <span class="doc-changelog__ver" data-doc-toc data-toc-title="0.3.2">0.3.2</span>
+          <span class="doc-changelog__kind">日常更新</span>
+        </template>
+        <ul>
+          <li>Calendar：按月或按年展示日期，可自定义单元格并限制可选范围</li>
+        </ul>
+      </xf-timeline-item>
+      <xf-timeline-item time="2026-09-24" hollow>
+        <template #title>
+          <span class="doc-changelog__ver" data-doc-toc data-toc-title="0.3.1">0.3.1</span>
+          <span class="doc-changelog__kind">日常更新</span>
+        </template>
+        <ul>
+          <li>DatePicker：选择日期、周、月、季度、年或范围，可带时间与快捷项</li>
+          <li>TimePicker：选择时刻或时间范围，支持步进、十二小时与禁用时刻</li>
+        </ul>
+      </xf-timeline-item>
+      <xf-timeline-item time="2026-09-24">
+        <template #title>
+          <span class="doc-changelog__ver" data-doc-toc data-toc-title="0.3.0">0.3.0</span>
+          <span class="doc-changelog__kind">阶段更新</span>
+        </template>
+        <ul>
+          <li>Form：对齐、栅格与行内布局，校验规则、动态项、反馈与提交。星号位置、标签后缀、状态图标和行内错误可配置</li>
+          <li>Input：单行文本，支持清空、密码、字数与前后缀</li>
+          <li>InputNumber：按步长增减数字，支持精度与上下限</li>
+          <li>Textarea：多行文本，支持自适应高度与字数统计</li>
+          <li>Select：下拉选择单值或多值，支持搜索与清空</li>
+          <li>Checkbox：多选，支持成组、半选与按钮样式</li>
+          <li>Radio：互斥选项，支持成组与按钮样式</li>
+          <li>Upload：点击或拖拽选择文件，支持列表、数量限制与自定义请求</li>
+          <li>Rate：星级评价，支持半星、清空与辅助文案</li>
+          <li>ColorPicker：拾取颜色，支持透明度与预设色</li>
+          <li>Cascader：多级选项联动，支持任选一级与搜索</li>
+          <li>TreeSelect：在树形数据中单选或多选</li>
+          <li>AutoComplete：输入时给出可筛选的建议</li>
+          <li>Transfer：在两栏之间移动条目，支持搜索</li>
+          <li>Mentions：输入触发符后从列表中插入提及</li>
+          <li>Button、Switch、Slider 接入表单的禁用与尺寸</li>
+          <li>Modal：主体可放入表单或表格</li>
+          <li>下拉子项之间增加间距，避免选项贴在一起</li>
+        </ul>
+      </xf-timeline-item>
       <xf-timeline-item time="2026-09-23" hollow>
         <template #title>
           <span class="doc-changelog__ver" data-doc-toc data-toc-title="0.2.1">0.2.1</span>

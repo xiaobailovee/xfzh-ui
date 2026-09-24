@@ -69,6 +69,9 @@ const COMPONENTS: Record<string, { dir: string; name: string }> = {
   XfAutoComplete: { dir: 'auto-complete', name: 'XfAutoComplete' },
   XfTransfer: { dir: 'transfer', name: 'XfTransfer' },
   XfMentions: { dir: 'mentions', name: 'XfMentions' },
+  XfDatePicker: { dir: 'date-picker', name: 'XfDatePicker' },
+  XfTimePicker: { dir: 'time-picker', name: 'XfTimePicker' },
+  XfCalendar: { dir: 'calendar', name: 'XfCalendar' },
 }
 
 const APIS: Record<string, { dir: string; name: string; as?: string }> = {

@@ -20,6 +20,9 @@ import { XfTreeSelect } from './components/tree-select'
 import { XfAutoComplete } from './components/auto-complete'
 import { XfTransfer } from './components/transfer'
 import { XfMentions } from './components/mentions'
+import { XfDatePicker } from './components/date-picker'
+import { XfTimePicker } from './components/time-picker'
+import { XfCalendar, parseHolidays } from './components/calendar'
 import { XfTitle, XfText, XfParagraph } from './components/typography'
 import { XfDivider } from './components/divider'
 import { XfSpace } from './components/space'
@@ -99,6 +102,9 @@ const components = [
   XfAutoComplete,
   XfTransfer,
   XfMentions,
+  XfDatePicker,
+  XfTimePicker,
+  XfCalendar,
 ]
 
 export const XfzhUI: Plugin = {
@@ -166,6 +172,10 @@ export {
   XfAutoComplete,
   XfTransfer,
   XfMentions,
+  XfDatePicker,
+  XfTimePicker,
+  XfCalendar,
+  parseHolidays,
   message,
   XfMessage,
 }
@@ -200,6 +210,9 @@ export type { XfTreeNode, XfTreeSelectProps } from './components/tree-select/tre
 export type { XfAutoCompleteOption, XfAutoCompleteProps } from './components/auto-complete/auto-complete'
 export type { XfTransferItem, XfTransferProps } from './components/transfer/transfer'
 export type { XfMentionOption, XfMentionsProps } from './components/mentions/mentions'
+export type { XfDatePickerProps, XfDateShortcut, XfPickerType } from './components/date-picker'
+export type { XfTimePickerProps } from './components/time-picker'
+export type { XfCalendarExtraFestival, XfCalendarFestivalKind, XfCalendarHoliday, XfCalendarMarkShape, XfCalendarMarkStyle, XfCalendarMode, XfCalendarPanel, XfCalendarProps, XfCalendarValue, XfFestivalMark } from './components/calendar'
 export type {
   XfBreakpoint,
   XfColProps,

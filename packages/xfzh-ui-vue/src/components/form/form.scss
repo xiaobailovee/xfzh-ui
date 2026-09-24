@@ -47,6 +47,8 @@
     > .xf-tree-select,
     > .xf-auto-complete,
     > .xf-mentions,
+    > .xf-date-picker,
+    > .xf-time-picker,
     > .xf-color-picker,
     > .xf-slider,
     > .xf-upload,
@@ -164,6 +166,8 @@
     .xf-tree-select,
     .xf-auto-complete,
     .xf-input-number,
+    .xf-date-picker,
+    .xf-time-picker,
     .xf-color-picker {
       width: 200px;
     }
@@ -214,6 +218,8 @@
   .xf-tree-select,
   .xf-auto-complete,
   .xf-mentions,
+  .xf-date-picker,
+  .xf-time-picker,
   .xf-color-picker {
     width: 100%;
   }

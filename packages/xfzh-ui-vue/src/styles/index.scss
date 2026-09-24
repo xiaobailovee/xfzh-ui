@@ -36,6 +36,9 @@
 @use '../components/auto-complete/auto-complete';
 @use '../components/transfer/transfer';
 @use '../components/mentions/mentions';
+@use '../components/date-picker/date-picker';
+@use '../components/time-picker/time-picker';
+@use '../components/calendar/calendar';
 
 .xf-config-provider {
   display: contents;

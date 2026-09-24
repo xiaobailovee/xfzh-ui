@@ -1,0 +1,130 @@
+@use 'xfzh-theme/mixins' as *;
+@use '../../styles/control' as *;
+
+.xf-time-picker {
+  @include xf-shell;
+  @include xf-shell-size;
+  width: 180px;
+  padding: 0;
+
+  &.is-range {
+    width: 280px;
+  }
+
+  &__control {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    min-width: 0;
+    height: 100%;
+    padding: 0 10px;
+    gap: 6px;
+    cursor: pointer;
+  }
+
+  &.is-disabled &__control {
+    cursor: not-allowed;
+  }
+
+  &__input {
+    @include xf-field;
+    min-width: 0;
+    height: 100%;
+    cursor: inherit;
+  }
+
+  &__separator,
+  &__icon {
+    flex: none;
+    color: var(--xf-color-text-secondary);
+  }
+
+  &__clear {
+    @include xf-reset-button;
+    display: inline-flex;
+    flex: none;
+    color: var(--xf-color-text-tertiary);
+
+    &:hover {
+      color: var(--xf-color-text-secondary);
+    }
+  }
+
+  &__panel {
+    @include xf-overlay-panel;
+    max-height: none;
+    overflow: hidden;
+    padding: 0;
+  }
+
+  &__body {
+    display: flex;
+    align-items: flex-start;
+    padding: 8px 8px 0;
+  }
+
+  &__side {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  &__caption {
+    height: 24px;
+    color: var(--xf-color-text-secondary);
+    font-size: var(--xf-font-size-s);
+    line-height: 24px;
+    text-align: center;
+  }
+
+  &__split {
+    height: 32px;
+    margin-top: calc(24px + 28px + (192px - 32px) / 2);
+    padding: 0 12px;
+    color: var(--xf-color-text-tertiary);
+    line-height: 32px;
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 8px;
+    border-top: 1px solid var(--xf-color-border);
+  }
+
+  &__link {
+    @include xf-reset-button;
+    color: var(--xf-color-primary);
+  }
+
+  &__ok {
+    @include xf-reset-button;
+    height: 28px;
+    padding: 0 12px;
+    border-radius: var(--xf-radius-s);
+    background: var(--xf-color-primary);
+    color: var(--xf-color-text-inverse);
+  }
+}
+
+.xf-picker-enter-active,
+.xf-picker-leave-active {
+  transition:
+    opacity var(--xf-duration-normal) var(--xf-easing),
+    transform var(--xf-duration-normal) var(--xf-easing);
+}
+
+.xf-picker-enter-from,
+.xf-picker-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xf-picker-enter-active,
+  .xf-picker-leave-active {
+    transition: none;
+  }
+}
