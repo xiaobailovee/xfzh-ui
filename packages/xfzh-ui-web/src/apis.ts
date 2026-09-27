@@ -1588,4 +1588,133 @@ export const apis: Record<string, ApiSection[]> = {
       ],
     },
   ],
+  avatar: [
+    {
+      title: 'XfAvatar Props',
+      rows: [
+        { name: 'src', desc: '图片地址', type: 'string' },
+        { name: 'icon', desc: '没有图片时使用的图标名。都不传时使用用户图标', type: 'string' },
+        { name: 'alt', desc: '图片的替代文本', type: 'string' },
+        { name: 'size', desc: '尺寸。数字按像素计算', type: "'small' | 'default' | 'large' | number", default: "'default'" },
+        { name: 'shape', desc: '形状。在头像组内未设置时跟随组', type: "'circle' | 'square'", default: "'circle'" },
+        { name: 'fit', desc: '图片在头像内的适应方式', type: "'fill' | 'contain' | 'cover' | 'none' | 'scale-down'", default: "'cover'" },
+        { name: 'gap', desc: '文字与边缘的间距。超出时缩小文字', type: 'number', default: '4' },
+      ],
+    },
+    {
+      title: 'XfAvatar Events',
+      rows: [{ name: 'error', desc: '图片加载失败', type: '(event: Event) => void' }],
+    },
+    {
+      title: 'XfAvatar Slots',
+      rows: [{ name: 'default', desc: '文字内容。图片加载失败时也会显示', type: '' }],
+    },
+    {
+      title: 'XfAvatarGroup Props',
+      rows: [
+        { name: 'max', desc: '最多展示的头像数，其余收成 +N', type: 'number' },
+        { name: 'size', desc: '组内头像未单独设置时使用的尺寸', type: "'small' | 'default' | 'large' | number" },
+        { name: 'shape', desc: '组内头像未单独设置时使用的形状', type: "'circle' | 'square'" },
+      ],
+    },
+  ],
+  image: [
+    {
+      title: 'Props',
+      rows: [
+        { name: 'src', desc: '图片地址', type: 'string' },
+        { name: 'fallback', desc: '加载失败后改用的地址', type: 'string' },
+        { name: 'alt', desc: '替代文本', type: 'string' },
+        { name: 'fit', desc: '在给定宽高内的适应方式', type: "'fill' | 'contain' | 'cover' | 'none' | 'scale-down'", default: "'fill'" },
+        { name: 'width', desc: '宽度。数字按像素计算', type: 'number | string' },
+        { name: 'height', desc: '高度。数字按像素计算', type: 'number | string' },
+        { name: 'lazy', desc: '进入可视区域后再加载', type: 'boolean', default: 'false' },
+        { name: 'preview', desc: '点击已加载的图片打开预览', type: 'boolean', default: 'true' },
+        { name: 'previewList', desc: '预览时可以切换的地址。不传则只预览当前图片', type: 'string[]' },
+        { name: 'initialIndex', desc: '预览列表的起始下标', type: 'number', default: '0' },
+        { name: 'zIndex', desc: '预览层的层级。不传则自动递增', type: 'number' },
+      ],
+    },
+    {
+      title: 'Events',
+      rows: [
+        { name: 'load', desc: '图片加载完成', type: '(event: Event) => void' },
+        { name: 'error', desc: '图片加载失败，且备用图也失败或不存在', type: '(event: Event) => void' },
+        { name: 'show', desc: '打开预览', type: '() => void' },
+        { name: 'close', desc: '关闭预览', type: '() => void' },
+      ],
+    },
+    {
+      title: 'Slots',
+      rows: [
+        { name: 'placeholder', desc: '尚未加载时的占位', type: '' },
+        { name: 'error', desc: '加载失败时的占位', type: '' },
+      ],
+    },
+  ],
+  tag: [
+    {
+      title: 'Props',
+      rows: [
+        { name: 'type', desc: '类型', type: "'default' | 'primary' | 'success' | 'warning' | 'danger' | 'info'", default: "'default'" },
+        { name: 'size', desc: '尺寸', type: "'sm' | 'md' | 'lg'", default: "'md'" },
+        { name: 'closable', desc: '是否可关闭', type: 'boolean', default: 'false' },
+        { name: 'plain', desc: '空心样式，只留边框和文字色', type: 'boolean', default: 'false' },
+        { name: 'round', desc: '圆角胶囊', type: 'boolean', default: 'false' },
+        { name: 'disabled', desc: '禁用状态', type: 'boolean', default: 'false' },
+      ],
+    },
+    {
+      title: 'Events',
+      rows: [
+        { name: 'close', desc: '点击关闭按钮。标签随后自动移除', type: '(event: MouseEvent) => void' },
+        { name: 'click', desc: '点击标签', type: '(event: MouseEvent) => void' },
+      ],
+    },
+    {
+      title: 'Slots',
+      rows: [{ name: 'default', desc: '标签内容', type: '' }],
+    },
+  ],
+  badge: [
+    {
+      title: 'Props',
+      rows: [
+        { name: 'value', desc: '显示的数值或文字', type: 'number | string' },
+        { name: 'max', desc: '数值上限，超出显示 {max}+', type: 'number' },
+        { name: 'dot', desc: '只显示红点，不显示内容', type: 'boolean', default: 'false' },
+        { name: 'hidden', desc: '隐藏徽标', type: 'boolean', default: 'false' },
+        { name: 'type', desc: '颜色类型', type: "'primary' | 'success' | 'warning' | 'danger' | 'info'", default: "'danger'" },
+        { name: 'offset', desc: '[x, y]，包裹元素时徽标向右、向上偏移的像素', type: '[number, number]' },
+        { name: 'draggable', desc: '角标可按住拖动。拉离原位后松手即已读；拉回原处松手则弹回并保持未读', type: 'boolean', default: 'false' },
+      ],
+    },
+    {
+      title: 'Events',
+      rows: [{ name: 'read', desc: '角标被拖离原位后松手，应据此隐藏徽标', type: '() => void' }],
+    },
+    {
+      title: 'Slots',
+      rows: [{ name: 'default', desc: '被标记的内容。不传时徽标独立使用', type: '' }],
+    },
+  ],
+  card: [
+    {
+      title: 'Props',
+      rows: [
+        { name: 'header', desc: '页眉标题，也可用插槽替换', type: 'string' },
+        { name: 'shadow', desc: '投影出现时机', type: "'always' | 'hover' | 'never'", default: "'always'" },
+        { name: 'bordered', desc: '是否显示边框', type: 'boolean', default: 'true' },
+        { name: 'bodyStyle', desc: '内容区的内联样式', type: 'CSSProperties' },
+      ],
+    },
+    {
+      title: 'Slots',
+      rows: [
+        { name: 'default', desc: '卡片内容', type: '' },
+        { name: 'header', desc: '替换页眉', type: '' },
+        { name: 'footer', desc: '页脚。传入后才会渲染页脚区域', type: '' },
+      ],
+    },
+  ],
 }

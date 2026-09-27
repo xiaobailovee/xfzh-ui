@@ -4,6 +4,36 @@
     <xf-timeline>
       <xf-timeline-item time="2026-09-24" hollow>
         <template #title>
+          <span class="doc-changelog__ver" data-doc-toc data-toc-title="0.3.8">0.3.8</span>
+          <span class="doc-changelog__kind">日常更新</span>
+        </template>
+        <ul>
+          <li>Badge：角标可拖动，拉离原位后松手即已读，拖动时有黏性拉伸与回弹</li>
+        </ul>
+      </xf-timeline-item>
+      <xf-timeline-item time="2026-09-24" hollow>
+        <template #title>
+          <span class="doc-changelog__ver" data-doc-toc data-toc-title="0.3.7">0.3.7</span>
+          <span class="doc-changelog__kind">日常更新</span>
+        </template>
+        <ul>
+          <li>新增标签组件</li>
+          <li>新增徽标组件</li>
+          <li>新增卡片组件</li>
+        </ul>
+      </xf-timeline-item>
+      <xf-timeline-item time="2026-09-24" hollow>
+        <template #title>
+          <span class="doc-changelog__ver" data-doc-toc data-toc-title="0.3.6">0.3.6</span>
+          <span class="doc-changelog__kind">日常更新</span>
+        </template>
+        <ul>
+          <li>新增头像组件</li>
+          <li>新增图片组件</li>
+        </ul>
+      </xf-timeline-item>
+      <xf-timeline-item time="2026-09-24" hollow>
+        <template #title>
           <span class="doc-changelog__ver" data-doc-toc data-toc-title="0.3.5">0.3.5</span>
           <span class="doc-changelog__kind">日常更新</span>
         </template>

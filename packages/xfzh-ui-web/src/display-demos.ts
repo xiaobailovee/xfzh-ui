@@ -1,0 +1,92 @@
+import type { DemoEntry } from './demos'
+import AvatarBasic from './examples/avatar/Basic.vue'
+import avatarBasicSrc from './examples/avatar/Basic.vue?raw'
+import AvatarTypes from './examples/avatar/Types.vue'
+import avatarTypesSrc from './examples/avatar/Types.vue?raw'
+import AvatarSize from './examples/avatar/Size.vue'
+import avatarSizeSrc from './examples/avatar/Size.vue?raw'
+import AvatarShape from './examples/avatar/Shape.vue'
+import avatarShapeSrc from './examples/avatar/Shape.vue?raw'
+import AvatarFit from './examples/avatar/Fit.vue'
+import avatarFitSrc from './examples/avatar/Fit.vue?raw'
+import AvatarFallback from './examples/avatar/Fallback.vue'
+import avatarFallbackSrc from './examples/avatar/Fallback.vue?raw'
+import AvatarGroup from './examples/avatar/Group.vue'
+import avatarGroupSrc from './examples/avatar/Group.vue?raw'
+import ImageBasic from './examples/image/Basic.vue'
+import imageBasicSrc from './examples/image/Basic.vue?raw'
+import ImageFit from './examples/image/Fit.vue'
+import imageFitSrc from './examples/image/Fit.vue?raw'
+import ImageStatus from './examples/image/Status.vue'
+import imageStatusSrc from './examples/image/Status.vue?raw'
+import ImagePreview from './examples/image/Preview.vue'
+import imagePreviewSrc from './examples/image/Preview.vue?raw'
+import ImageLazy from './examples/image/Lazy.vue'
+import imageLazySrc from './examples/image/Lazy.vue?raw'
+import TagBasic from './examples/tag/Basic.vue'
+import tagBasicSrc from './examples/tag/Basic.vue?raw'
+import TagSize from './examples/tag/Size.vue'
+import tagSizeSrc from './examples/tag/Size.vue?raw'
+import TagClose from './examples/tag/Close.vue'
+import tagCloseSrc from './examples/tag/Close.vue?raw'
+import TagDynamic from './examples/tag/Dynamic.vue'
+import tagDynamicSrc from './examples/tag/Dynamic.vue?raw'
+import BadgeBasic from './examples/badge/Basic.vue'
+import badgeBasicSrc from './examples/badge/Basic.vue?raw'
+import BadgeMax from './examples/badge/Max.vue'
+import badgeMaxSrc from './examples/badge/Max.vue?raw'
+import BadgeDot from './examples/badge/Dot.vue'
+import badgeDotSrc from './examples/badge/Dot.vue?raw'
+import BadgeTypes from './examples/badge/Types.vue'
+import badgeTypesSrc from './examples/badge/Types.vue?raw'
+import BadgeStandalone from './examples/badge/Standalone.vue'
+import badgeStandaloneSrc from './examples/badge/Standalone.vue?raw'
+import BadgeRead from './examples/badge/Read.vue'
+import badgeReadSrc from './examples/badge/Read.vue?raw'
+import CardBasic from './examples/card/Basic.vue'
+import cardBasicSrc from './examples/card/Basic.vue?raw'
+import CardSimple from './examples/card/Simple.vue'
+import cardSimpleSrc from './examples/card/Simple.vue?raw'
+import CardShadow from './examples/card/Shadow.vue'
+import cardShadowSrc from './examples/card/Shadow.vue?raw'
+import CardMedia from './examples/card/Media.vue'
+import cardMediaSrc from './examples/card/Media.vue?raw'
+
+export const displayDemos: Record<string, DemoEntry[]> = {
+  avatar: [
+    { title: '基础用法', component: AvatarBasic, source: avatarBasicSrc },
+    { title: '类型', component: AvatarTypes, source: avatarTypesSrc },
+    { title: '尺寸', component: AvatarSize, source: avatarSizeSrc },
+    { title: '形状', component: AvatarShape, source: avatarShapeSrc },
+    { title: '适应', component: AvatarFit, source: avatarFitSrc },
+    { title: '加载失败', component: AvatarFallback, source: avatarFallbackSrc },
+    { title: '头像组', component: AvatarGroup, source: avatarGroupSrc },
+  ],
+  image: [
+    { title: '基础用法', component: ImageBasic, source: imageBasicSrc },
+    { title: '适应方式', component: ImageFit, source: imageFitSrc },
+    { title: '加载失败', component: ImageStatus, source: imageStatusSrc },
+    { title: '预览', component: ImagePreview, source: imagePreviewSrc },
+    { title: '懒加载', component: ImageLazy, source: imageLazySrc },
+  ],
+  tag: [
+    { title: '基础用法', component: TagBasic, source: tagBasicSrc },
+    { title: '不同尺寸', component: TagSize, source: tagSizeSrc },
+    { title: '可关闭', component: TagClose, source: tagCloseSrc },
+    { title: '动态编辑', component: TagDynamic, source: tagDynamicSrc },
+  ],
+  badge: [
+    { title: '基础用法', component: BadgeBasic, source: badgeBasicSrc },
+    { title: '最大值', component: BadgeMax, source: badgeMaxSrc },
+    { title: '圆点', component: BadgeDot, source: badgeDotSrc },
+    { title: '不同类型', component: BadgeTypes, source: badgeTypesSrc },
+    { title: '独立使用', component: BadgeStandalone, source: badgeStandaloneSrc },
+    { title: '拖动已读', component: BadgeRead, source: badgeReadSrc },
+  ],
+  card: [
+    { title: '基础用法', component: CardBasic, source: cardBasicSrc },
+    { title: '简单卡片', component: CardSimple, source: cardSimpleSrc },
+    { title: '阴影', component: CardShadow, source: cardShadowSrc },
+    { title: '带图片', component: CardMedia, source: cardMediaSrc },
+  ],
+}

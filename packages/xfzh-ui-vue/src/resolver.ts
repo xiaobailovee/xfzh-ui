@@ -72,6 +72,12 @@ const COMPONENTS: Record<string, { dir: string; name: string }> = {
   XfDatePicker: { dir: 'date-picker', name: 'XfDatePicker' },
   XfTimePicker: { dir: 'time-picker', name: 'XfTimePicker' },
   XfCalendar: { dir: 'calendar', name: 'XfCalendar' },
+  XfAvatar: { dir: 'avatar', name: 'XfAvatar' },
+  XfAvatarGroup: { dir: 'avatar', name: 'XfAvatarGroup' },
+  XfImage: { dir: 'image', name: 'XfImage' },
+  XfTag: { dir: 'tag', name: 'XfTag' },
+  XfBadge: { dir: 'badge', name: 'XfBadge' },
+  XfCard: { dir: 'card', name: 'XfCard' },
 }
 
 const APIS: Record<string, { dir: string; name: string; as?: string }> = {

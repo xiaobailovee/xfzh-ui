@@ -19,4 +19,5 @@ export default defineConfig({
   server: {
     port: 5800,
   },
+  publicDir: fileURLToPath(new URL('./src/public', import.meta.url)),
 })

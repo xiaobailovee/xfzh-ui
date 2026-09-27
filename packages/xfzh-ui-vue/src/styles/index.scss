@@ -39,6 +39,11 @@
 @use '../components/date-picker/date-picker';
 @use '../components/time-picker/time-picker';
 @use '../components/calendar/calendar';
+@use '../components/avatar/avatar';
+@use '../components/image/image';
+@use '../components/tag/tag';
+@use '../components/badge/badge';
+@use '../components/card/card';
 
 .xf-config-provider {
   display: contents;

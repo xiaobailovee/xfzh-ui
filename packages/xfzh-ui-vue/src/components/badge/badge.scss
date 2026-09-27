@@ -1,0 +1,134 @@
+@use 'xfzh-theme/mixins' as *;
+
+.xf-badge {
+  position: relative;
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+.xf-badge__sup {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 1;
+  display: inline-block;
+  box-sizing: border-box;
+  height: 18px;
+  min-width: 18px;
+  padding: 0 5px;
+  overflow: hidden;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+  color: #fff;
+  white-space: nowrap;
+  border-radius: var(--xf-radius-full);
+  background: var(--xf-color-danger);
+  transform: translate(50%, -50%);
+  transition: background-color var(--xf-duration-fast) var(--xf-easing);
+
+  &--standalone {
+    position: static;
+    transform: none;
+  }
+
+  &.is-dot {
+    width: 8px;
+    height: 8px;
+    min-width: 0;
+    padding: 0;
+  }
+}
+
+.xf-badge__sup--primary {
+  background: var(--xf-color-primary);
+}
+
+.xf-badge__sup--success {
+  background: var(--xf-color-success);
+}
+
+.xf-badge__sup--warning {
+  background: var(--xf-color-warning);
+}
+
+.xf-badge__sup--info {
+  background: var(--xf-color-info);
+}
+
+.xf-badge__sup.is-draggable {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+
+  &:active {
+    cursor: grabbing;
+  }
+}
+
+.xf-badge__sup.is-dragging {
+  visibility: hidden;
+}
+
+.xf-badge__floating {
+  position: fixed;
+  top: 0;
+  right: auto;
+  margin: 0;
+  cursor: grabbing;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.xf-badge__puff {
+  position: fixed;
+  border-radius: var(--xf-radius-full);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  animation-name: xf-badge-puff;
+  animation-timing-function: ease-out;
+  animation-fill-mode: forwards;
+}
+
+@keyframes xf-badge-puff {
+  from {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  55% {
+    opacity: 0.5;
+  }
+
+  to {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--xf-puff-x, 0px)), calc(-50% + var(--xf-puff-y, -20px))) scale(0.35);
+  }
+}
+
+.xf-badge__slime {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+
+  path {
+    transition: opacity 140ms var(--xf-easing);
+  }
+
+  circle {
+    transition: r 140ms var(--xf-easing);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xf-badge__floating {
+    transition: none !important;
+  }
+
+  .xf-badge__puff {
+    animation-duration: 1ms !important;
+  }
+}

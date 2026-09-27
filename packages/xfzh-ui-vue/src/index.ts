@@ -23,6 +23,11 @@ import { XfMentions } from './components/mentions'
 import { XfDatePicker } from './components/date-picker'
 import { XfTimePicker } from './components/time-picker'
 import { XfCalendar, parseHolidays } from './components/calendar'
+import { XfAvatar, XfAvatarGroup } from './components/avatar'
+import { XfImage } from './components/image'
+import { XfTag } from './components/tag'
+import { XfBadge } from './components/badge'
+import { XfCard } from './components/card'
 import { XfTitle, XfText, XfParagraph } from './components/typography'
 import { XfDivider } from './components/divider'
 import { XfSpace } from './components/space'
@@ -105,6 +110,12 @@ const components = [
   XfDatePicker,
   XfTimePicker,
   XfCalendar,
+  XfAvatar,
+  XfAvatarGroup,
+  XfImage,
+  XfTag,
+  XfBadge,
+  XfCard,
 ]
 
 export const XfzhUI: Plugin = {
@@ -175,6 +186,12 @@ export {
   XfDatePicker,
   XfTimePicker,
   XfCalendar,
+  XfAvatar,
+  XfAvatarGroup,
+  XfImage,
+  XfTag,
+  XfBadge,
+  XfCard,
   parseHolidays,
   message,
   XfMessage,
@@ -213,6 +230,11 @@ export type { XfMentionOption, XfMentionsProps } from './components/mentions/men
 export type { XfDatePickerProps, XfDateShortcut, XfPickerType } from './components/date-picker'
 export type { XfTimePickerProps } from './components/time-picker'
 export type { XfCalendarExtraFestival, XfCalendarFestivalKind, XfCalendarHoliday, XfCalendarMarkShape, XfCalendarMarkStyle, XfCalendarMode, XfCalendarPanel, XfCalendarProps, XfCalendarValue, XfFestivalMark } from './components/calendar'
+export type { XfAvatarFit, XfAvatarGroupProps, XfAvatarProps, XfAvatarShape, XfAvatarSize } from './components/avatar'
+export type { XfImageFit, XfImageProps } from './components/image'
+export type { XfTagProps, XfTagType } from './components/tag'
+export type { XfBadgeProps, XfBadgeType } from './components/badge'
+export type { XfCardProps, XfCardShadow } from './components/card'
 export type {
   XfBreakpoint,
   XfColProps,

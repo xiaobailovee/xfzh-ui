@@ -1,6 +1,7 @@
 import type { Component } from 'vue'
 import { formDemos } from './form-demos'
 import { dateDemos } from './date-demos'
+import { displayDemos } from './display-demos'
 import ButtonBasic from './examples/button/Basic.vue'
 import buttonBasicSrc from './examples/button/Basic.vue?raw'
 import ButtonTypes from './examples/button/Types.vue'
@@ -406,6 +407,7 @@ export const notes: Record<string, Component> = {
 export const demos: Record<string, DemoEntry[]> = {
   ...formDemos,
   ...dateDemos,
+  ...displayDemos,
   button: [
     { title: '基础用法', component: ButtonBasic, source: buttonBasicSrc },
     { title: '不同类型', component: ButtonTypes, source: buttonTypesSrc },
