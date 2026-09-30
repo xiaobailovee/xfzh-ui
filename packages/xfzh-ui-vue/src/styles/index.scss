@@ -44,6 +44,10 @@
 @use '../components/tag/tag';
 @use '../components/badge/badge';
 @use '../components/card/card';
+@use '../components/empty/empty';
+@use '../components/collapse/collapse';
+@use '../components/popover/popover';
+@use '../components/popconfirm/popconfirm';
 
 .xf-config-provider {
   display: contents;

@@ -1,0 +1,46 @@
+@use 'xfzh-theme/mixins' as *;
+
+.xf-popover {
+  display: inline-flex;
+}
+
+.xf-popover__popper {
+  position: absolute;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  font-size: var(--xf-font-size-m);
+  line-height: 1.6;
+  color: var(--xf-color-text);
+  background: var(--xf-color-bg-elevated);
+  border: 1px solid var(--xf-color-border);
+  border-radius: var(--xf-radius-m);
+  box-shadow: var(--xf-shadow-m);
+  word-break: break-word;
+  animation: xf-popover-in var(--xf-duration-fast) var(--xf-easing);
+
+  > :first-child {
+    margin-top: 0;
+  }
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+@keyframes xf-popover-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xf-popover__popper {
+    animation: none;
+  }
+}

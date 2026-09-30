@@ -1,0 +1,32 @@
+@use 'xfzh-theme/mixins' as *;
+
+.xf-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 32px 16px;
+
+  &__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: var(--xf-radius-full);
+    background: var(--xf-color-bg-muted);
+    color: var(--xf-color-text-tertiary);
+  }
+
+  &__description {
+    margin: 14px 0 0;
+    font-size: var(--xf-font-size-m);
+    color: var(--xf-color-text-secondary);
+    text-align: center;
+  }
+
+  &__extra {
+    margin-top: 16px;
+  }
+}

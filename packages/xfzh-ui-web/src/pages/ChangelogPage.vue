@@ -4,6 +4,18 @@
     <xf-timeline>
       <xf-timeline-item time="2026-09-24" hollow>
         <template #title>
+          <span class="doc-changelog__ver" data-doc-toc data-toc-title="0.3.9">0.3.9</span>
+          <span class="doc-changelog__kind">日常更新</span>
+        </template>
+        <ul>
+          <li>新增空状态组件</li>
+          <li>新增折叠面板组件</li>
+          <li>新增气泡卡片组件</li>
+          <li>新增气泡确认组件</li>
+        </ul>
+      </xf-timeline-item>
+      <xf-timeline-item time="2026-09-24" hollow>
+        <template #title>
           <span class="doc-changelog__ver" data-doc-toc data-toc-title="0.3.8">0.3.8</span>
           <span class="doc-changelog__kind">日常更新</span>
         </template>

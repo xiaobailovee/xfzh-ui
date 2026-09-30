@@ -43,6 +43,28 @@ import BadgeStandalone from './examples/badge/Standalone.vue'
 import badgeStandaloneSrc from './examples/badge/Standalone.vue?raw'
 import BadgeRead from './examples/badge/Read.vue'
 import badgeReadSrc from './examples/badge/Read.vue?raw'
+import EmptyBasic from './examples/empty/Basic.vue'
+import emptyBasicSrc from './examples/empty/Basic.vue?raw'
+import EmptyCustom from './examples/empty/Custom.vue'
+import emptyCustomSrc from './examples/empty/Custom.vue?raw'
+import EmptyIcon from './examples/empty/Icon.vue'
+import emptyIconSrc from './examples/empty/Icon.vue?raw'
+import CollapseBasic from './examples/collapse/Basic.vue'
+import collapseBasicSrc from './examples/collapse/Basic.vue?raw'
+import CollapseAccordion from './examples/collapse/Accordion.vue'
+import collapseAccordionSrc from './examples/collapse/Accordion.vue?raw'
+import CollapseDisabled from './examples/collapse/Disabled.vue'
+import collapseDisabledSrc from './examples/collapse/Disabled.vue?raw'
+import CollapseTitle from './examples/collapse/Title.vue'
+import collapseTitleSrc from './examples/collapse/Title.vue?raw'
+import PopoverBasic from './examples/popover/Basic.vue'
+import popoverBasicSrc from './examples/popover/Basic.vue?raw'
+import PopoverTrigger from './examples/popover/Trigger.vue'
+import popoverTriggerSrc from './examples/popover/Trigger.vue?raw'
+import PopoverPlacement from './examples/popover/Placement.vue'
+import popoverPlacementSrc from './examples/popover/Placement.vue?raw'
+import PopconfirmBasic from './examples/popconfirm/Basic.vue'
+import popconfirmBasicSrc from './examples/popconfirm/Basic.vue?raw'
 import CardBasic from './examples/card/Basic.vue'
 import cardBasicSrc from './examples/card/Basic.vue?raw'
 import CardSimple from './examples/card/Simple.vue'
@@ -88,5 +110,24 @@ export const displayDemos: Record<string, DemoEntry[]> = {
     { title: '简单卡片', component: CardSimple, source: cardSimpleSrc },
     { title: '阴影', component: CardShadow, source: cardShadowSrc },
     { title: '带图片', component: CardMedia, source: cardMediaSrc },
+  ],
+  empty: [
+    { title: '基础用法', component: EmptyBasic, source: emptyBasicSrc },
+    { title: '自定义内容', component: EmptyCustom, source: emptyCustomSrc },
+    { title: '自定义图标', component: EmptyIcon, source: emptyIconSrc },
+  ],
+  collapse: [
+    { title: '基础用法', component: CollapseBasic, source: collapseBasicSrc },
+    { title: '手风琴', component: CollapseAccordion, source: collapseAccordionSrc },
+    { title: '禁用', component: CollapseDisabled, source: collapseDisabledSrc },
+    { title: '自定义标题', component: CollapseTitle, source: collapseTitleSrc },
+  ],
+  popover: [
+    { title: '基础用法', component: PopoverBasic, source: popoverBasicSrc },
+    { title: '触发方式', component: PopoverTrigger, source: popoverTriggerSrc },
+    { title: '不同位置', component: PopoverPlacement, source: popoverPlacementSrc },
+  ],
+  popconfirm: [
+    { title: '基础用法', component: PopconfirmBasic, source: popconfirmBasicSrc },
   ],
 }

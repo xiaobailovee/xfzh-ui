@@ -1,0 +1,24 @@
+@use 'xfzh-theme/mixins' as *;
+
+.xf-popconfirm {
+  &__title {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: var(--xf-font-size-m);
+    color: var(--xf-color-text);
+
+    .xf-icon {
+      flex: none;
+      margin-top: 3px;
+      color: var(--xf-color-warning);
+    }
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 12px;
+  }
+}

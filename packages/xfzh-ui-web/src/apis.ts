@@ -1607,7 +1607,7 @@ export const apis: Record<string, ApiSection[]> = {
     },
     {
       title: 'XfAvatar Slots',
-      rows: [{ name: 'default', desc: '文字内容。图片加载失败时也会显示', type: '' }],
+      rows: [{ name: 'default', desc: '文字内容。图片加载失败时也会显示', type: 'slot' }],
     },
     {
       title: 'XfAvatarGroup Props',
@@ -1647,8 +1647,8 @@ export const apis: Record<string, ApiSection[]> = {
     {
       title: 'Slots',
       rows: [
-        { name: 'placeholder', desc: '尚未加载时的占位', type: '' },
-        { name: 'error', desc: '加载失败时的占位', type: '' },
+        { name: 'placeholder', desc: '尚未加载时的占位', type: 'slot' },
+        { name: 'error', desc: '加载失败时的占位', type: 'slot' },
       ],
     },
   ],
@@ -1673,7 +1673,7 @@ export const apis: Record<string, ApiSection[]> = {
     },
     {
       title: 'Slots',
-      rows: [{ name: 'default', desc: '标签内容', type: '' }],
+      rows: [{ name: 'default', desc: '标签内容', type: 'slot' }],
     },
   ],
   badge: [
@@ -1695,7 +1695,7 @@ export const apis: Record<string, ApiSection[]> = {
     },
     {
       title: 'Slots',
-      rows: [{ name: 'default', desc: '被标记的内容。不传时徽标独立使用', type: '' }],
+      rows: [{ name: 'default', desc: '被标记的内容。不传时徽标独立使用', type: 'slot' }],
     },
   ],
   card: [
@@ -1711,10 +1711,105 @@ export const apis: Record<string, ApiSection[]> = {
     {
       title: 'Slots',
       rows: [
-        { name: 'default', desc: '卡片内容', type: '' },
-        { name: 'header', desc: '替换页眉', type: '' },
-        { name: 'footer', desc: '页脚。传入后才会渲染页脚区域', type: '' },
+        { name: 'default', desc: '卡片内容', type: 'slot' },
+        { name: 'header', desc: '替换页眉', type: 'slot' },
+        { name: 'footer', desc: '页脚。传入后才会渲染页脚区域', type: 'slot' },
       ],
+    },
+  ],
+  empty: [
+    {
+      title: 'Props',
+      rows: [{ name: 'description', desc: '描述文字。也可用插槽替换', type: 'string', default: "'暂无数据'" }],
+    },
+    {
+      title: 'Slots',
+      rows: [
+        { name: 'default', desc: '描述下方的补充内容，如操作按钮', type: 'slot' },
+        { name: 'icon', desc: '替换默认图标', type: 'slot' },
+        { name: 'description', desc: '替换描述文字', type: 'slot' },
+      ],
+    },
+  ],
+  collapse: [
+    {
+      title: 'XfCollapse Props',
+      rows: [
+        { name: 'modelValue', desc: '当前展开的名称数组；手风琴时为单项', type: 'Array<string | number> | string | number', default: '[]' },
+        { name: 'accordion', desc: '手风琴模式，同时只展开一项', type: 'boolean', default: 'false' },
+      ],
+    },
+    {
+      title: 'XfCollapse Events',
+      rows: [
+        { name: 'update:modelValue', desc: '展开项变化', type: '(value: Array<string | number>) => void' },
+        { name: 'change', desc: '展开项变化', type: '(value: Array<string | number>) => void' },
+      ],
+    },
+    {
+      title: 'XfCollapseItem Props',
+      rows: [
+        { name: 'name', desc: '唯一标识。不传时按出现顺序编号', type: 'string | number' },
+        { name: 'title', desc: '标题。也可用插槽替换', type: 'string' },
+        { name: 'disabled', desc: '禁用该面板', type: 'boolean', default: 'false' },
+      ],
+    },
+    {
+      title: 'XfCollapseItem Slots',
+      rows: [
+        { name: 'default', desc: '面板内容', type: 'slot' },
+        { name: 'title', desc: '替换标题', type: 'slot' },
+      ],
+    },
+  ],
+  popover: [
+    {
+      title: 'Props',
+      rows: [
+        { name: 'content', desc: '默认文案。也可用插槽替换', type: 'string' },
+        { name: 'placement', desc: '出现位置', type: "'top' | 'bottom' | 'left' | 'right'", default: "'top'" },
+        { name: 'trigger', desc: '触发方式', type: "'hover' | 'click' | 'focus'", default: "'click'" },
+        { name: 'disabled', desc: '禁用', type: 'boolean', default: 'false' },
+        { name: 'width', desc: '弹层宽度。数字按像素计算', type: 'number | string' },
+      ],
+    },
+    {
+      title: 'Events',
+      rows: [
+        { name: 'show', desc: '打开', type: '() => void' },
+        { name: 'hide', desc: '关闭', type: '() => void' },
+      ],
+    },
+    {
+      title: 'Slots',
+      rows: [
+        { name: 'default', desc: '触发元素', type: 'slot' },
+        { name: 'content', desc: '弹层内容。作用域为 { close }，调用即关闭', type: '{ close: () => void }' },
+      ],
+    },
+  ],
+  popconfirm: [
+    {
+      title: 'Props',
+      rows: [
+        { name: 'title', desc: '确认文案', type: 'string', default: "'确认执行该操作吗'" },
+        { name: 'confirmText', desc: '确认按钮文字', type: 'string', default: "'确认'" },
+        { name: 'cancelText', desc: '取消按钮文字', type: 'string', default: "'取消'" },
+        { name: 'confirmType', desc: '确认按钮类型', type: "'primary' | 'danger'", default: "'danger'" },
+        { name: 'placement', desc: '出现位置', type: "'top' | 'bottom' | 'left' | 'right'", default: "'top'" },
+        { name: 'disabled', desc: '禁用', type: 'boolean', default: 'false' },
+      ],
+    },
+    {
+      title: 'Events',
+      rows: [
+        { name: 'confirm', desc: '点击确认，弹层随后关闭', type: '() => void' },
+        { name: 'cancel', desc: '点击取消，弹层随后关闭', type: '() => void' },
+      ],
+    },
+    {
+      title: 'Slots',
+      rows: [{ name: 'default', desc: '触发元素', type: 'slot' }],
     },
   ],
 }

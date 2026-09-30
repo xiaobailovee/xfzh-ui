@@ -78,6 +78,11 @@ const COMPONENTS: Record<string, { dir: string; name: string }> = {
   XfTag: { dir: 'tag', name: 'XfTag' },
   XfBadge: { dir: 'badge', name: 'XfBadge' },
   XfCard: { dir: 'card', name: 'XfCard' },
+  XfEmpty: { dir: 'empty', name: 'XfEmpty' },
+  XfCollapse: { dir: 'collapse', name: 'XfCollapse' },
+  XfCollapseItem: { dir: 'collapse', name: 'XfCollapseItem' },
+  XfPopover: { dir: 'popover', name: 'XfPopover' },
+  XfPopconfirm: { dir: 'popconfirm', name: 'XfPopconfirm' },
 }
 
 const APIS: Record<string, { dir: string; name: string; as?: string }> = {
