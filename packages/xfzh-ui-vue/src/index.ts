@@ -28,6 +28,10 @@ import { XfImage } from './components/image'
 import { XfTag } from './components/tag'
 import { XfBadge } from './components/badge'
 import { XfCard } from './components/card'
+import { XfList, XfListItem } from './components/list'
+import { XfTree } from './components/tree'
+import { XfSkeleton } from './components/skeleton'
+import { XfCarousel, XfCarouselItem } from './components/carousel'
 import { XfEmpty } from './components/empty'
 import { XfCollapse, XfCollapseItem } from './components/collapse'
 import { XfPopover } from './components/popover'
@@ -43,6 +47,7 @@ import { XfBreadcrumb, XfBreadcrumbItem } from './components/breadcrumb'
 import { XfTabs, XfTabPane } from './components/tabs'
 import { XfTimeline, XfTimelineItem } from './components/timeline'
 import { XfModal } from './components/modal'
+import { XfDrawer } from './components/drawer'
 import { XfAlert } from './components/alert'
 import { XfTooltip } from './components/tooltip'
 import { XfBackTop } from './components/back-top'
@@ -50,6 +55,7 @@ import { XfThemeToggle } from './components/theme-toggle'
 import { XfPagination } from './components/pagination'
 import { XfTable } from './components/table'
 import { message, XfMessage } from './components/message'
+import { notification, XfNotification } from './components/notification'
 
 import 'xfzh-theme/variables.css'
 import 'xfzh-theme/scrollbar.css'
@@ -85,6 +91,7 @@ const components = [
   XfTimeline,
   XfTimelineItem,
   XfModal,
+  XfDrawer,
   XfAlert,
   XfTooltip,
   XfBackTop,
@@ -120,6 +127,12 @@ const components = [
   XfTag,
   XfBadge,
   XfCard,
+  XfList,
+  XfListItem,
+  XfTree,
+  XfSkeleton,
+  XfCarousel,
+  XfCarouselItem,
   XfEmpty,
   XfCollapse,
   XfCollapseItem,
@@ -133,6 +146,7 @@ export const XfzhUI: Plugin = {
       app.component(component.name!, component)
     }
     app.config.globalProperties.$message = message
+    app.config.globalProperties.$notification = notification
   },
 }
 
@@ -166,6 +180,7 @@ export {
   XfTimeline,
   XfTimelineItem,
   XfModal,
+  XfDrawer,
   XfAlert,
   XfTooltip,
   XfBackTop,
@@ -201,6 +216,12 @@ export {
   XfTag,
   XfBadge,
   XfCard,
+  XfList,
+  XfListItem,
+  XfTree,
+  XfSkeleton,
+  XfCarousel,
+  XfCarouselItem,
   XfEmpty,
   XfCollapse,
   XfCollapseItem,
@@ -209,6 +230,8 @@ export {
   parseHolidays,
   message,
   XfMessage,
+  notification,
+  XfNotification,
 }
 
 export default XfzhUI
@@ -249,6 +272,10 @@ export type { XfImageFit, XfImageProps } from './components/image'
 export type { XfTagProps, XfTagType } from './components/tag'
 export type { XfBadgeProps, XfBadgeType } from './components/badge'
 export type { XfCardProps, XfCardShadow } from './components/card'
+export type { XfListItemProps, XfListProps } from './components/list'
+export type { XfTreeNodeData, XfTreeNodeKey, XfTreeNodeOption, XfTreeProps } from './components/tree'
+export type { XfSkeletonProps } from './components/skeleton'
+export type { XfCarouselArrow, XfCarouselProps } from './components/carousel'
 export type { XfEmptyProps } from './components/empty'
 export type { XfCollapseItemProps, XfCollapseName, XfCollapseProps } from './components/collapse'
 export type { XfPopoverProps, XfPopoverTrigger } from './components/popover'
@@ -325,6 +352,16 @@ export type {
 } from './components/modal/modal'
 export type { XfAlertType } from './components/alert/alert'
 export type { XfMessageOptions, XfMessageType } from './components/message/message'
+export type {
+  XfNotificationOptions,
+  XfNotificationPlacement,
+  XfNotificationType,
+} from './components/notification/notification'
+export type {
+  XfDrawerCloseReason,
+  XfDrawerPlacement,
+  XfDrawerProps,
+} from './components/drawer/drawer'
 export type { XfBackTopProps } from './components/back-top/back-top'
 export type { XfThemeToggleProps } from './components/theme-toggle/theme-toggle'
 export type {

@@ -47,6 +47,12 @@ describe('XfzhVueResolver', () => {
     expect(resolver.resolve('XfTag')?.from).toBe('xfzh-ui-vue/components/tag')
     expect(resolver.resolve('XfBadge')?.from).toBe('xfzh-ui-vue/components/badge')
     expect(resolver.resolve('XfCard')?.from).toBe('xfzh-ui-vue/components/card')
+    expect(resolver.resolve('XfList')?.from).toBe('xfzh-ui-vue/components/list')
+    expect(resolver.resolve('XfListItem')?.name).toBe('XfListItem')
+    expect(resolver.resolve('XfTree')?.from).toBe('xfzh-ui-vue/components/tree')
+    expect(resolver.resolve('XfSkeleton')?.from).toBe('xfzh-ui-vue/components/skeleton')
+    expect(resolver.resolve('XfCarousel')?.from).toBe('xfzh-ui-vue/components/carousel')
+    expect(resolver.resolve('XfCarouselItem')?.name).toBe('XfCarouselItem')
     expect(resolver.resolve('XfEmpty')?.from).toBe('xfzh-ui-vue/components/empty')
     expect(resolver.resolve('XfCollapse')?.from).toBe('xfzh-ui-vue/components/collapse')
     expect(resolver.resolve('XfCollapseItem')?.name).toBe('XfCollapseItem')
@@ -66,6 +72,7 @@ describe('XfzhVueResolver', () => {
     expect(resolver.resolve('XfTimeline')?.from).toBe('xfzh-ui-vue/components/timeline')
     expect(resolver.resolve('XfTimelineItem')?.name).toBe('XfTimelineItem')
     expect(resolver.resolve('XfModal')?.from).toBe('xfzh-ui-vue/components/modal')
+    expect(resolver.resolve('XfDrawer')?.from).toBe('xfzh-ui-vue/components/drawer')
     expect(resolver.resolve('XfParagraph')?.from).toBe('xfzh-ui-vue/components/typography')
     expect(resolver.resolve('XfParagraph')?.name).toBe('XfParagraph')
   })
@@ -80,6 +87,19 @@ describe('XfzhVueResolver', () => {
       name: 'message',
       as: 'XfMessage',
       from: 'xfzh-ui-vue/components/message',
+    })
+  })
+
+  it('resolves notification and XfNotification for auto-import', () => {
+    const resolver = XfzhVueResolver()
+    expect(resolver.resolve('notification')).toMatchObject({
+      name: 'notification',
+      from: 'xfzh-ui-vue/components/notification',
+    })
+    expect(resolver.resolve('XfNotification')).toMatchObject({
+      name: 'notification',
+      as: 'XfNotification',
+      from: 'xfzh-ui-vue/components/notification',
     })
   })
 

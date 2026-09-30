@@ -566,6 +566,47 @@ export const apis: Record<string, ApiSection[]> = {
 ],
     }
 ],
+  drawer: [
+    {
+      title: 'XfDrawer Props',
+      rows: [
+        { name: 'modelValue', desc: '是否打开，支持 v-model', type: 'boolean', default: 'false' },
+        { name: 'title', desc: '标题', type: 'string' },
+        { name: 'placement', desc: '滑出方向', type: "'right' | 'left' | 'top' | 'bottom'", default: "'right'" },
+        { name: 'size', desc: '尺寸。左右方向为宽度，上下方向为高度。数字按像素计算', type: 'string | number', default: "'420px' / '300px'" },
+        { name: 'mask', desc: '显示遮罩。关闭后背后页面可以操作', type: 'boolean', default: 'true' },
+        { name: 'maskClosable', desc: '点击遮罩关闭', type: 'boolean', default: 'true' },
+        { name: 'closable', desc: '显示关闭按钮', type: 'boolean', default: 'true' },
+        { name: 'keyboard', desc: '按 Esc 关闭最上层弹层', type: 'boolean', default: 'true' },
+        { name: 'lockScroll', desc: '打开时锁定页面滚动', type: 'boolean', default: 'true' },
+        { name: 'destroyOnClose', desc: '关闭动画结束后销毁内容', type: 'boolean', default: 'false' },
+        { name: 'zIndex', desc: '层级。不传则按打开顺序递增', type: 'number' },
+        { name: 'appendTo', desc: '挂载节点', type: 'string | HTMLElement', default: "'body'" },
+        { name: 'header', desc: '显示标题栏。false 时连关闭按钮一起隐藏', type: 'boolean' },
+        { name: 'bodyStyle', desc: '内容区样式', type: 'Record<string, string>' },
+        { name: 'beforeClose', desc: '关闭前回调，返回 false 则取消关闭', type: '(reason: XfDrawerCloseReason) => boolean | void | Promise<boolean | void>' }
+],
+    },
+    {
+      title: 'XfDrawer Events',
+      rows: [
+        { name: 'update:modelValue', desc: '打开状态变化', type: '(open: boolean) => void' },
+        { name: 'open', desc: '开始打开', type: '() => void' },
+        { name: 'opened', desc: '打开动画结束', type: '() => void' },
+        { name: 'close', desc: '请求关闭并已通过 beforeClose', type: '(reason: XfDrawerCloseReason) => void' },
+        { name: 'closed', desc: '关闭动画结束', type: '() => void' }
+],
+    },
+    {
+      title: 'XfDrawer Slots',
+      rows: [
+        { name: 'default', desc: '内容', type: 'slot' },
+        { name: 'title', desc: '标题', type: 'slot' },
+        { name: 'header', desc: '替换整个标题内容', type: 'slot' },
+        { name: 'footer', desc: '底部操作区。传入后才会渲染底部。参数 { close }', type: 'slot' }
+],
+    }
+],
   switch: [
     {
       title: 'Props',
@@ -730,6 +771,30 @@ export const apis: Record<string, ApiSection[]> = {
         { name: 'closable', desc: '显示关闭按钮。duration 为 0 时默认 true', type: 'boolean', default: 'false' },
         { name: 'icon', desc: '自定义图标名', type: 'string' },
         { name: 'color', desc: '自定义文字与图标颜色', type: 'string' }
+],
+    }
+],
+  notification: [
+    {
+      title: '方法',
+      rows: [
+        { name: 'notification.success / info / warning / danger', desc: '弹出对应类型通知，返回实例 id。参数为文案，或传入配置对象', type: '(content: string | options, title?: string) => number' },
+        { name: 'notification.open', desc: '完整配置，返回实例 id', type: '(options | string) => number' },
+        { name: 'notification.close', desc: '关闭指定通知', type: '(id: number) => void' },
+        { name: 'notification.closeAll', desc: '关闭全部通知', type: '() => void' }
+],
+    },
+    {
+      title: 'Options',
+      rows: [
+        { name: 'title', desc: '标题。不传时只显示正文', type: 'string' },
+        { name: 'content', desc: '正文', type: 'string' },
+        { name: 'type', desc: '类型，决定图标颜色', type: "'success' | 'info' | 'warning' | 'danger'", default: "'info'" },
+        { name: 'duration', desc: '自动关闭的毫秒数，0 表示不自动关闭', type: 'number', default: '4500' },
+        { name: 'closable', desc: '显示关闭按钮', type: 'boolean', default: 'true' },
+        { name: 'placement', desc: '展示位置。同角的按时间堆叠，顶部最新一条贴屏幕上缘', type: "'top-right' | 'top-left' | 'bottom-right' | 'bottom-left'", default: "'top-right'" },
+        { name: 'icon', desc: '自定义图标名', type: 'string' },
+        { name: 'onClick', desc: '点击通知卡片时触发', type: '(id: number) => void' }
 ],
     }
 ],
@@ -1810,6 +1875,115 @@ export const apis: Record<string, ApiSection[]> = {
     {
       title: 'Slots',
       rows: [{ name: 'default', desc: '触发元素', type: 'slot' }],
+    },
+  ],
+  list: [
+    {
+      title: 'XfList Props',
+      rows: [
+        { name: 'header', desc: '列表头部的说明文字，也可用插槽替换', type: 'string' },
+        { name: 'footer', desc: '列表底部的说明文字，也可用插槽替换', type: 'string' },
+        { name: 'bordered', desc: '显示外边框', type: 'boolean', default: 'true' },
+        { name: 'split', desc: '列表项之间显示分隔线', type: 'boolean', default: 'true' },
+        { name: 'size', desc: '尺寸，不传则跟随 ConfigProvider', type: "'sm' | 'md' | 'lg'" },
+      ],
+    },
+    {
+      title: 'XfList Slots',
+      rows: [
+        { name: 'default', desc: '列表项，可使用 xf-list-item', type: 'slot' },
+        { name: 'header', desc: '替换头部', type: 'slot' },
+        { name: 'footer', desc: '替换底部', type: 'slot' },
+      ],
+    },
+    {
+      title: 'XfListItem Props',
+      rows: [{ name: 'extra', desc: '列表项右侧的附加内容，也可用插槽替换', type: 'string' }],
+    },
+    {
+      title: 'XfListItem Slots',
+      rows: [
+        { name: 'default', desc: '列表项内容', type: 'slot' },
+        { name: 'extra', desc: '右侧附加内容', type: 'slot' },
+      ],
+    },
+  ],
+  tree: [
+    {
+      title: 'XfTree Props',
+      rows: [
+        { name: 'data', desc: '树形数据', type: 'XfTreeNodeData[]', default: '[]' },
+        { name: 'defaultExpandAll', desc: '默认展开全部节点', type: 'boolean', default: 'false' },
+        { name: 'defaultExpandedKeys', desc: '默认展开的节点 key', type: 'Array<string | number>' },
+        { name: 'selectable', desc: '节点可选中', type: 'boolean', default: 'true' },
+        { name: 'selectedKey', desc: '当前选中节点的 key，支持 v-model:selectedKey', type: 'string | number' },
+      ],
+    },
+    {
+      title: 'XfTree Events',
+      rows: [
+        { name: 'update:selectedKey', desc: '选中节点变化', type: '(key: string | number | undefined) => void' },
+        { name: 'select', desc: '点击节点', type: '(node: XfTreeNodeData) => void' },
+        { name: 'expand', desc: '节点展开或收起', type: '(expandedKeys: Array<string | number>, node: XfTreeNodeData) => void' },
+      ],
+    },
+    {
+      title: 'XfTreeNodeData',
+      rows: [
+        { name: 'key', desc: '唯一标识', type: 'string | number' },
+        { name: 'label', desc: '节点文字', type: 'string' },
+        { name: 'disabled', desc: '禁用节点：不可选中，展开仍可用', type: 'boolean' },
+        { name: 'children', desc: '子节点', type: 'XfTreeNodeData[]' },
+      ],
+    },
+  ],
+  skeleton: [
+    {
+      title: 'Props',
+      rows: [
+        { name: 'loading', desc: '加载中显示骨架，false 时渲染默认插槽内容', type: 'boolean', default: 'true' },
+        { name: 'avatar', desc: '显示头部圆形占位', type: 'boolean', default: 'false' },
+        { name: 'title', desc: '显示标题占位。设为 false 时只有段落行', type: 'boolean', default: 'true' },
+        { name: 'rows', desc: '段落占位的行数', type: 'number', default: '3' },
+        { name: 'animated', desc: '显示流光动画', type: 'boolean', default: 'true' },
+        { name: 'size', desc: '尺寸，不传则跟随 ConfigProvider', type: "'sm' | 'md' | 'lg'" },
+      ],
+    },
+    {
+      title: 'Slots',
+      rows: [{ name: 'default', desc: '加载完成后的真实内容', type: 'slot' }],
+    },
+  ],
+  carousel: [
+    {
+      title: 'XfCarousel Props',
+      rows: [
+        { name: 'height', desc: '高度。数字按像素计算', type: 'string | number' },
+        { name: 'effect', desc: '切换效果：slide 滑动、fade 淡入淡出、cover 画廊聚焦（三张同显、中间放大）、card 3D 卡片旋转', type: "'slide' | 'fade' | 'cover' | 'card'", default: "'slide'" },
+        { name: 'autoplay', desc: '自动轮播', type: 'boolean', default: 'false' },
+        { name: 'interval', desc: '自动轮播的间隔毫秒数', type: 'number', default: '3000' },
+        { name: 'loop', desc: '循环播放', type: 'boolean', default: 'true' },
+        { name: 'seamless', desc: '无缝衔接：克隆首尾幻灯片，滑出边缘后瞬时归位。仅 slide 效果且 loop 时生效', type: 'boolean', default: 'false' },
+        { name: 'arrow', desc: '切换箭头的显示时机', type: "'hover' | 'always' | 'never'", default: "'hover'" },
+        { name: 'indicatorShape', desc: '指示器形状', type: "'bar' | 'dot' | 'number' | 'none'", default: "'bar'" },
+        { name: 'trigger', desc: '指示器的触发方式', type: "'click' | 'hover'", default: "'click'" },
+        { name: 'activeIndex', desc: '当前激活的幻灯片下标，支持 v-model:activeIndex', type: 'number' },
+      ],
+    },
+    {
+      title: 'XfCarousel Events',
+      rows: [
+        { name: 'update:activeIndex', desc: '激活的幻灯片变化', type: '(index: number) => void' },
+        { name: 'change', desc: '幻灯片切换', type: '(index: number) => void' },
+      ],
+    },
+    {
+      title: 'XfCarouselItem Props',
+      rows: [{ name: 'index', desc: '手动指定幻灯片下标。不传时按出现顺序编号', type: 'number' }],
+    },
+    {
+      title: 'XfCarouselItem Slots',
+      rows: [{ name: 'default', desc: '幻灯片内容', type: 'slot' }],
     },
   ],
 }

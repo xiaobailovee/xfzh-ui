@@ -2,6 +2,28 @@
   <article class="doc-prose doc-changelog">
     <h1>更新日志</h1>
     <xf-timeline>
+      <xf-timeline-item time="2026-09-30" hollow>
+        <template #title>
+          <span class="doc-changelog__ver" data-doc-toc data-toc-title="0.3.11">0.3.11</span>
+          <span class="doc-changelog__kind">日常更新</span>
+        </template>
+        <ul>
+          <li>新增列表组件</li>
+          <li>新增树形控件组件</li>
+          <li>新增骨架屏组件</li>
+          <li>新增走马灯组件</li>
+        </ul>
+      </xf-timeline-item>
+      <xf-timeline-item time="2026-09-30" hollow>
+        <template #title>
+          <span class="doc-changelog__ver" data-doc-toc data-toc-title="0.3.10">0.3.10</span>
+          <span class="doc-changelog__kind">日常更新</span>
+        </template>
+        <ul>
+          <li>新增抽屉组件</li>
+          <li>新增通知组件</li>
+        </ul>
+      </xf-timeline-item>
       <xf-timeline-item time="2026-09-24" hollow>
         <template #title>
           <span class="doc-changelog__ver" data-doc-toc data-toc-title="0.3.9">0.3.9</span>

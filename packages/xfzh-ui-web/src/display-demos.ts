@@ -73,6 +73,44 @@ import CardShadow from './examples/card/Shadow.vue'
 import cardShadowSrc from './examples/card/Shadow.vue?raw'
 import CardMedia from './examples/card/Media.vue'
 import cardMediaSrc from './examples/card/Media.vue?raw'
+import ListBasic from './examples/list/Basic.vue'
+import listBasicSrc from './examples/list/Basic.vue?raw'
+import ListSize from './examples/list/Size.vue'
+import listSizeSrc from './examples/list/Size.vue?raw'
+import TreeBasic from './examples/tree/Basic.vue'
+import treeBasicSrc from './examples/tree/Basic.vue?raw'
+import TreeSelect from './examples/tree/Select.vue'
+import treeSelectSrc from './examples/tree/Select.vue?raw'
+import SkeletonBasic from './examples/skeleton/Basic.vue'
+import skeletonBasicSrc from './examples/skeleton/Basic.vue?raw'
+import SkeletonMix from './examples/skeleton/Mix.vue'
+import skeletonMixSrc from './examples/skeleton/Mix.vue?raw'
+import CarouselBasic from './examples/carousel/Basic.vue'
+import carouselBasicSrc from './examples/carousel/Basic.vue?raw'
+import CarouselAutoplay from './examples/carousel/Autoplay.vue'
+import carouselAutoplaySrc from './examples/carousel/Autoplay.vue?raw'
+import CarouselIndicator from './examples/carousel/Indicator.vue'
+import carouselIndicatorSrc from './examples/carousel/Indicator.vue?raw'
+import CarouselEffect from './examples/carousel/Effect.vue'
+import carouselEffectSrc from './examples/carousel/Effect.vue?raw'
+import CarouselShape from './examples/carousel/Shape.vue'
+import carouselShapeSrc from './examples/carousel/Shape.vue?raw'
+import DrawerBasic from './examples/drawer/Basic.vue'
+import drawerBasicSrc from './examples/drawer/Basic.vue?raw'
+import DrawerPlacement from './examples/drawer/Placement.vue'
+import drawerPlacementSrc from './examples/drawer/Placement.vue?raw'
+import DrawerSize from './examples/drawer/Size.vue'
+import drawerSizeSrc from './examples/drawer/Size.vue?raw'
+import DrawerFooter from './examples/drawer/Footer.vue'
+import drawerFooterSrc from './examples/drawer/Footer.vue?raw'
+import NotificationBasic from './examples/notification/Basic.vue'
+import notificationBasicSrc from './examples/notification/Basic.vue?raw'
+import NotificationPlacement from './examples/notification/Placement.vue'
+import notificationPlacementSrc from './examples/notification/Placement.vue?raw'
+import NotificationClosable from './examples/notification/Closable.vue'
+import notificationClosableSrc from './examples/notification/Closable.vue?raw'
+import NotificationClick from './examples/notification/Click.vue'
+import notificationClickSrc from './examples/notification/Click.vue?raw'
 
 export const displayDemos: Record<string, DemoEntry[]> = {
   avatar: [
@@ -129,5 +167,36 @@ export const displayDemos: Record<string, DemoEntry[]> = {
   ],
   popconfirm: [
     { title: '基础用法', component: PopconfirmBasic, source: popconfirmBasicSrc },
+  ],
+  drawer: [
+    { title: '基础用法', component: DrawerBasic, source: drawerBasicSrc },
+    { title: '方向', component: DrawerPlacement, source: drawerPlacementSrc },
+    { title: '尺寸', component: DrawerSize, source: drawerSizeSrc },
+    { title: '底部操作', component: DrawerFooter, source: drawerFooterSrc },
+  ],
+  notification: [
+    { title: '基础用法', component: NotificationBasic, source: notificationBasicSrc },
+    { title: '不同位置', component: NotificationPlacement, source: notificationPlacementSrc },
+    { title: '关闭方式', component: NotificationClosable, source: notificationClosableSrc },
+    { title: '点击通知', component: NotificationClick, source: notificationClickSrc },
+  ],
+  list: [
+    { title: '基础用法', component: ListBasic, source: listBasicSrc },
+    { title: '不同尺寸', component: ListSize, source: listSizeSrc },
+  ],
+  tree: [
+    { title: '基础用法', component: TreeBasic, source: treeBasicSrc },
+    { title: '节点选中', component: TreeSelect, source: treeSelectSrc },
+  ],
+  skeleton: [
+    { title: '基础用法', component: SkeletonBasic, source: skeletonBasicSrc },
+    { title: '组合样式', component: SkeletonMix, source: skeletonMixSrc },
+  ],
+  carousel: [
+    { title: '基础用法', component: CarouselBasic, source: carouselBasicSrc },
+    { title: '切换效果', component: CarouselEffect, source: carouselEffectSrc },
+    { title: '自动轮播', component: CarouselAutoplay, source: carouselAutoplaySrc },
+    { title: '指示器样式', component: CarouselShape, source: carouselShapeSrc },
+    { title: '受控切换', component: CarouselIndicator, source: carouselIndicatorSrc },
   ],
 }

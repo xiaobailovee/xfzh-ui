@@ -43,6 +43,7 @@ const COMPONENTS: Record<string, { dir: string; name: string }> = {
   XfTimeline: { dir: 'timeline', name: 'XfTimeline' },
   XfTimelineItem: { dir: 'timeline', name: 'XfTimelineItem' },
   XfModal: { dir: 'modal', name: 'XfModal' },
+  XfDrawer: { dir: 'drawer', name: 'XfDrawer' },
   XfAlert: { dir: 'alert', name: 'XfAlert' },
   XfTooltip: { dir: 'tooltip', name: 'XfTooltip' },
   XfBackTop: { dir: 'back-top', name: 'XfBackTop' },
@@ -78,6 +79,12 @@ const COMPONENTS: Record<string, { dir: string; name: string }> = {
   XfTag: { dir: 'tag', name: 'XfTag' },
   XfBadge: { dir: 'badge', name: 'XfBadge' },
   XfCard: { dir: 'card', name: 'XfCard' },
+  XfList: { dir: 'list', name: 'XfList' },
+  XfListItem: { dir: 'list', name: 'XfListItem' },
+  XfTree: { dir: 'tree', name: 'XfTree' },
+  XfSkeleton: { dir: 'skeleton', name: 'XfSkeleton' },
+  XfCarousel: { dir: 'carousel', name: 'XfCarousel' },
+  XfCarouselItem: { dir: 'carousel', name: 'XfCarouselItem' },
   XfEmpty: { dir: 'empty', name: 'XfEmpty' },
   XfCollapse: { dir: 'collapse', name: 'XfCollapse' },
   XfCollapseItem: { dir: 'collapse', name: 'XfCollapseItem' },
@@ -88,6 +95,8 @@ const COMPONENTS: Record<string, { dir: string; name: string }> = {
 const APIS: Record<string, { dir: string; name: string; as?: string }> = {
   message: { dir: 'message', name: 'message' },
   XfMessage: { dir: 'message', name: 'message', as: 'XfMessage' },
+  notification: { dir: 'notification', name: 'notification' },
+  XfNotification: { dir: 'notification', name: 'notification', as: 'XfNotification' },
 }
 
 function sideEffectsOf(importStyle: boolean): string[] | undefined {

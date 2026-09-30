@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, useSlots } from 'vue'
+import type { CSSProperties } from 'vue'
 import { useNamespace } from '../../composables/useNamespace'
 
 defineOptions({ name: 'XfCard' })

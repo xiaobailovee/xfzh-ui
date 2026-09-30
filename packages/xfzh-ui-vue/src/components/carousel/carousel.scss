@@ -1,0 +1,214 @@
+.xf-carousel {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  overflow: hidden;
+  border-radius: var(--xf-radius-m);
+  touch-action: pan-y;
+
+  &__track {
+    display: flex;
+    height: 100%;
+    transition: transform var(--xf-duration-slow) var(--xf-easing);
+    will-change: transform;
+  }
+
+  &.is-dragging &__track,
+  &.is-jumping &__track {
+    transition: none;
+  }
+
+  &__item {
+    flex: 0 0 100%;
+    min-width: 0;
+    height: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+  &__arrow {
+    appearance: none;
+    position: absolute;
+    top: 50%;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    margin-top: -16px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(28 31 36 / 45%);
+    color: #fff;
+    cursor: pointer;
+    opacity: 0;
+    transition:
+      opacity var(--xf-duration-fast) var(--xf-easing),
+      background-color var(--xf-duration-fast) var(--xf-easing);
+
+    &[data-direction='prev'] {
+      left: 12px;
+    }
+
+    &[data-direction='next'] {
+      right: 12px;
+    }
+
+    &:hover {
+      background: rgb(28 31 36 / 65%);
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: var(--xf-focus-ring);
+    }
+  }
+
+  &.is-hover &__arrow,
+  &--always &__arrow {
+    opacity: 1;
+  }
+
+  &__indicators {
+    position: absolute;
+    bottom: 12px;
+    left: 0;
+    right: 0;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  &__indicator {
+    appearance: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 4px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 45%);
+    cursor: pointer;
+    transition:
+      background-color var(--xf-duration-fast) var(--xf-easing),
+      width var(--xf-duration-fast) var(--xf-easing),
+      height var(--xf-duration-fast) var(--xf-easing);
+
+    &.is-active {
+      background: #fff;
+      width: 28px;
+    }
+  }
+
+  /* 圆点指示器 */
+  &--indicator-dot &__indicator {
+    width: 8px;
+    height: 8px;
+
+    &.is-active {
+      width: 8px;
+    }
+  }
+
+  /* 数字指示器 */
+  &--indicator-number &__indicator {
+    min-width: 24px;
+    height: 24px;
+    padding: 0 8px;
+    border-radius: var(--xf-radius-s);
+    background: rgb(28 31 36 / 45%);
+    color: rgb(255 255 255 / 75%);
+    font-size: var(--xf-font-size-s);
+    line-height: 1;
+
+    &.is-active {
+      width: auto;
+      background: var(--xf-color-primary);
+      color: #fff;
+    }
+  }
+
+  /* 淡入淡出 */
+  &--fade &__track {
+    display: block;
+  }
+
+  &--fade &__item {
+    position: absolute;
+    inset: 0;
+    flex: none;
+    opacity: 0;
+    transition: opacity var(--xf-duration-slow) var(--xf-easing);
+
+    &.is-active {
+      opacity: 1;
+    }
+  }
+
+  /* 画廊聚焦：三张同显，中间放大 */
+  &--cover &__track {
+    display: block;
+  }
+
+  &--cover &__item {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 68%;
+    flex: none;
+    transform: translateX(-50%) translateX(74%) scale(0.84);
+    opacity: 0.35;
+    z-index: 1;
+    transition:
+      transform var(--xf-duration-slow) var(--xf-easing),
+      opacity var(--xf-duration-slow) var(--xf-easing);
+
+    &.is-prev {
+      transform: translateX(-50%) translateX(-74%) scale(0.84);
+    }
+
+    &.is-active {
+      transform: translateX(-50%);
+      opacity: 1;
+      z-index: 2;
+    }
+  }
+
+  /* 3D 卡片旋转 */
+  &--card {
+    perspective: 1100px;
+  }
+
+  &--card &__track {
+    display: block;
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+  }
+
+  &--card &__item {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 62%;
+    height: 88%;
+    flex: none;
+    backface-visibility: hidden;
+    box-shadow: var(--xf-shadow-l);
+    border-radius: var(--xf-radius-m);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xf-carousel__track,
+  .xf-carousel--fade .xf-carousel__item,
+  .xf-carousel--cover .xf-carousel__item {
+    transition: none;
+  }
+}

@@ -12,9 +12,11 @@
 @use '../components/tabs/tabs';
 @use '../components/timeline/timeline';
 @use '../components/modal/modal';
+@use '../components/drawer/drawer';
 @use '../components/alert/alert';
 @use '../components/tooltip/tooltip';
 @use '../components/message/message';
+@use '../components/notification/notification';
 @use '../components/back-top/back-top';
 @use '../components/theme-toggle/theme-toggle';
 @use '../components/pagination/pagination';
@@ -44,6 +46,10 @@
 @use '../components/tag/tag';
 @use '../components/badge/badge';
 @use '../components/card/card';
+@use '../components/list/list';
+@use '../components/tree/tree';
+@use '../components/skeleton/skeleton';
+@use '../components/carousel/carousel';
 @use '../components/empty/empty';
 @use '../components/collapse/collapse';
 @use '../components/popover/popover';

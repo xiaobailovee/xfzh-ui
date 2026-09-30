@@ -1,0 +1,146 @@
+.xf-notification {
+  position: fixed;
+  z-index: var(--xf-z-notification);
+  display: flex;
+  flex-direction: column;
+  gap: var(--xf-space-3);
+  width: 360px;
+  max-width: calc(100vw - 32px);
+  pointer-events: none;
+  box-sizing: border-box;
+
+  &--top-right {
+    top: 24px;
+    right: 24px;
+  }
+
+  &--top-left {
+    top: 24px;
+    left: 24px;
+  }
+
+  &--bottom-right {
+    right: 24px;
+    bottom: 24px;
+  }
+
+  &--bottom-left {
+    bottom: 24px;
+    left: 24px;
+  }
+
+  &__item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--xf-space-3);
+    padding: 14px 16px;
+    border: 1px solid var(--xf-color-border);
+    border-radius: var(--xf-radius-m);
+    background: var(--xf-color-bg-elevated);
+    box-shadow: var(--xf-shadow-l);
+    pointer-events: auto;
+    box-sizing: border-box;
+    cursor: pointer;
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  &__item--success &__icon {
+    color: var(--xf-color-success);
+  }
+
+  &__item--warning &__icon {
+    color: var(--xf-color-warning);
+  }
+
+  &__item--danger &__icon {
+    color: var(--xf-color-danger);
+  }
+
+  &__item--info &__icon {
+    color: var(--xf-color-info);
+  }
+
+  &__main {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  &__title {
+    font-size: var(--xf-font-size-m);
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--xf-color-text);
+  }
+
+  &__content {
+    margin-top: 4px;
+    font-size: var(--xf-font-size-s);
+    line-height: 1.6;
+    color: var(--xf-color-text-secondary);
+    word-break: break-word;
+
+    &.is-plain {
+      margin-top: 0;
+      font-size: var(--xf-font-size-m);
+      color: var(--xf-color-text);
+    }
+  }
+
+  &__close {
+    appearance: none;
+    flex-shrink: 0;
+    margin-left: 4px;
+    padding: 2px;
+    border: 0;
+    background: none;
+    color: var(--xf-color-text-tertiary);
+    cursor: pointer;
+
+    &:hover {
+      color: var(--xf-color-text-secondary);
+    }
+  }
+}
+
+.xf-notification-enter-active,
+.xf-notification-leave-active,
+.xf-notification-move {
+  transition:
+    opacity var(--xf-duration-normal) var(--xf-easing),
+    transform var(--xf-duration-normal) var(--xf-easing);
+}
+
+.xf-notification-leave-active {
+  position: absolute;
+  width: 100%;
+}
+
+.xf-notification-leave-to {
+  opacity: 0;
+}
+
+.xf-notification--top-right .xf-notification-enter-from,
+.xf-notification--top-right .xf-notification-leave-to,
+.xf-notification--bottom-right .xf-notification-enter-from,
+.xf-notification--bottom-right .xf-notification-leave-to {
+  transform: translateX(calc(100% + 32px));
+}
+
+.xf-notification--top-left .xf-notification-enter-from,
+.xf-notification--top-left .xf-notification-leave-to,
+.xf-notification--bottom-left .xf-notification-enter-from,
+.xf-notification--bottom-left .xf-notification-leave-to {
+  transform: translateX(calc(-100% - 32px));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xf-notification-enter-active,
+  .xf-notification-leave-active,
+  .xf-notification-move {
+    transition: none;
+  }
+}

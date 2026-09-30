@@ -113,7 +113,9 @@
   --xf-z-sticky: 1100;
   --xf-z-overlay: 2000;
   --xf-z-modal: 3000;
+  --xf-z-drawer: 3000;
   --xf-z-message: 4000;
+  --xf-z-notification: 4000;
   --xf-z-tooltip: 5000;
   --xf-focus-ring: 0 0 0 3px color-mix(in srgb, var(--xf-color-primary) 28%, transparent);
   --xf-scrollbar-size: 6px;

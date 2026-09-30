@@ -1,0 +1,194 @@
+.xf-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--xf-z-drawer);
+  display: block;
+  box-sizing: border-box;
+
+  &__mask {
+    position: absolute;
+    inset: 0;
+    background: rgb(28 31 36 / 42%);
+  }
+
+  &.is-maskless {
+    pointer-events: none;
+
+    .xf-drawer__panel {
+      pointer-events: auto;
+    }
+  }
+
+  &__panel {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    max-width: 100vw;
+    max-height: 100vh;
+    background: var(--xf-color-bg-elevated);
+    color: var(--xf-color-text);
+    box-shadow: var(--xf-shadow-l);
+    outline: none;
+  }
+
+  &--right &__panel {
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: var(--xf-drawer-size, 420px);
+    max-width: 100vw;
+  }
+
+  &--left &__panel {
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: var(--xf-drawer-size, 420px);
+    max-width: 100vw;
+  }
+
+  &--top &__panel {
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--xf-drawer-size, 300px);
+    max-height: 100vh;
+  }
+
+  &--bottom &__panel {
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: var(--xf-drawer-size, 300px);
+    max-height: 100vh;
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 16px 15px 20px;
+    flex-shrink: 0;
+
+    &.is-bordered {
+      border-bottom: 1px solid var(--xf-color-border);
+    }
+  }
+
+  &__title {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: var(--xf-font-size-l);
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--xf-color-text);
+  }
+
+  &__close {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--xf-radius-s);
+    background: transparent;
+    color: var(--xf-color-text-tertiary);
+    cursor: pointer;
+    transition:
+      background-color var(--xf-duration-fast) var(--xf-easing),
+      color var(--xf-duration-fast) var(--xf-easing);
+
+    &:hover {
+      background: var(--xf-color-bg-muted);
+      color: var(--xf-color-text);
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: var(--xf-focus-ring);
+    }
+  }
+
+  &__body {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    padding: 16px 20px 20px;
+    font-size: var(--xf-font-size-m);
+    line-height: 1.65;
+    color: var(--xf-color-text-secondary);
+  }
+
+  &__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 12px 20px 16px;
+    border-top: 1px solid var(--xf-color-border);
+    flex-shrink: 0;
+  }
+}
+
+[data-theme='dark'] .xf-drawer__mask {
+  background: rgb(8 10 12 / 62%);
+}
+
+.xf-drawer-enter-active,
+.xf-drawer-leave-active {
+  /* Vue 依据过渡根元素自身的 transition 计算出入场时长；
+     根元素视觉不变，但必须声明一个可过渡属性，否则子元素动画未播完整个就会被卸载 */
+  transition: opacity var(--xf-duration-normal) var(--xf-easing);
+
+  .xf-drawer__mask {
+    transition: opacity var(--xf-duration-normal) var(--xf-easing);
+  }
+
+  .xf-drawer__panel {
+    transition: transform var(--xf-duration-normal) var(--xf-easing);
+  }
+}
+
+.xf-drawer-enter-from,
+.xf-drawer-leave-to {
+  .xf-drawer__mask {
+    opacity: 0;
+  }
+}
+
+.xf-drawer-enter-from.xf-drawer--right .xf-drawer__panel,
+.xf-drawer-leave-to.xf-drawer--right .xf-drawer__panel {
+  transform: translateX(100%);
+}
+
+.xf-drawer-enter-from.xf-drawer--left .xf-drawer__panel,
+.xf-drawer-leave-to.xf-drawer--left .xf-drawer__panel {
+  transform: translateX(-100%);
+}
+
+.xf-drawer-enter-from.xf-drawer--top .xf-drawer__panel,
+.xf-drawer-leave-to.xf-drawer--top .xf-drawer__panel {
+  transform: translateY(-100%);
+}
+
+.xf-drawer-enter-from.xf-drawer--bottom .xf-drawer__panel,
+.xf-drawer-leave-to.xf-drawer--bottom .xf-drawer__panel {
+  transform: translateY(100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xf-drawer-enter-active,
+  .xf-drawer-leave-active,
+  .xf-drawer-enter-active .xf-drawer__panel,
+  .xf-drawer-leave-active .xf-drawer__panel,
+  .xf-drawer-enter-active .xf-drawer__mask,
+  .xf-drawer-leave-active .xf-drawer__mask {
+    transition: none;
+  }
+}
