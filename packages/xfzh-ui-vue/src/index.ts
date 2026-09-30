@@ -49,6 +49,10 @@ import { XfTimeline, XfTimelineItem } from './components/timeline'
 import { XfModal } from './components/modal'
 import { XfDrawer } from './components/drawer'
 import { XfAlert } from './components/alert'
+import { XfProgress } from './components/progress'
+import { XfResult } from './components/result'
+import { XfSpin } from './components/spin'
+import { XfTour } from './components/tour'
 import { XfTooltip } from './components/tooltip'
 import { XfBackTop } from './components/back-top'
 import { XfThemeToggle } from './components/theme-toggle'
@@ -93,6 +97,10 @@ const components = [
   XfModal,
   XfDrawer,
   XfAlert,
+  XfProgress,
+  XfResult,
+  XfSpin,
+  XfTour,
   XfTooltip,
   XfBackTop,
   XfThemeToggle,
@@ -182,6 +190,10 @@ export {
   XfModal,
   XfDrawer,
   XfAlert,
+  XfProgress,
+  XfResult,
+  XfSpin,
+  XfTour,
   XfTooltip,
   XfBackTop,
   XfThemeToggle,
@@ -351,6 +363,10 @@ export type {
   XfModalSize,
 } from './components/modal/modal'
 export type { XfAlertType } from './components/alert/alert'
+export type { XfProgressProps, XfProgressStatus, XfProgressType } from './components/progress/progress'
+export type { XfResultProps, XfResultStatus } from './components/result/result'
+export type { XfSpinProps } from './components/spin/spin'
+export type { XfTourPlacement, XfTourProps, XfTourStep } from './components/tour/tour'
 export type { XfMessageOptions, XfMessageType } from './components/message/message'
 export type {
   XfNotificationOptions,

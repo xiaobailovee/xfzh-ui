@@ -1,0 +1,57 @@
+.xf-spin {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+}
+
+.xf-spin__content {
+  transition: opacity var(--xf-duration-normal) var(--xf-easing);
+
+  &.is-masked {
+    opacity: 0.45;
+    pointer-events: none;
+    user-select: none;
+  }
+}
+
+.xf-spin__mask {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &.is-standalone {
+    position: static;
+  }
+}
+
+.xf-spin.is-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: var(--xf-z-modal);
+
+  .xf-spin__mask {
+    background: color-mix(in srgb, var(--xf-color-bg-elevated) 72%, transparent);
+  }
+}
+
+.xf-spin__spinner {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--xf-color-primary);
+}
+
+.xf-spin__text {
+  font-size: var(--xf-font-size-s);
+  color: var(--xf-color-text-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xf-spin .xf-icon {
+    animation-play-state: paused;
+  }
+}

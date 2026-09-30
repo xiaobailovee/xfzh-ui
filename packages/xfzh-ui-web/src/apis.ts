@@ -1986,4 +1986,96 @@ export const apis: Record<string, ApiSection[]> = {
       rows: [{ name: 'default', desc: '幻灯片内容', type: 'slot' }],
     },
   ],
+  progress: [
+    {
+      title: 'Props',
+      rows: [
+        { name: 'percentage', desc: '进度百分比，0 到 100，超出会收拢', type: 'number' },
+        { name: 'type', desc: '展示形态', type: "'line' | 'circle'", default: "'line'" },
+        { name: 'strokeWidth', desc: '线条粗细。线形为轨道高度，环形为描边宽度。数字按像素计算', type: 'number', default: '8 / 6' },
+        { name: 'width', desc: '环形直径。数字按像素计算', type: 'number', default: '120' },
+        { name: 'color', desc: '自定义进度色', type: 'string' },
+        { name: 'status', desc: '状态色。不传时到 100 自动显示成功', type: "'success' | 'warning' | 'danger'" },
+        { name: 'showText', desc: '显示进度文字', type: 'boolean', default: 'true' },
+        { name: 'format', desc: '自定义进度文字', type: '(percentage: number) => string' },
+        { name: 'indeterminate', desc: '线形的流动动画，用于未知进度的加载', type: 'boolean', default: 'false' },
+      ],
+    },
+  ],
+  result: [
+    {
+      title: 'Props',
+      rows: [
+        { name: 'status', desc: '结果状态，决定默认图标、标题和颜色', type: "'success' | 'warning' | 'danger' | 'info'", default: "'info'" },
+        { name: 'title', desc: '标题。不传时按状态使用默认文案', type: 'string' },
+        { name: 'description', desc: '补充描述', type: 'string' },
+        { name: 'icon', desc: '自定义图标名，默认按状态选择', type: 'string' },
+      ],
+    },
+    {
+      title: 'Slots',
+      rows: [
+        { name: 'default', desc: '附加操作区，如按钮组', type: 'slot' },
+        { name: 'icon', desc: '替换图标', type: 'slot' },
+        { name: 'title', desc: '替换标题', type: 'slot' },
+        { name: 'description', desc: '替换描述', type: 'slot' },
+      ],
+    },
+  ],
+  spin: [
+    {
+      title: 'Props',
+      rows: [
+        { name: 'loading', desc: '是否处于加载状态', type: 'boolean', default: 'true' },
+        { name: 'fullscreen', desc: '覆盖整个视口', type: 'boolean', default: 'false' },
+        { name: 'text', desc: '加载提示文字', type: 'string' },
+        { name: 'size', desc: '尺寸，不传则跟随 ConfigProvider', type: "'sm' | 'md' | 'lg'" },
+      ],
+    },
+    {
+      title: 'Slots',
+      rows: [{ name: 'default', desc: '被遮挡的内容。不传时独立展示加载图标', type: 'slot' }],
+    },
+  ],
+  tour: [
+    {
+      title: 'XfTour Props',
+      rows: [
+        { name: 'modelValue', desc: '是否打开，支持 v-model', type: 'boolean', default: 'false' },
+        { name: 'steps', desc: '引导步骤', type: 'XfTourStep[]' },
+        { name: 'current', desc: '当前步骤下标，支持 v-model:current', type: 'number', default: '0' },
+        { name: 'mask', desc: '显示遮罩并挖出目标高亮区', type: 'boolean', default: 'true' },
+        { name: 'nextText', desc: '下一步按钮文案', type: 'string', default: "'下一步'" },
+        { name: 'prevText', desc: '上一步按钮文案', type: 'string', default: "'上一步'" },
+        { name: 'finishText', desc: '最后一步的按钮文案', type: 'string', default: "'完成'" },
+        { name: 'maskClosable', desc: '点击空白处关闭', type: 'boolean', default: 'false' },
+      ],
+    },
+    {
+      title: 'XfTour Events',
+      rows: [
+        { name: 'update:modelValue', desc: '打开状态变化', type: '(open: boolean) => void' },
+        { name: 'update:current', desc: '步骤变化', type: '(index: number) => void' },
+        { name: 'change', desc: '步骤变化', type: '(index: number) => void' },
+        { name: 'finish', desc: '走完最后一步', type: '() => void' },
+        { name: 'close', desc: '引导关闭', type: '() => void' },
+      ],
+    },
+    {
+      title: 'XfTour Slots',
+      rows: [
+        { name: 'title', desc: '替换步骤标题。参数 { step, current }', type: 'slot' },
+        { name: 'description', desc: '替换步骤描述。参数 { step, current }', type: 'slot' },
+      ],
+    },
+    {
+      title: 'XfTourStep',
+      rows: [
+        { name: 'target', desc: '目标元素的选择器或元素。不传时卡片在页面居中展示', type: 'string | HTMLElement' },
+        { name: 'title', desc: '步骤标题', type: 'string' },
+        { name: 'description', desc: '步骤描述', type: 'string' },
+        { name: 'placement', desc: '卡片相对目标的位置', type: "'top' | 'bottom' | 'left' | 'right'", default: "'bottom'" },
+      ],
+    },
+  ],
 }

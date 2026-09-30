@@ -1,0 +1,128 @@
+.xf-tour {
+  position: fixed;
+  inset: 0;
+  z-index: var(--xf-z-tour);
+  display: block;
+  box-sizing: border-box;
+  pointer-events: none;
+
+  &__mask {
+    position: absolute;
+    inset: 0;
+    background: rgb(28 31 36 / 55%);
+    pointer-events: auto;
+  }
+
+  &__hole {
+    position: absolute;
+    border-radius: var(--xf-radius-m);
+    box-shadow: 0 0 0 200vmax rgb(28 31 36 / 55%);
+    pointer-events: auto;
+    transition:
+      top var(--xf-duration-normal) var(--xf-easing),
+      left var(--xf-duration-normal) var(--xf-easing),
+      width var(--xf-duration-normal) var(--xf-easing),
+      height var(--xf-duration-normal) var(--xf-easing);
+  }
+
+  &.is-maskless &__hole {
+    box-shadow: 0 0 0 2px var(--xf-color-primary);
+  }
+
+  &__card {
+    position: absolute;
+    box-sizing: border-box;
+    width: 320px;
+    max-width: calc(100vw - 24px);
+    border: 1px solid var(--xf-color-border);
+    border-radius: var(--xf-radius-m);
+    background: var(--xf-color-bg-elevated);
+    box-shadow: var(--xf-shadow-l);
+    pointer-events: auto;
+    animation: xf-tour-in var(--xf-duration-fast) var(--xf-easing);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--xf-duration-fast) var(--xf-easing);
+
+    /* 定位完成后在目标旁边淡入，而不是从旧位置飞过来 */
+    &.is-placed {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    &.is-center {
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 360px;
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+
+  &__card.is-center {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 360px;
+  }
+
+  &__body {
+    padding: 16px 16px 0;
+  }
+
+  &__title {
+    font-size: var(--xf-font-size-m);
+    font-weight: 600;
+    color: var(--xf-color-text);
+    line-height: 1.5;
+  }
+
+  &__description {
+    margin-top: 6px;
+    font-size: var(--xf-font-size-s);
+    color: var(--xf-color-text-secondary);
+    line-height: 1.6;
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px 14px;
+  }
+
+  &__count {
+    font-size: var(--xf-font-size-s);
+    color: var(--xf-color-text-tertiary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+}
+
+@keyframes xf-tour-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xf-tour__card,
+  .xf-tour__card.is-placed,
+  .xf-tour__hole {
+    animation: none;
+    transition: none;
+  }
+}

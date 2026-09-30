@@ -95,6 +95,24 @@ import CarouselEffect from './examples/carousel/Effect.vue'
 import carouselEffectSrc from './examples/carousel/Effect.vue?raw'
 import CarouselShape from './examples/carousel/Shape.vue'
 import carouselShapeSrc from './examples/carousel/Shape.vue?raw'
+import ProgressBasic from './examples/progress/Basic.vue'
+import progressBasicSrc from './examples/progress/Basic.vue?raw'
+import ProgressCircle from './examples/progress/Circle.vue'
+import progressCircleSrc from './examples/progress/Circle.vue?raw'
+import ProgressCustom from './examples/progress/Custom.vue'
+import progressCustomSrc from './examples/progress/Custom.vue?raw'
+import ResultBasic from './examples/result/Basic.vue'
+import resultBasicSrc from './examples/result/Basic.vue?raw'
+import ResultStatus from './examples/result/Status.vue'
+import resultStatusSrc from './examples/result/Status.vue?raw'
+import SpinBasic from './examples/spin/Basic.vue'
+import spinBasicSrc from './examples/spin/Basic.vue?raw'
+import SpinFullscreen from './examples/spin/Fullscreen.vue'
+import spinFullscreenSrc from './examples/spin/Fullscreen.vue?raw'
+import TourBasic from './examples/tour/Basic.vue'
+import tourBasicSrc from './examples/tour/Basic.vue?raw'
+import TourControlled from './examples/tour/Controlled.vue'
+import tourControlledSrc from './examples/tour/Controlled.vue?raw'
 import DrawerBasic from './examples/drawer/Basic.vue'
 import drawerBasicSrc from './examples/drawer/Basic.vue?raw'
 import DrawerPlacement from './examples/drawer/Placement.vue'
@@ -198,5 +216,22 @@ export const displayDemos: Record<string, DemoEntry[]> = {
     { title: '自动轮播', component: CarouselAutoplay, source: carouselAutoplaySrc },
     { title: '指示器样式', component: CarouselShape, source: carouselShapeSrc },
     { title: '受控切换', component: CarouselIndicator, source: carouselIndicatorSrc },
+  ],
+  progress: [
+    { title: '基础用法', component: ProgressBasic, source: progressBasicSrc },
+    { title: '环形进度', component: ProgressCircle, source: progressCircleSrc },
+    { title: '自定义', component: ProgressCustom, source: progressCustomSrc },
+  ],
+  result: [
+    { title: '基础用法', component: ResultBasic, source: resultBasicSrc },
+    { title: '四种状态', component: ResultStatus, source: resultStatusSrc },
+  ],
+  spin: [
+    { title: '基础用法', component: SpinBasic, source: spinBasicSrc },
+    { title: '全屏加载', component: SpinFullscreen, source: spinFullscreenSrc },
+  ],
+  tour: [
+    { title: '基础用法', component: TourBasic, source: tourBasicSrc },
+    { title: '受控步骤', component: TourControlled, source: tourControlledSrc },
   ],
 }
