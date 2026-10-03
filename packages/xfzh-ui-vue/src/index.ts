@@ -28,6 +28,10 @@ import { XfImage } from './components/image'
 import { XfTag } from './components/tag'
 import { XfBadge } from './components/badge'
 import { XfCard } from './components/card'
+import { XfStatistic, XfCountdown } from './components/statistic'
+import { XfWatermark } from './components/watermark'
+import { XfSegmented } from './components/segmented'
+import { XfDescriptions, XfDescriptionsItem } from './components/descriptions'
 import { XfList, XfListItem } from './components/list'
 import { XfTree } from './components/tree'
 import { XfSkeleton } from './components/skeleton'
@@ -40,11 +44,19 @@ import { XfTitle, XfText, XfParagraph } from './components/typography'
 import { XfDivider } from './components/divider'
 import { XfSpace } from './components/space'
 import { XfRow, XfCol } from './components/grid'
+import { XfFlex, XfFlexItem } from './components/flex'
+import { XfSplitter, XfSplitterPanel } from './components/splitter'
+import { XfAffix } from './components/affix'
+import { XfScrollbar } from './components/scrollbar'
 import { XfLayout, XfHeader, XfFooter, XfContent, XfSider } from './components/layout'
 import { XfMenu, XfMenuItem, XfSubMenu, XfMenuGroup, XfMenuDivider } from './components/menu'
 import { XfNavbar } from './components/navbar'
 import { XfBreadcrumb, XfBreadcrumbItem } from './components/breadcrumb'
 import { XfTabs, XfTabPane } from './components/tabs'
+import { XfSteps, XfStep } from './components/steps'
+import { XfDropdown, XfDropdownMenu, XfDropdownItem } from './components/dropdown'
+import { XfAnchor, XfAnchorLink } from './components/anchor'
+import { XfOverlay } from './components/overlay'
 import { XfTimeline, XfTimelineItem } from './components/timeline'
 import { XfModal } from './components/modal'
 import { XfDrawer } from './components/drawer'
@@ -77,6 +89,12 @@ const components = [
   XfSpace,
   XfRow,
   XfCol,
+  XfFlex,
+  XfFlexItem,
+  XfSplitter,
+  XfSplitterPanel,
+  XfAffix,
+  XfScrollbar,
   XfLayout,
   XfHeader,
   XfFooter,
@@ -92,6 +110,14 @@ const components = [
   XfBreadcrumbItem,
   XfTabs,
   XfTabPane,
+  XfSteps,
+  XfStep,
+  XfDropdown,
+  XfDropdownMenu,
+  XfDropdownItem,
+  XfAnchor,
+  XfAnchorLink,
+  XfOverlay,
   XfTimeline,
   XfTimelineItem,
   XfModal,
@@ -135,6 +161,12 @@ const components = [
   XfTag,
   XfBadge,
   XfCard,
+  XfStatistic,
+  XfCountdown,
+  XfWatermark,
+  XfSegmented,
+  XfDescriptions,
+  XfDescriptionsItem,
   XfList,
   XfListItem,
   XfTree,
@@ -170,6 +202,12 @@ export {
   XfSpace,
   XfRow,
   XfCol,
+  XfFlex,
+  XfFlexItem,
+  XfSplitter,
+  XfSplitterPanel,
+  XfAffix,
+  XfScrollbar,
   XfLayout,
   XfHeader,
   XfFooter,
@@ -185,6 +223,14 @@ export {
   XfBreadcrumbItem,
   XfTabs,
   XfTabPane,
+  XfSteps,
+  XfStep,
+  XfDropdown,
+  XfDropdownMenu,
+  XfDropdownItem,
+  XfAnchor,
+  XfAnchorLink,
+  XfOverlay,
   XfTimeline,
   XfTimelineItem,
   XfModal,
@@ -228,6 +274,12 @@ export {
   XfTag,
   XfBadge,
   XfCard,
+  XfStatistic,
+  XfCountdown,
+  XfWatermark,
+  XfSegmented,
+  XfDescriptions,
+  XfDescriptionsItem,
   XfList,
   XfListItem,
   XfTree,
@@ -249,6 +301,19 @@ export {
 export default XfzhUI
 
 export type { XfConfig, XfSize, XfThemeMode } from './composables/useConfig'
+export { en, resolveLocale, useLocale, zhCN } from './components/locale'
+export type { XfLocale, XfLocaleName } from './components/locale'
+export type { XfOverlayAlign, XfOverlayProps } from './components/overlay/overlay'
+export type {
+  XfDropdownItemData,
+  XfDropdownItemProps,
+  XfDropdownMenuProps,
+  XfDropdownPlacement,
+  XfDropdownProps,
+  XfDropdownTrigger,
+} from './components/dropdown/dropdown'
+export type { XfStepData, XfStepProps, XfStepStatus, XfStepsDirection, XfStepsProps, XfStepsStatus } from './components/steps/steps'
+export type { XfAnchorDirection, XfAnchorLinkData, XfAnchorProps } from './components/anchor/anchor'
 export type { XfButtonProps, XfButtonType } from './components/button/button'
 export type { XfLinkProps, XfLinkUnderline } from './components/link/link'
 export type { XfSwitchProps } from './components/switch/switch'
@@ -284,6 +349,16 @@ export type { XfImageFit, XfImageProps } from './components/image'
 export type { XfTagProps, XfTagType } from './components/tag'
 export type { XfBadgeProps, XfBadgeType } from './components/badge'
 export type { XfCardProps, XfCardShadow } from './components/card'
+export type { XfCountdownProps, XfStatisticProps, XfStatisticValue } from './components/statistic/statistic'
+export type { XfWatermarkFont, XfWatermarkProps } from './components/watermark/watermark'
+export type { XfSegmentedOption, XfSegmentedProps, XfSegmentedShape, XfSegmentedValue } from './components/segmented/segmented'
+export type {
+  XfDescriptionsAlign,
+  XfDescriptionsItemData,
+  XfDescriptionsItemProps,
+  XfDescriptionsLayout,
+  XfDescriptionsProps,
+} from './components/descriptions/descriptions'
 export type { XfListItemProps, XfListProps } from './components/list'
 export type { XfTreeNodeData, XfTreeNodeKey, XfTreeNodeOption, XfTreeProps } from './components/tree'
 export type { XfSkeletonProps } from './components/skeleton'
@@ -305,6 +380,23 @@ export type {
   XfRowProps,
 } from './components/grid/grid'
 export { XF_BREAKPOINT_MIN, XF_BREAKPOINTS } from './components/grid/grid'
+export type {
+  XfFlexAlign,
+  XfFlexDirection,
+  XfFlexGap,
+  XfFlexItemProps,
+  XfFlexJustify,
+  XfFlexProps,
+  XfFlexWrap,
+} from './components/flex/flex'
+export type {
+  XfSplitterLayout,
+  XfSplitterPanelProps,
+  XfSplitterProps,
+  XfSplitterSize,
+} from './components/splitter/splitter'
+export type { XfAffixChange, XfAffixOffset, XfAffixProps } from './components/affix/affix'
+export type { XfScrollbarProps, XfScrollbarSize, XfScrollbarTheme } from './components/scrollbar/scrollbar'
 export type {
   XfContentProps,
   XfFooterProps,

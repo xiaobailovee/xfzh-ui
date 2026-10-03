@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { useNamespace } from '../../composables/useNamespace'
+import { useLocale } from '../locale'
 import XfButton from '../button/Button.vue'
 import {
   placeCard,
@@ -16,9 +17,9 @@ const props = withDefaults(defineProps<XfTourProps>(), {
   modelValue: false,
   current: undefined,
   mask: true,
-  nextText: '下一步',
-  prevText: '上一步',
-  finishText: '完成',
+  nextText: undefined,
+  prevText: undefined,
+  finishText: undefined,
   maskClosable: false,
 })
 
@@ -31,6 +32,10 @@ const emit = defineEmits<{
 }>()
 
 const ns = useNamespace('tour')
+const { t } = useLocale()
+const nextLabel = computed(() => props.nextText ?? t('tour.next'))
+const prevLabel = computed(() => props.prevText ?? t('tour.prev'))
+const finishLabel = computed(() => props.finishText ?? t('tour.finish'))
 
 const cardRef = ref<HTMLElement | null>(null)
 const hole = ref<XfTourRect | null>(null)
@@ -194,9 +199,9 @@ defineExpose({ goTo, next, prev: prevStep })
         <div :class="ns.e('footer')">
           <span :class="ns.e('count')">{{ current + 1 }} / {{ total }}</span>
           <div :class="ns.e('actions')">
-            <xf-button v-if="!isFirst" size="sm" @click="prevStep">{{ prevText }}</xf-button>
+            <xf-button v-if="!isFirst" size="sm" @click="prevStep">{{ prevLabel }}</xf-button>
             <xf-button size="sm" type="primary" @click="next">
-              {{ isLast ? finishText : nextText }}
+              {{ isLast ? finishLabel : nextLabel }}
             </xf-button>
           </div>
         </div>

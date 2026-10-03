@@ -1,0 +1,46 @@
+.xf-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  pointer-events: none;
+
+  &.is-top {
+    align-items: flex-start;
+    padding-top: 72px;
+  }
+
+  &__mask {
+    position: absolute;
+    inset: 0;
+    background: var(--xf-overlay-mask, rgb(28 31 36 / 42%));
+    pointer-events: auto;
+  }
+
+  &__content {
+    position: relative;
+    z-index: 1;
+    pointer-events: auto;
+    max-width: calc(100vw - 48px);
+    max-height: calc(100vh - 48px);
+  }
+
+  &-enter-active,
+  &-leave-active {
+    transition: opacity var(--xf-duration-normal) var(--xf-easing);
+  }
+
+  &-enter-from,
+  &-leave-to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xf-overlay-enter-active,
+  .xf-overlay-leave-active {
+    transition: none;
+  }
+}

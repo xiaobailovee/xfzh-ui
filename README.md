@@ -44,4 +44,16 @@ createApp(App).use(XfzhUI).mount('#app')
 
 按需自动导入用 `unplugin-vue-components` + `unplugin-auto-import`，解析器从 `xfzh-ui-vue/resolver` 引入 `XfzhVueResolver`。
 
-第一期已实现：ConfigProvider、Button、Icon、Link、Typography、Divider、Space、Alert、Tooltip、Message、BackTop、ThemeToggle、Pagination、Table、Switch、Slider、Grid、Layout、Menu、Navbar、Breadcrumb、Tabs、Modal。其余组件在文档目录里标为「规划中」。
+语言包通过 `ConfigProvider` 的 `locale` 切换，默认中文，也可传入 `en`。
+
+## 组件进度
+
+目录共 74 项，已全部实现。
+
+- 通用：ConfigProvider、ThemeToggle、Button、Icon、Link、Typography、Divider、Space
+- 布局：Grid、Layout、Flex、Splitter、Affix、Scrollbar
+- 导航：Menu、Navbar、Breadcrumb、Tabs、Pagination、Steps、Dropdown、Anchor、BackTop
+- 数据录入：Form、Input、InputNumber、Textarea、Select、Checkbox、Radio、Switch、Slider、DatePicker、TimePicker、Upload、Rate、ColorPicker、Cascader、TreeSelect、AutoComplete、Transfer、Mentions
+- 数据展示：Table、Tag、Avatar、Badge、Card、Collapse、Empty、Image、List、Tooltip、Popover、Tree、Timeline、Statistic、Skeleton、Carousel、Calendar、Watermark、Segmented、Descriptions
+- 反馈：Alert、Modal、Drawer、Message、Notification、Popconfirm、Progress、Result、Spin、Tour
+- 其他：Locale、Overlay

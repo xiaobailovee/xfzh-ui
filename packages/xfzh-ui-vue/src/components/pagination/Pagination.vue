@@ -2,6 +2,7 @@
 import { computed, ref, watch } from 'vue'
 import { useConfig } from '../../composables/useConfig'
 import { useNamespace } from '../../composables/useNamespace'
+import { useLocale } from '../locale'
 import XfIcon from '../icon/Icon.vue'
 import type { XfPaginationProps } from './pagination'
 import {
@@ -33,6 +34,7 @@ const emit = defineEmits<{
 
 const ns = useNamespace('pagination')
 const config = useConfig()
+const { t } = useLocale()
 const innerCurrent = ref(props.current ?? 1)
 const innerPageSize = ref(props.pageSize ?? DEFAULT_PAGE_SIZE)
 const jumpValue = ref('')
@@ -101,7 +103,7 @@ watch(pageCount, (count) => {
     :class="[ns.b(), ns.m(size), ns.is('simple', simple), ns.is('disabled', disabled)]"
     aria-label="分页"
   >
-    <span v-if="showTotal" :class="ns.e('total')">共 {{ total }} 条</span>
+    <span v-if="showTotal" :class="ns.e('total')">{{ t('pagination.total', { total }) }}</span>
     <select
       v-if="showSizeChanger"
       :class="ns.e('size')"
@@ -110,9 +112,9 @@ watch(pageCount, (count) => {
       aria-label="每页条数"
       @change="changePageSize(Number(($event.target as HTMLSelectElement).value))"
     >
-      <option v-for="option in sizes" :key="option" :value="option">{{ option }} 条/页</option>
+      <option v-for="option in sizes" :key="option" :value="option">{{ t('pagination.pageSize', { size: option }) }}</option>
     </select>
-    <button type="button" :disabled="current <= 1 || disabled" aria-label="上一页" @click="goPage(current - 1)">
+    <button type="button" :disabled="current <= 1 || disabled" :aria-label="t('pagination.prev')" @click="goPage(current - 1)">
       <xf-icon name="chevron-left" :size="14" />
     </button>
     <template v-if="simple">
@@ -132,22 +134,22 @@ watch(pageCount, (count) => {
         </button>
       </template>
     </template>
-    <button type="button" :disabled="current >= pageCount || disabled" aria-label="下一页" @click="goPage(current + 1)">
+    <button type="button" :disabled="current >= pageCount || disabled" :aria-label="t('pagination.next')" @click="goPage(current + 1)">
       <xf-icon name="chevron-right" :size="14" />
     </button>
     <span v-if="showQuickJumper" :class="ns.e('jumper')">
-      <span>前往</span>
+      <span>{{ t('pagination.goto') }}</span>
       <input
         :class="ns.e('jumper-input')"
         :value="jumpValue"
         :disabled="disabled"
         inputmode="numeric"
-        aria-label="页码"
+        :aria-label="t('pagination.jumper')"
         @input="jumpValue = ($event.target as HTMLInputElement).value"
         @keydown.enter.prevent="jump"
         @blur="jump"
       />
-      <span>页</span>
+      <span>{{ t('pagination.page') }}</span>
     </span>
   </nav>
 </template>

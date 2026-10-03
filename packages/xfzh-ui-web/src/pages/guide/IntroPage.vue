@@ -13,6 +13,6 @@
       <li>CSS 变量：<code>--xf-color-primary</code></li>
     </ul>
     <h2>当前范围</h2>
-    <p>当前版本提供 Vue 3 实现与文档站。React 实现不在当前版本范围内。</p>
+    <p>当前版本提供 Vue 3 实现与文档站，目录中的组件均已落地。React 实现不在当前版本范围内。</p>
   </article>
 </template>

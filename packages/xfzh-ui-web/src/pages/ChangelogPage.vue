@@ -2,6 +2,44 @@
   <article class="doc-prose doc-changelog">
     <h1>更新日志</h1>
     <xf-timeline>
+      <xf-timeline-item time="2026-10-03">
+        <template #title>
+          <span class="doc-changelog__ver" data-doc-toc data-toc-title="0.4.0">0.4.0</span>
+          <span class="doc-changelog__kind">阶段更新</span>
+        </template>
+        <ul>
+          <li>新增步骤条组件</li>
+          <li>新增下拉菜单组件</li>
+          <li>新增锚点组件</li>
+          <li>新增国际化与语言包，ConfigProvider 可切换中文或英文</li>
+          <li>新增遮罩层组件</li>
+          <li>目录中的规划项全部落地</li>
+        </ul>
+      </xf-timeline-item>
+      <xf-timeline-item time="2026-10-03" hollow>
+        <template #title>
+          <span class="doc-changelog__ver" data-doc-toc data-toc-title="0.3.14">0.3.14</span>
+          <span class="doc-changelog__kind">日常更新</span>
+        </template>
+        <ul>
+          <li>新增统计数值组件</li>
+          <li>新增水印组件</li>
+          <li>新增分段控制器组件</li>
+          <li>新增描述列表组件</li>
+        </ul>
+      </xf-timeline-item>
+      <xf-timeline-item time="2026-10-03" hollow>
+        <template #title>
+          <span class="doc-changelog__ver" data-doc-toc data-toc-title="0.3.13">0.3.13</span>
+          <span class="doc-changelog__kind">日常更新</span>
+        </template>
+        <ul>
+          <li>新增弹性布局组件</li>
+          <li>新增分割面板组件</li>
+          <li>新增固钉组件</li>
+          <li>新增滚动条组件</li>
+        </ul>
+      </xf-timeline-item>
       <xf-timeline-item time="2026-09-30" hollow>
         <template #title>
           <span class="doc-changelog__ver" data-doc-toc data-toc-title="0.3.12">0.3.12</span>

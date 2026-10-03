@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, provide, watch } from 'vue'
 import { configKey, defaultConfig, type XfConfig } from '../../composables/useConfig'
 import { applyTheme } from '../../composables/useTheme'
+import { localeKey, resolveLocale } from '../locale/locale'
 
 defineOptions({ name: 'XfConfigProvider' })
 
@@ -10,6 +11,7 @@ const props = withDefaults(defineProps<Partial<XfConfig>>(), {
   theme: defaultConfig.theme,
   size: defaultConfig.size,
   zIndex: defaultConfig.zIndex,
+  locale: 'zh-CN',
 })
 
 const config = computed<XfConfig>(() => ({
@@ -17,9 +19,13 @@ const config = computed<XfConfig>(() => ({
   theme: props.theme!,
   size: props.size!,
   zIndex: props.zIndex!,
+  locale: props.locale,
 }))
 
+const locale = computed(() => resolveLocale(props.locale))
+
 provide(configKey, config)
+provide(localeKey, locale)
 
 watch(
   () => props.theme,

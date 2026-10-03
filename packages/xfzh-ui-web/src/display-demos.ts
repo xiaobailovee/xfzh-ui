@@ -113,6 +113,50 @@ import TourBasic from './examples/tour/Basic.vue'
 import tourBasicSrc from './examples/tour/Basic.vue?raw'
 import TourControlled from './examples/tour/Controlled.vue'
 import tourControlledSrc from './examples/tour/Controlled.vue?raw'
+import StatisticBasic from './examples/statistic/Basic.vue'
+import statisticBasicSrc from './examples/statistic/Basic.vue?raw'
+import StatisticUnit from './examples/statistic/Unit.vue'
+import statisticUnitSrc from './examples/statistic/Unit.vue?raw'
+import StatisticPrecision from './examples/statistic/Precision.vue'
+import statisticPrecisionSrc from './examples/statistic/Precision.vue?raw'
+import StatisticLoading from './examples/statistic/Loading.vue'
+import statisticLoadingSrc from './examples/statistic/Loading.vue?raw'
+import StatisticCountdown from './examples/statistic/Countdown.vue'
+import statisticCountdownSrc from './examples/statistic/Countdown.vue?raw'
+import WatermarkBasic from './examples/watermark/Basic.vue'
+import watermarkBasicSrc from './examples/watermark/Basic.vue?raw'
+import WatermarkMulti from './examples/watermark/Multi.vue'
+import watermarkMultiSrc from './examples/watermark/Multi.vue?raw'
+import WatermarkCustom from './examples/watermark/Custom.vue'
+import watermarkCustomSrc from './examples/watermark/Custom.vue?raw'
+import WatermarkImage from './examples/watermark/Image.vue'
+import watermarkImageSrc from './examples/watermark/Image.vue?raw'
+import SegmentedBasic from './examples/segmented/Basic.vue'
+import segmentedBasicSrc from './examples/segmented/Basic.vue?raw'
+import SegmentedBlock from './examples/segmented/Block.vue'
+import segmentedBlockSrc from './examples/segmented/Block.vue?raw'
+import SegmentedSize from './examples/segmented/Size.vue'
+import segmentedSizeSrc from './examples/segmented/Size.vue?raw'
+import SegmentedIcon from './examples/segmented/Icon.vue'
+import segmentedIconSrc from './examples/segmented/Icon.vue?raw'
+import SegmentedDisabled from './examples/segmented/Disabled.vue'
+import segmentedDisabledSrc from './examples/segmented/Disabled.vue?raw'
+import SegmentedShape from './examples/segmented/Shape.vue'
+import segmentedShapeSrc from './examples/segmented/Shape.vue?raw'
+import DescriptionsBasic from './examples/descriptions/Basic.vue'
+import descriptionsBasicSrc from './examples/descriptions/Basic.vue?raw'
+import DescriptionsBordered from './examples/descriptions/Bordered.vue'
+import descriptionsBorderedSrc from './examples/descriptions/Bordered.vue?raw'
+import DescriptionsVertical from './examples/descriptions/Vertical.vue'
+import descriptionsVerticalSrc from './examples/descriptions/Vertical.vue?raw'
+import DescriptionsSize from './examples/descriptions/Size.vue'
+import descriptionsSizeSrc from './examples/descriptions/Size.vue?raw'
+import DescriptionsColumn from './examples/descriptions/Column.vue'
+import descriptionsColumnSrc from './examples/descriptions/Column.vue?raw'
+import DescriptionsColon from './examples/descriptions/Colon.vue'
+import descriptionsColonSrc from './examples/descriptions/Colon.vue?raw'
+import DescriptionsAlign from './examples/descriptions/Align.vue'
+import descriptionsAlignSrc from './examples/descriptions/Align.vue?raw'
 import DrawerBasic from './examples/drawer/Basic.vue'
 import drawerBasicSrc from './examples/drawer/Basic.vue?raw'
 import DrawerPlacement from './examples/drawer/Placement.vue'
@@ -233,5 +277,35 @@ export const displayDemos: Record<string, DemoEntry[]> = {
   tour: [
     { title: '基础用法', component: TourBasic, source: tourBasicSrc },
     { title: '受控步骤', component: TourControlled, source: tourControlledSrc },
+  ],
+  statistic: [
+    { title: '基础用法', component: StatisticBasic, source: statisticBasicSrc },
+    { title: '前后缀', component: StatisticUnit, source: statisticUnitSrc },
+    { title: '精度', component: StatisticPrecision, source: statisticPrecisionSrc },
+    { title: '加载', component: StatisticLoading, source: statisticLoadingSrc },
+    { title: '倒计时', component: StatisticCountdown, source: statisticCountdownSrc },
+  ],
+  watermark: [
+    { title: '基础用法', component: WatermarkBasic, source: watermarkBasicSrc },
+    { title: '多行文案', component: WatermarkMulti, source: watermarkMultiSrc },
+    { title: '自定义样式', component: WatermarkCustom, source: watermarkCustomSrc },
+    { title: '图片水印', component: WatermarkImage, source: watermarkImageSrc },
+  ],
+  segmented: [
+    { title: '基础用法', component: SegmentedBasic, source: segmentedBasicSrc },
+    { title: '撑满宽度', component: SegmentedBlock, source: segmentedBlockSrc },
+    { title: '不同尺寸', component: SegmentedSize, source: segmentedSizeSrc },
+    { title: '图标', component: SegmentedIcon, source: segmentedIconSrc },
+    { title: '禁用', component: SegmentedDisabled, source: segmentedDisabledSrc },
+    { title: '形状', component: SegmentedShape, source: segmentedShapeSrc },
+  ],
+  descriptions: [
+    { title: '基础用法', component: DescriptionsBasic, source: descriptionsBasicSrc },
+    { title: '带边框', component: DescriptionsBordered, source: descriptionsBorderedSrc },
+    { title: '垂直布局', component: DescriptionsVertical, source: descriptionsVerticalSrc },
+    { title: '不同尺寸', component: DescriptionsSize, source: descriptionsSizeSrc },
+    { title: '栏数', component: DescriptionsColumn, source: descriptionsColumnSrc },
+    { title: '不显示冒号', component: DescriptionsColon, source: descriptionsColonSrc },
+    { title: '对齐', component: DescriptionsAlign, source: descriptionsAlignSrc },
   ],
 }

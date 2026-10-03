@@ -1,5 +1,7 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { useNamespace } from '../../composables/useNamespace'
+import { useLocale } from '../locale'
 import XfButton from '../button/Button.vue'
 import XfIcon from '../icon/Icon.vue'
 import XfPopover from '../popover/Popover.vue'
@@ -16,9 +18,9 @@ const props = withDefaults(
     disabled?: boolean
   }>(),
   {
-    title: '确认执行该操作吗',
-    confirmText: '确认',
-    cancelText: '取消',
+    title: undefined,
+    confirmText: undefined,
+    cancelText: undefined,
     confirmType: 'danger',
     placement: 'top',
   },
@@ -30,6 +32,10 @@ const emit = defineEmits<{
 }>()
 
 const ns = useNamespace('popconfirm')
+const { t } = useLocale()
+const titleText = computed(() => props.title ?? t('popconfirm.title'))
+const confirmLabel = computed(() => props.confirmText ?? t('popconfirm.confirm'))
+const cancelLabel = computed(() => props.cancelText ?? t('popconfirm.cancel'))
 
 function onConfirm(close: () => void) {
   close()
@@ -49,11 +55,11 @@ function onCancel(close: () => void) {
       <div :class="ns.b()">
         <div :class="ns.e('title')">
           <xf-icon name="circle-alert" :size="16" />
-          <span>{{ title }}</span>
+          <span>{{ titleText }}</span>
         </div>
         <div :class="ns.e('actions')">
-          <xf-button size="sm" plain @click="onCancel(close)">{{ cancelText }}</xf-button>
-          <xf-button size="sm" :type="confirmType" @click="onConfirm(close)">{{ confirmText }}</xf-button>
+          <xf-button size="sm" plain @click="onCancel(close)">{{ cancelLabel }}</xf-button>
+          <xf-button size="sm" :type="confirmType" @click="onConfirm(close)">{{ confirmLabel }}</xf-button>
         </div>
       </div>
     </template>

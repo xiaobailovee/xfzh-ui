@@ -2,6 +2,7 @@
 import { computed, nextTick, onBeforeUnmount, ref, useId, useSlots, watch } from 'vue'
 import { useNamespace } from '../../composables/useNamespace'
 import { useZIndex } from '../../composables/useZIndex'
+import { useLocale } from '../locale'
 import XfButton from '../button/Button.vue'
 import XfIcon from '../icon/Icon.vue'
 import {
@@ -59,6 +60,7 @@ const emit = defineEmits<{
 const slots = useSlots()
 const ns = useNamespace('modal')
 const { next } = useZIndex()
+const { t } = useLocale()
 const uid = useId()
 const instanceId = nextModalId()
 const panelRef = ref<HTMLElement | null>(null)
@@ -99,14 +101,14 @@ const resolvedActions = computed(() => {
   if (props.showCancel !== false) {
     list.push({
       key: 'cancel',
-      label: props.cancelText ?? '取消',
+      label: props.cancelText ?? t('modal.cancel'),
       disabled: props.cancelDisabled,
     })
   }
   if (props.showOk !== false) {
     list.push({
       key: 'ok',
-      label: props.okText ?? '确定',
+      label: props.okText ?? t('modal.ok'),
       type: props.okType,
       loading: props.okLoading,
       disabled: props.okDisabled,

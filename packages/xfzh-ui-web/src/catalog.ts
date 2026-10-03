@@ -34,19 +34,19 @@ export const catalog: CatalogItem[] = [
 
   item('grid', 'Grid', '栅格', '布局', 'done', '24 栏栅格，支持间距、对齐、偏移、响应式、嵌套与 Flex 填充'),
   item('layout', 'Layout', '布局', '布局', 'done', '页头、侧栏、内容与页脚；侧栏可融合菜单，支持折叠、断点、覆盖与吸顶'),
-  item('flex', 'Flex', '弹性布局', '布局', 'planned', '快捷 Flex 容器'),
-  item('splitter', 'Splitter', '分割面板', '布局', 'planned', '可拖拽调整的分栏'),
-  item('affix', 'Affix', '固钉', '布局', 'planned', '将元素钉在视口边缘'),
-  item('scrollbar', 'Scrollbar', '滚动条', '布局', 'planned', '自定义滚动条容器'),
+  item('flex', 'Flex', '弹性布局', '布局', 'done', '快捷 Flex 容器，支持方向、对齐、间距、换行、占比与行内排列'),
+  item('splitter', 'Splitter', '分割面板', '布局', 'done', '可拖拽调整的分栏，支持横向、纵向、最小最大尺寸、折叠与延迟拖拽'),
+  item('affix', 'Affix', '固钉', '布局', 'done', '将元素钉在滚动容器顶部或底部，可指定目标与偏移'),
+  item('scrollbar', 'Scrollbar', '滚动条', '布局', 'done', '自定义滚动条容器，支持悬停显示、常显、尺寸、主题与原生滚动条'),
 
   item('menu', 'Menu', '菜单', '导航', 'done', '侧栏或顶部导航，支持子菜单、折叠、手风琴与数据驱动'),
   item('navbar', 'Navbar', '导航栏', '导航', 'done', '顶部品牌、导航与操作区，可与菜单、布局组合'),
   item('breadcrumb', 'Breadcrumb', '面包屑', '导航', 'done', '展示页面层级，支持分隔符、图标、下拉与溢出折叠'),
   item('tabs', 'Tabs', '标签页', '导航', 'done', '在内容分区之间切换，支持卡片、位置、可编辑、拉伸与溢出'),
   item('pagination', 'Pagination', '分页', '导航', 'done', '页码、每页条数与跳转，档位可配置'),
-  item('steps', 'Steps', '步骤条', '导航', 'planned', '引导分步流程'),
-  item('dropdown', 'Dropdown', '下拉菜单', '导航', 'planned', '点击或悬停展开的操作列表'),
-  item('anchor', 'Anchor', '锚点', '导航', 'planned', '页内滚动定位'),
+  item('steps', 'Steps', '步骤条', '导航', 'done', '引导分步流程，支持横向纵向、状态、居中、简洁与可点击切换'),
+  item('dropdown', 'Dropdown', '下拉菜单', '导航', 'done', '点击、悬停或右键展开的操作列表，支持图标、危险项、分割与分组'),
+  item('anchor', 'Anchor', '锚点', '导航', 'done', '页内滚动定位，指示条跟随当前章节，可固定在滚动容器边缘'),
   item('backtop', 'BackTop', '回到顶部', '导航', 'done', '滚动超过设定高度后显示，点击返回顶部'),
 
   item('form', 'Form', '表单', '数据录入', 'done', '对齐、栅格与行内布局，校验规则、动态项、反馈与提交'),
@@ -82,13 +82,13 @@ export const catalog: CatalogItem[] = [
   item('popover', 'Popover', '气泡卡片', '数据展示', 'done', '点击或悬停触发的浮层卡片，可放富内容与操作'),
   item('tree', 'Tree', '树形控件', '数据展示', 'done', '层级数据浏览，节点展开收起有平滑过渡，支持默认展开、选中联动与禁用'),
   item('timeline', 'Timeline', '时间轴', '数据展示', 'done', '按时间排列事件，支持左右与交替、横向、倒序、尾节点和节点样式'),
-  item('statistic', 'Statistic', '统计数值', '数据展示', 'planned', '突出展示关键数字'),
+  item('statistic', 'Statistic', '统计数值', '数据展示', 'done', '突出展示关键数字，支持千分位、精度、前后缀、加载占位与倒计时'),
   item('skeleton', 'Skeleton', '骨架屏', '数据展示', 'done', '内容加载前的占位，头像、标题与段落可组合，支持流光动画与三种尺寸'),
   item('carousel', 'Carousel', '走马灯', '数据展示', 'done', '轮播一组内容，滑动、淡入淡出、画廊聚焦、3D 卡片四种切换效果，支持无缝循环，指示器可选长条、圆点或数字'),
   item('calendar', 'Calendar', '日历', '数据展示', 'done', '按月或按年展示日期。点顶部年月切换，离开今天后可返回；选中、当天和外观可配置，也可标出节日与休假'),
-  item('watermark', 'Watermark', '水印', '数据展示', 'planned', '在内容上叠印标识'),
-  item('segmented', 'Segmented', '分段控制器', '数据展示', 'planned', '在少量选项间切换'),
-  item('descriptions', 'Descriptions', '描述列表', '数据展示', 'planned', '字段名与字段值的对齐展示'),
+  item('watermark', 'Watermark', '水印', '数据展示', 'done', '在内容上叠印文字或图片，可配角度、间距、字体色与不透明度'),
+  item('segmented', 'Segmented', '分段控制器', '数据展示', 'done', '在少量选项间切换，支持图标、禁用、尺寸、撑满与圆角直角'),
+  item('descriptions', 'Descriptions', '描述列表', '数据展示', 'done', '字段名与字段值的对齐展示，支持边框、垂直、栏数、冒号与对齐'),
 
   item('alert', 'Alert', '警告', '反馈', 'done', '静态的状态提示条'),
   item('modal', 'Modal', '弹窗', '反馈', 'done', '在当前页面上打开的内容层，主体可放入表单或表格，底部按钮按需配置'),
@@ -101,8 +101,8 @@ export const catalog: CatalogItem[] = [
   item('spin', 'Spin', '加载', '反馈', 'done', '区域或全屏的加载指示，包裹内容时半透明遮罩，支持提示文字与三种尺寸'),
   item('tour', 'Tour', '漫游式引导', '反馈', 'done', '分步介绍界面，遮罩挖孔高亮目标元素，卡片跟随定位，步骤可受控'),
 
-  item('locale', 'Locale', '国际化', '其他', 'planned', '文案语言包，第一期仅中文'),
-  item('overlay', 'Overlay', '遮罩层', '其他', 'planned', '弹层共用的遮罩与定位'),
+  item('locale', 'Locale', '国际化', '其他', 'done', '文案语言包。内置中文与英文，通过 ConfigProvider 的 locale 切换'),
+  item('overlay', 'Overlay', '遮罩层', '其他', 'done', '全屏遮罩与居中内容层，可锁滚动、自定义颜色并点击关闭'),
 ]
 
 export const guideLinks = [

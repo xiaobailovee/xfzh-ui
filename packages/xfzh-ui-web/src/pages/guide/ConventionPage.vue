@@ -18,6 +18,6 @@
     </ul>
     <h2>目录</h2>
     <p>每个组件独立目录：<code>Button.vue</code>、<code>button.ts</code>、<code>button.scss</code>、<code>index.ts</code>。</p>
-    <p>未实现的组件在文档中标记为「规划中」，并保留目录占位。</p>
+    <p>目录中的组件均已实现。语言包通过 <code>ConfigProvider</code> 的 <code>locale</code> 注入，默认中文。</p>
   </article>
 </template>

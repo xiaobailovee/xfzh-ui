@@ -253,6 +253,286 @@ export const apis: Record<string, ApiSection[]> = {
 ],
     }
 ],
+  steps: [
+    {
+      title: 'XfSteps Props',
+      rows: [
+        { name: 'modelValue / current', desc: '当前步骤下标，从 0 开始。传 modelValue 时可点击切换', type: 'number', default: '0' },
+        { name: 'direction', desc: '排列方向', type: "'horizontal' | 'vertical'", default: "'horizontal'" },
+        { name: 'status', desc: '当前步骤的状态', type: "'wait' | 'process' | 'finish' | 'error'", default: "'process'" },
+        { name: 'size', desc: '尺寸，不传则跟随 ConfigProvider', type: "'sm' | 'md' | 'lg'" },
+        { name: 'simple', desc: '简洁模式，不显示描述与连接线', type: 'boolean', default: 'false' },
+        { name: 'alignCenter', desc: '标题与图标水平居中', type: 'boolean', default: 'false' },
+        { name: 'items', desc: '数据驱动的步骤', type: 'XfStepData[]' }
+      ],
+    },
+    {
+      title: 'XfSteps Events',
+      rows: [
+        { name: 'update:modelValue', desc: '当前步骤变化', type: '(index: number) => void' },
+        { name: 'change', desc: '当前步骤变化', type: '(index: number) => void' }
+      ],
+    },
+    {
+      title: 'XfStep Props',
+      rows: [
+        { name: 'title', desc: '标题', type: 'string' },
+        { name: 'description', desc: '描述', type: 'string' },
+        { name: 'icon', desc: '自定义图标名', type: 'string' },
+        { name: 'status', desc: '覆盖自动状态', type: "'wait' | 'process' | 'finish' | 'error'" },
+        { name: 'disabled', desc: '禁止点击', type: 'boolean', default: 'false' }
+      ],
+    },
+  ],
+  dropdown: [
+    {
+      title: 'XfDropdown Props',
+      rows: [
+        { name: 'trigger', desc: '触发方式', type: "'hover' | 'click' | 'contextmenu'", default: "'hover'" },
+        { name: 'placement', desc: '弹出位置', type: "'bottom' | 'bottom-start' | 'bottom-end' | 'top' | 'top-start' | 'top-end'", default: "'bottom-start'" },
+        { name: 'disabled', desc: '禁用', type: 'boolean', default: 'false' },
+        { name: 'hideOnClick', desc: '点击菜单项后关闭', type: 'boolean', default: 'true' },
+        { name: 'items', desc: '数据驱动的菜单项', type: 'XfDropdownItemData[]' }
+      ],
+    },
+    {
+      title: 'XfDropdown Events',
+      rows: [
+        { name: 'command', desc: '选中菜单项', type: '(command: string | number) => void' },
+        { name: 'visibleChange', desc: '显隐变化', type: '(visible: boolean) => void' }
+      ],
+    },
+    {
+      title: 'XfDropdown Slots',
+      rows: [
+        { name: 'default', desc: '触发元素', type: 'slot' },
+        { name: 'dropdown', desc: '自定义菜单，通常放入 xf-dropdown-menu', type: 'slot' }
+      ],
+    },
+    {
+      title: 'XfDropdownItem Props',
+      rows: [
+        { name: 'command', desc: '选中时回传的值', type: 'string | number' },
+        { name: 'disabled', desc: '禁用', type: 'boolean', default: 'false' },
+        { name: 'divided', desc: '上方显示分割线', type: 'boolean', default: 'false' },
+        { name: 'danger', desc: '危险样式', type: 'boolean', default: 'false' },
+        { name: 'icon', desc: '前置图标', type: 'string' }
+      ],
+    },
+  ],
+  anchor: [
+    {
+      title: 'XfAnchor Props',
+      rows: [
+        { name: 'offset', desc: '滚动定位时预留的顶部距离', type: 'number', default: '0' },
+        { name: 'bounds', desc: '判定当前锚点的容差', type: 'number', default: '8' },
+        { name: 'target', desc: '滚动容器。CSS 选择器、元素或 window', type: 'string | HTMLElement | Window' },
+        { name: 'affix', desc: '将锚点钉在滚动容器边缘', type: 'boolean', default: 'false' },
+        { name: 'direction', desc: '排列方向', type: "'vertical' | 'horizontal'", default: "'vertical'" },
+        { name: 'items', desc: '数据驱动的链接，可嵌套 children', type: 'XfAnchorLinkData[]' }
+      ],
+    },
+    {
+      title: 'XfAnchor Events',
+      rows: [
+        { name: 'change', desc: '当前锚点变化', type: '(href: string) => void' },
+        { name: 'click', desc: '点击锚点', type: '(href: string, event: MouseEvent) => void' }
+      ],
+    },
+    {
+      title: 'XfAnchorLink Props',
+      rows: [
+        { name: 'href', desc: '目标哈希，如 #intro', type: 'string' },
+        { name: 'title', desc: '文案，默认显示 href', type: 'string' },
+        { name: 'items', desc: '子级链接', type: 'XfAnchorLinkData[]' }
+      ],
+    },
+  ],
+  overlay: [
+    {
+      title: 'Props',
+      rows: [
+        { name: 'modelValue', desc: '是否显示，支持 v-model', type: 'boolean', default: 'false' },
+        { name: 'mask', desc: '显示遮罩', type: 'boolean', default: 'true' },
+        { name: 'maskClosable', desc: '点击遮罩关闭', type: 'boolean', default: 'true' },
+        { name: 'lockScroll', desc: '打开时锁定页面滚动', type: 'boolean', default: 'true' },
+        { name: 'zIndex', desc: '层级，默认使用内部递增', type: 'number' },
+        { name: 'maskColor', desc: '遮罩颜色', type: 'string' },
+        { name: 'align', desc: '内容对齐', type: "'center' | 'top'", default: "'center'" },
+        { name: 'teleportTo', desc: '挂载节点', type: 'string | HTMLElement', default: "'body'" }
+      ],
+    },
+    {
+      title: 'Events',
+      rows: [
+        { name: 'update:modelValue', desc: '显隐变化', type: '(value: boolean) => void' },
+        { name: 'click', desc: '点击遮罩', type: '(event: MouseEvent) => void' }
+      ],
+    },
+    {
+      title: 'Slots',
+      rows: [{ name: 'default', desc: '遮罩上的内容', type: 'slot' }],
+    },
+  ],
+  locale: [
+    {
+      title: 'ConfigProvider',
+      rows: [
+        { name: 'locale', desc: '语言包。可传 zh-CN / en，或完整语言对象', type: "'zh-CN' | 'en' | XfLocale", default: "'zh-CN'" }
+      ],
+    },
+    {
+      title: 'useLocale',
+      rows: [
+        { name: 'locale', desc: '当前语言对象', type: 'ComputedRef<XfLocale>' },
+        { name: 't', desc: '按路径读取文案，支持 {name} 插值', type: '(path: string, vars?: Record<string, string | number>) => string' }
+      ],
+    },
+    {
+      title: '内置语言',
+      rows: [
+        { name: 'zhCN', desc: '中文语言包', type: 'XfLocale' },
+        { name: 'en', desc: '英文语言包', type: 'XfLocale' }
+      ],
+    },
+  ],
+  flex: [
+    {
+      title: 'XfFlex Props',
+      rows: [
+        { name: 'vertical', desc: '纵向排列。与 direction 同时传入时优先', type: 'boolean', default: 'false' },
+        { name: 'direction', desc: '排列方向', type: "'horizontal' | 'vertical'", default: "'horizontal'" },
+        { name: 'justify', desc: '主轴对齐', type: "'start' | 'end' | 'center' | 'space-around' | 'space-between' | 'space-evenly'", default: "'start'" },
+        { name: 'align', desc: '交叉轴对齐', type: "'start' | 'end' | 'center' | 'baseline' | 'stretch'" },
+        { name: 'wrap', desc: '换行。布尔值或 CSS flex-wrap', type: "boolean | 'wrap' | 'nowrap' | 'wrap-reverse'", default: 'false' },
+        { name: 'gap', desc: '子项间距。数字按像素计算，也可传入 [行, 列]', type: 'number | string | [number | string, number | string]', default: '0' },
+        { name: 'flex', desc: '自身的 flex 简写。数字等价于 n n auto', type: 'string | number' },
+        { name: 'inline', desc: '行内弹性容器', type: 'boolean', default: 'false' },
+        { name: 'tag', desc: '根节点标签', type: 'string', default: "'div'" }
+      ],
+    },
+    {
+      title: 'XfFlex Slots',
+      rows: [{ name: 'default', desc: '弹性子项', type: 'slot' }],
+    },
+    {
+      title: 'XfFlexItem Props',
+      rows: [
+        { name: 'flex', desc: '弹性占比。数字等价于 n n auto；auto / none / 带单位长度会转成对应 flex 简写', type: 'string | number' },
+        { name: 'order', desc: '排序，数值越小越靠前', type: 'number' },
+        { name: 'align', desc: '覆盖交叉轴对齐', type: "'start' | 'end' | 'center' | 'baseline' | 'stretch'" },
+        { name: 'tag', desc: '根节点标签', type: 'string', default: "'div'" }
+      ],
+    },
+    {
+      title: 'XfFlexItem Slots',
+      rows: [{ name: 'default', desc: '子项内容', type: 'slot' }],
+    },
+  ],
+  splitter: [
+    {
+      title: 'XfSplitter Props',
+      rows: [
+        { name: 'layout', desc: '分栏方向', type: "'horizontal' | 'vertical'", default: "'horizontal'" },
+        { name: 'lazy', desc: '拖动时只显示预览线，松开后再改变尺寸', type: 'boolean', default: 'false' }
+      ],
+    },
+    {
+      title: 'XfSplitter Events',
+      rows: [
+        { name: 'resizeStart', desc: '开始拖拽分隔条', type: '(sizes: number[]) => void' },
+        { name: 'resize', desc: '拖拽过程中。lazy 时不触发', type: '(sizes: number[]) => void' },
+        { name: 'resizeEnd', desc: '松开分隔条', type: '(sizes: number[]) => void' },
+        { name: 'collapse', desc: '面板折叠状态变化', type: '(index: number, collapsed: boolean) => void' }
+      ],
+    },
+    {
+      title: 'XfSplitter Slots',
+      rows: [{ name: 'default', desc: '分割面板，使用 xf-splitter-panel', type: 'slot' }],
+    },
+    {
+      title: 'XfSplitterPanel Props',
+      rows: [
+        { name: 'size', desc: '受控尺寸。数字大于 1 按像素，0–1 或百分数字符串按比例', type: 'number | string' },
+        { name: 'defaultSize', desc: '非受控时的初始尺寸', type: 'number | string' },
+        { name: 'min', desc: '最小尺寸', type: 'number | string', default: '0' },
+        { name: 'max', desc: '最大尺寸', type: 'number | string' },
+        { name: 'resizable', desc: '允许拖拽该面板右侧或下方的分隔条', type: 'boolean', default: 'true' },
+        { name: 'collapsible', desc: '显示折叠按钮', type: 'boolean', default: 'false' }
+      ],
+    },
+    {
+      title: 'XfSplitterPanel Events',
+      rows: [
+        { name: 'update:size', desc: '面板尺寸变化', type: '(size: number) => void' },
+        { name: 'collapse', desc: '折叠状态变化', type: '(collapsed: boolean) => void' }
+      ],
+    },
+    {
+      title: 'XfSplitterPanel Slots',
+      rows: [{ name: 'default', desc: '面板内容', type: 'slot' }],
+    },
+  ],
+  affix: [
+    {
+      title: 'Props',
+      rows: [
+        { name: 'offsetTop', desc: '距离滚动容器顶部的偏移，设置后按顶部固定', type: 'number | string' },
+        { name: 'offsetBottom', desc: '距离滚动容器底部的偏移。未设置 offsetTop 时按底部固定', type: 'number | string' },
+        { name: 'target', desc: '滚动容器。CSS 选择器、元素或返回元素的函数，默认监听 window', type: 'string | HTMLElement | Window | (() => HTMLElement | Window | null)' },
+        { name: 'zIndex', desc: '固定后的层级，默认使用内部递增', type: 'number' },
+        { name: 'disabled', desc: '禁用固定', type: 'boolean', default: 'false' }
+      ],
+    },
+    {
+      title: 'Events',
+      rows: [
+        { name: 'change', desc: '固定状态变化', type: '(fixed: boolean) => void' },
+        { name: 'scroll', desc: '滚动时触发', type: '(payload: { scrollTop: number; fixed: boolean }) => void' }
+      ],
+    },
+    {
+      title: 'Slots',
+      rows: [{ name: 'default', desc: '需要固定的内容，作用域参数 fixed', type: '{ fixed: boolean }' }],
+    },
+  ],
+  scrollbar: [
+    {
+      title: 'Props',
+      rows: [
+        { name: 'height', desc: '容器高度。数字按像素计算', type: 'number | string' },
+        { name: 'maxHeight', desc: '最大高度，内容未超出时不出现滚动条', type: 'number | string' },
+        { name: 'native', desc: '使用原生滚动条，并套用主题细滚动条样式', type: 'boolean', default: 'false' },
+        { name: 'always', desc: '始终显示自定义滚动条，不再仅悬停时出现', type: 'boolean', default: 'false' },
+        { name: 'size', desc: '滑块粗细', type: "'sm' | 'md' | 'lg'", default: "'md'" },
+        { name: 'theme', desc: '滑块配色。dark 用于深色底', type: "'default' | 'dark'", default: "'default'" },
+        { name: 'minSize', desc: '自定义滑块的最小边长', type: 'number', default: '20' },
+        { name: 'noresize', desc: '不对内容尺寸变化做监听', type: 'boolean', default: 'false' },
+        { name: 'wrapClass', desc: '滚动视口类名', type: 'string | string[] | Record<string, boolean>' },
+        { name: 'wrapStyle', desc: '滚动视口样式', type: 'string | CSSProperties' },
+        { name: 'viewClass', desc: '内容容器类名', type: 'string | string[] | Record<string, boolean>' },
+        { name: 'viewStyle', desc: '内容容器样式', type: 'string | CSSProperties' },
+        { name: 'tag', desc: '内容容器标签', type: 'string', default: "'div'" }
+      ],
+    },
+    {
+      title: 'Events',
+      rows: [{ name: 'scroll', desc: '视口滚动', type: '(payload: { scrollTop: number; scrollLeft: number }) => void' }],
+    },
+    {
+      title: 'Slots',
+      rows: [{ name: 'default', desc: '可滚动内容', type: 'slot' }],
+    },
+    {
+      title: 'Methods',
+      rows: [
+        { name: 'setScrollTop', desc: '设置纵向滚动位置', type: '(value: number) => void' },
+        { name: 'setScrollLeft', desc: '设置横向滚动位置', type: '(value: number) => void' },
+        { name: 'scrollTo', desc: '滚动到指定位置', type: '(options: ScrollToOptions | number, y?: number) => void' },
+        { name: 'update', desc: '重新计算滑块尺寸', type: '() => void' }
+      ],
+    },
+  ],
   menu: [
     {
       title: 'XfMenu Props',
@@ -734,6 +1014,146 @@ export const apis: Record<string, ApiSection[]> = {
 ],
     }
 ],
+  statistic: [
+    {
+      title: 'XfStatistic Props',
+      rows: [
+        { name: 'title', desc: '标题', type: 'string' },
+        { name: 'value', desc: '数值。无法解析为数字时按原文显示', type: 'number | string' },
+        { name: 'precision', desc: '小数位数。不传则按原值显示', type: 'number' },
+        { name: 'prefix', desc: '数值前缀', type: 'string' },
+        { name: 'suffix', desc: '数值后缀', type: 'string' },
+        { name: 'groupSeparator', desc: '千分位分隔符。空字符串关闭分组', type: 'string', default: "','" },
+        { name: 'decimalSeparator', desc: '小数点', type: 'string', default: "'.'" },
+        { name: 'valueStyle', desc: '数值样式', type: 'CSSProperties' },
+        { name: 'loading', desc: '加载占位', type: 'boolean', default: 'false' }
+      ],
+    },
+    {
+      title: 'XfStatistic Slots',
+      rows: [
+        { name: 'title', desc: '标题', type: 'slot' },
+        { name: 'prefix', desc: '数值前缀', type: 'slot' },
+        { name: 'suffix', desc: '数值后缀', type: 'slot' }
+      ],
+    },
+    {
+      title: 'XfCountdown Props',
+      rows: [
+        { name: 'title', desc: '标题', type: 'string' },
+        { name: 'value', desc: '截止时间。时间戳、Date 或可被 Date.parse 解析的字符串', type: 'number | Date | string' },
+        { name: 'format', desc: '展示格式。支持 DD / HH / mm / ss', type: 'string', default: "'HH:mm:ss'" },
+        { name: 'prefix', desc: '数值前缀', type: 'string' },
+        { name: 'suffix', desc: '数值后缀', type: 'string' },
+        { name: 'valueStyle', desc: '数值样式', type: 'CSSProperties' }
+      ],
+    },
+    {
+      title: 'XfCountdown Events',
+      rows: [
+        { name: 'finish', desc: '倒计时结束', type: '() => void' },
+        { name: 'change', desc: '剩余毫秒变化', type: '(remain: number) => void' }
+      ],
+    },
+    {
+      title: 'XfCountdown Slots',
+      rows: [
+        { name: 'title', desc: '标题', type: 'slot' },
+        { name: 'prefix', desc: '数值前缀', type: 'slot' },
+        { name: 'suffix', desc: '数值后缀', type: 'slot' }
+      ],
+    },
+  ],
+  watermark: [
+    {
+      title: 'Props',
+      rows: [
+        { name: 'content', desc: '水印文字。字符串或字符串数组', type: 'string | string[]' },
+        { name: 'image', desc: '水印图片地址，优先于 content', type: 'string' },
+        { name: 'width', desc: '水印单元宽度', type: 'number' },
+        { name: 'height', desc: '水印单元高度', type: 'number' },
+        { name: 'rotate', desc: '旋转角度', type: 'number', default: '-22' },
+        { name: 'gap', desc: '水印间距 [水平, 垂直]', type: '[number, number]', default: '[100, 100]' },
+        { name: 'offset', desc: '背景起始偏移 [水平, 垂直]，默认各为间距的一半', type: '[number, number]' },
+        { name: 'zIndex', desc: '水印层层级', type: 'number' },
+        { name: 'opacity', desc: '整体不透明度', type: 'number', default: '1' },
+        { name: 'font', desc: '文字样式。含 color / fontSize / fontWeight / fontFamily / fontStyle', type: 'XfWatermarkFont' }
+      ],
+    },
+    {
+      title: 'Slots',
+      rows: [{ name: 'default', desc: '被叠印的内容', type: 'slot' }],
+    },
+  ],
+  segmented: [
+    {
+      title: 'Props',
+      rows: [
+        { name: 'modelValue', desc: '当前选中值，支持 v-model', type: 'string | number' },
+        { name: 'options', desc: '选项。字符串或 { value, label, icon, disabled }', type: 'Array<string | number | XfSegmentedOption>' },
+        { name: 'size', desc: '尺寸，不传则跟随 ConfigProvider', type: "'sm' | 'md' | 'lg'" },
+        { name: 'block', desc: '撑满父宽，选项均分', type: 'boolean', default: 'false' },
+        { name: 'disabled', desc: '整体禁用', type: 'boolean', default: 'false' },
+        { name: 'shape', desc: '外形', type: "'round' | 'rect'", default: "'round'" }
+      ],
+    },
+    {
+      title: 'Events',
+      rows: [
+        { name: 'update:modelValue', desc: '选中值变化', type: '(value: string | number) => void' },
+        { name: 'change', desc: '选中值变化', type: '(value: string | number) => void' }
+      ],
+    },
+    {
+      title: 'XfSegmentedOption',
+      rows: [
+        { name: 'value', desc: '选项值', type: 'string | number' },
+        { name: 'label', desc: '文案，默认与 value 相同', type: 'string' },
+        { name: 'icon', desc: '前置图标名', type: 'string' },
+        { name: 'disabled', desc: '禁用该项', type: 'boolean' }
+      ],
+    },
+  ],
+  descriptions: [
+    {
+      title: 'XfDescriptions Props',
+      rows: [
+        { name: 'title', desc: '标题', type: 'string' },
+        { name: 'extra', desc: '标题栏右侧内容', type: 'string' },
+        { name: 'column', desc: '一行的描述项数量', type: 'number', default: '3' },
+        { name: 'bordered', desc: '显示边框', type: 'boolean', default: 'false' },
+        { name: 'size', desc: '尺寸，不传则跟随 ConfigProvider', type: "'sm' | 'md' | 'lg'" },
+        { name: 'layout', desc: '排列方向', type: "'horizontal' | 'vertical'", default: "'horizontal'" },
+        { name: 'colon', desc: '显示标签后的冒号', type: 'boolean', default: 'true' },
+        { name: 'labelWidth', desc: '标签列宽', type: 'number | string' },
+        { name: 'items', desc: '数据驱动的描述项，与插槽二选一', type: 'XfDescriptionsItemData[]' }
+      ],
+    },
+    {
+      title: 'XfDescriptions Slots',
+      rows: [
+        { name: 'title', desc: '标题', type: 'slot' },
+        { name: 'extra', desc: '标题栏右侧', type: 'slot' },
+        { name: 'default', desc: '描述项，使用 xf-descriptions-item', type: 'slot' }
+      ],
+    },
+    {
+      title: 'XfDescriptionsItem Props',
+      rows: [
+        { name: 'label', desc: '标签', type: 'string' },
+        { name: 'span', desc: '占据列数', type: 'number', default: '1' },
+        { name: 'labelAlign', desc: '标签对齐', type: "'left' | 'center' | 'right'" },
+        { name: 'align', desc: '内容对齐', type: "'left' | 'center' | 'right'" }
+      ],
+    },
+    {
+      title: 'XfDescriptionsItem Slots',
+      rows: [
+        { name: 'default', desc: '内容', type: 'slot' },
+        { name: 'label', desc: '标签，优先于 label 属性', type: 'slot' }
+      ],
+    },
+  ],
   tooltip: [
     {
       title: 'Props',

@@ -1,0 +1,115 @@
+@use 'xfzh-theme/mixins' as *;
+
+.xf-scrollbar {
+  --xf-scrollbar-bar-size: 6px;
+  --xf-scrollbar-thumb: var(--xf-color-primary);
+  --xf-scrollbar-thumb-hover: var(--xf-color-primary-hover);
+  --xf-scrollbar-gap: 2px;
+
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+
+  &--sm {
+    --xf-scrollbar-bar-size: 4px;
+  }
+
+  &--lg {
+    --xf-scrollbar-bar-size: 8px;
+  }
+
+  &--dark {
+    --xf-scrollbar-thumb: color-mix(in srgb, #ffffff 38%, transparent);
+    --xf-scrollbar-thumb-hover: color-mix(in srgb, #ffffff 58%, transparent);
+  }
+
+  &__wrap {
+    height: 100%;
+    overflow: auto;
+
+    &.is-hidden-native {
+      scrollbar-width: none;
+
+      &::-webkit-scrollbar {
+        display: none;
+        width: 0;
+        height: 0;
+      }
+    }
+  }
+
+  &__view {
+    display: block;
+    min-width: fit-content;
+  }
+
+  &__bar {
+    position: absolute;
+    z-index: 1;
+    border-radius: var(--xf-radius-full);
+    opacity: 0;
+    transition: opacity var(--xf-duration-fast) var(--xf-easing);
+
+    &--vertical {
+      top: var(--xf-scrollbar-gap);
+      right: var(--xf-scrollbar-gap);
+      bottom: var(--xf-scrollbar-gap);
+      width: var(--xf-scrollbar-bar-size);
+    }
+
+    &--horizontal {
+      left: var(--xf-scrollbar-gap);
+      right: var(--xf-scrollbar-gap);
+      bottom: var(--xf-scrollbar-gap);
+      height: var(--xf-scrollbar-bar-size);
+    }
+  }
+
+  &.is-both &__bar--vertical {
+    bottom: calc(var(--xf-scrollbar-bar-size) + var(--xf-scrollbar-gap) * 2);
+  }
+
+  &.is-both &__bar--horizontal {
+    right: calc(var(--xf-scrollbar-bar-size) + var(--xf-scrollbar-gap) * 2);
+  }
+
+  &.is-always &__bar,
+  &.is-hover &__bar,
+  &.is-native {
+    opacity: 1;
+  }
+
+  &:hover &__bar,
+  &.is-always &__bar {
+    opacity: 1;
+  }
+
+  &__thumb {
+    position: absolute;
+    left: 0;
+    top: 0;
+    border-radius: inherit;
+    background: var(--xf-scrollbar-thumb);
+    transition: background var(--xf-duration-fast) var(--xf-easing);
+
+    &:hover,
+    &.is-dragging {
+      background: var(--xf-scrollbar-thumb-hover);
+    }
+  }
+
+  &__bar--vertical &__thumb {
+    width: 100%;
+  }
+
+  &__bar--horizontal &__thumb {
+    height: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xf-scrollbar__bar,
+  .xf-scrollbar__thumb {
+    transition: none;
+  }
+}

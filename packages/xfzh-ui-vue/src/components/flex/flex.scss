@@ -1,0 +1,28 @@
+.xf-flex {
+  display: flex;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+  gap: var(--xf-flex-gap, 0px);
+  transition: gap var(--xf-duration-normal) var(--xf-easing);
+
+  &.is-inline {
+    display: inline-flex;
+  }
+}
+
+.xf-flex-item {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+
+  &.is-flex {
+    min-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xf-flex {
+    transition: none;
+  }
+}

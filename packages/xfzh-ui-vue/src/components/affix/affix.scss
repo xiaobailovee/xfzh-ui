@@ -1,0 +1,13 @@
+.xf-affix {
+  &__placeholder {
+    display: block;
+  }
+
+  &__content {
+    box-sizing: border-box;
+  }
+
+  &.is-fixed &__content {
+    pointer-events: auto;
+  }
+}
