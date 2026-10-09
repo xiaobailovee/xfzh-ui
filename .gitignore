@@ -10,3 +10,4 @@ coverage
 .vscode/*
 !.vscode/extensions.json
 .zcode
+packages/xfzh-ui-web/src/public/playground-vendor/
