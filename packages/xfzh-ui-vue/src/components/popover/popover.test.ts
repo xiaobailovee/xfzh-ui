@@ -57,8 +57,9 @@ describe('XfPopover', () => {
       attachTo: document.body,
     })
     await wrapper.get('.xf-popover').trigger('click')
-    document.body.querySelector('[data-test="close"]')!.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true }))
-    document.body.querySelector('[data-test="close"]')!.click()
+    const closer = document.body.querySelector<HTMLButtonElement>('[data-test="close"]')!
+    closer.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true }))
+    closer.click()
     await nextTick()
     expect(document.body.querySelector('.xf-popover__popper')).toBeNull()
     wrapper.unmount()

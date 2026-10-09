@@ -35,7 +35,9 @@ export function viewportRect(target: HTMLElement | Window) {
   if (target === window) {
     return { top: 0, bottom: window.innerHeight, left: 0, right: window.innerWidth, height: window.innerHeight, width: window.innerWidth }
   }
-  const rect = (target as HTMLElement).getBoundingClientRect()
+  const el = target as HTMLElement
+  if (getComputedStyle(el).position === 'static') el.style.position = 'relative'
+  const rect = el.getBoundingClientRect()
   return {
     top: rect.top,
     bottom: rect.bottom,

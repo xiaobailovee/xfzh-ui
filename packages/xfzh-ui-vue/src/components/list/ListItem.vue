@@ -6,7 +6,7 @@ import type { XfListItemProps } from './list'
 
 defineOptions({ name: 'XfListItem' })
 
-const props = withDefaults(defineProps<XfListItemProps>(), {
+withDefaults(defineProps<XfListItemProps>(), {
   extra: undefined,
 })
 

@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { XfBackTop, XfIcon, XfThemeToggle } from 'xfzh-ui-vue'
-import { catalogByGroup, guideLinks, progress } from '../catalog'
+import { catalogByGroup, findComponent, guideLinks, progress } from '../catalog'
 import { useDocTheme } from '../theme'
 import DocSearch from '../components/DocSearch.vue'
 import DocToc from '../components/DocToc.vue'
@@ -12,10 +12,43 @@ const { theme, setTheme } = useDocTheme()
 const grouped = catalogByGroup()
 const stats = progress()
 const open = ref(false)
+const openFamilies = ref<Record<string, boolean>>({})
+
+function familyKey(group: string, family: string) {
+  return `${group}/${family}`
+}
+
+function isFamilyOpen(group: string, family: string) {
+  const key = familyKey(group, family)
+  if (key in openFamilies.value) return openFamilies.value[key]
+  return grouped
+    .find((entry) => entry.group === group)
+    ?.families.find((item) => item.key === family)
+    ?.items.some((item) => item.name === route.params.name) ?? false
+}
+
+function toggleFamily(group: string, family: string) {
+  const key = familyKey(group, family)
+  openFamilies.value[key] = !isFamilyOpen(group, family)
+}
+
+const currentName = computed(() => String(route.params.name ?? ''))
+
+watch(
+  () => route.params.name,
+  (name) => {
+    const item = findComponent(String(name ?? ''))
+    if (!item?.family) return
+    openFamilies.value[familyKey(item.group, item.family)] = true
+  },
+  { immediate: true },
+)
 
 function resetScroll() {
   window.scrollTo({ top: 0, left: 0 })
 }
+
+const inGuide = computed(() => route.path.startsWith('/guide') || route.path.startsWith('/theme') || route.path === '/changelog')
 </script>
 
 <template>
@@ -35,6 +68,7 @@ function resetScroll() {
         <router-link to="/guide/intro">指南</router-link>
         <router-link to="/components/button">组件</router-link>
         <router-link to="/theme/tokens">Token</router-link>
+        <router-link to="/playground">Playground</router-link>
       </nav>
       <DocSearch />
       <div class="doc-top__right">
@@ -51,6 +85,7 @@ function resetScroll() {
           :key="link.path"
           :to="link.path"
           class="doc-side__link"
+          :class="{ 'is-active': inGuide && route.path === link.path }"
           @click="open = false"
         >
           {{ link.title }}
@@ -60,17 +95,42 @@ function resetScroll() {
 
         <template v-for="group in grouped" :key="group.group">
           <p class="doc-side__label">{{ group.group }}</p>
+          <div v-for="family in group.families" :key="family.key" class="doc-side__family">
+            <button
+              type="button"
+              class="doc-side__fold"
+              :class="{ 'is-open': isFamilyOpen(group.group, family.key) }"
+              :aria-expanded="isFamilyOpen(group.group, family.key)"
+              @click="toggleFamily(group.group, family.key)"
+            >
+              <xf-icon name="chevron-right" :size="12" />
+              <span>{{ family.title }}</span>
+              <small>{{ family.items.length }}</small>
+            </button>
+            <div v-show="isFamilyOpen(group.group, family.key)" class="doc-side__children">
+              <router-link
+                v-for="item in family.items"
+                :key="item.name"
+                :to="`/components/${item.name}`"
+                class="doc-side__link is-child"
+                :class="{ 'is-active': currentName === item.name }"
+                @click="open = false"
+              >
+                <span>{{ item.titleZh }}</span>
+                <small>{{ item.title }}</small>
+              </router-link>
+            </div>
+          </div>
           <router-link
             v-for="item in group.items"
             :key="item.name"
             :to="`/components/${item.name}`"
             class="doc-side__link"
-            :class="{ 'is-active': route.params.name === item.name }"
+            :class="{ 'is-active': currentName === item.name }"
             @click="open = false"
           >
             <span>{{ item.titleZh }}</span>
             <small>{{ item.title }}</small>
-            <i class="doc-dot" :class="`is-${item.status}`" />
           </router-link>
         </template>
       </aside>

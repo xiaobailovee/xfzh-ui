@@ -57,8 +57,6 @@ const pair = computed<[number, number]>(() => {
   return [min.value, value]
 })
 
-const current = computed(() => (rangeMode.value ? pair.value : pair.value[1]))
-
 function percent(value: number) {
   return ((value - min.value) / span.value) * 100
 }
@@ -107,9 +105,13 @@ function format(value: number) {
 
 function emitValue(next: [number, number], event: 'input' | 'change') {
   const value: XfSliderValue = rangeMode.value ? next : next[1]
-  if (event === 'input') emit('update:modelValue', value)
-  emit(event, value)
-  if (event === 'change') notify('change')
+  if (event === 'input') {
+    emit('update:modelValue', value)
+    emit('input', value)
+    return
+  }
+  emit('change', value)
+  notify('change')
 }
 
 function valueFromPointer(event: PointerEvent) {

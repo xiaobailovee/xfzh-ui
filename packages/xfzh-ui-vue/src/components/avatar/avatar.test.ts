@@ -21,7 +21,7 @@ describe('XfAvatar', () => {
 
   it('uses the user icon when nothing else is given', () => {
     const wrapper = mount(XfAvatar)
-    expect(wrapper.get('[aria-label="user"]').exists()).toBe(true)
+    expect(wrapper.find('[aria-label="user"]').exists()).toBe(true)
   })
 
   it('applies a numeric size', () => {

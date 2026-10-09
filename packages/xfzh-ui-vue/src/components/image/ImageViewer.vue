@@ -31,7 +31,7 @@ const dragging = ref(false)
 const entered = ref(false)
 const zoomRef = ref<HTMLElement | null>(null)
 const imgRef = ref<HTMLImageElement | null>(null)
-let origin = { x: 0, y: 0, px: 0, py: 0 }
+  let dragOrigin = { x: 0, y: 0, px: 0, py: 0 }
 let leaveTimer: number | undefined
 let enterFallback: number | undefined
 
@@ -170,13 +170,13 @@ function onPointerDown(event: PointerEvent) {
   dragging.value = true
   const node = event.currentTarget as HTMLElement
   node.setPointerCapture(event.pointerId)
-  origin = { x: event.clientX, y: event.clientY, px: tx.value, py: ty.value }
+  dragOrigin = { x: event.clientX, y: event.clientY, px: tx.value, py: ty.value }
 }
 
 function onPointerMove(event: PointerEvent) {
   if (!dragging.value) return
-  tx.value = origin.px + event.clientX - origin.x
-  ty.value = origin.py + event.clientY - origin.y
+  tx.value = dragOrigin.px + event.clientX - dragOrigin.x
+  ty.value = dragOrigin.py + event.clientY - dragOrigin.y
 }
 
 function onPointerUp() {

@@ -4,7 +4,6 @@ import { useNamespace } from '../../composables/useNamespace'
 import { useZIndex } from '../../composables/useZIndex'
 import {
   placeDropdown,
-  type XfDropdownItemData,
   type XfDropdownProps,
 } from './dropdown'
 import XfDropdownMenu from './DropdownMenu.vue'

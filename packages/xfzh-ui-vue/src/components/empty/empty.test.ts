@@ -6,7 +6,7 @@ describe('XfEmpty', () => {
   it('shows the default description and built-in icon', () => {
     const wrapper = mount(XfEmpty)
     expect(wrapper.text()).toContain('暂无数据')
-    expect(wrapper.get('[aria-label="inbox"]').exists()).toBe(true)
+    expect(wrapper.find('[aria-label="inbox"]').exists()).toBe(true)
   })
 
   it('shows the given description', () => {

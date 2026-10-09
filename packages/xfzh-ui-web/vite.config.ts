@@ -20,4 +20,7 @@ export default defineConfig({
     port: 5800,
   },
   publicDir: fileURLToPath(new URL('./src/public', import.meta.url)),
+  optimizeDeps: {
+    exclude: ['@vue/repl'],
+  },
 })

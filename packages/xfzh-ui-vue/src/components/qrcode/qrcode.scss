@@ -1,0 +1,51 @@
+.xf-qrcode {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: var(--xf-color-bg-elevated);
+
+  &.is-bordered {
+    padding: 8px;
+    border: 1px solid var(--xf-color-border);
+    border-radius: var(--xf-radius-s);
+  }
+
+  &__canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  &__icon {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border: 2px solid var(--xf-color-bg-elevated);
+    border-radius: var(--xf-radius-s);
+    background: var(--xf-color-bg-elevated);
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+  }
+
+  &__mask {
+    position: absolute;
+    inset: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: calc(var(--xf-radius-s) - 2px);
+    background: color-mix(in srgb, var(--xf-color-bg-elevated) 82%, transparent);
+    color: var(--xf-color-text);
+    font-size: var(--xf-font-size-s);
+  }
+}

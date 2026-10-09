@@ -89,6 +89,10 @@ async function requestClose(reason: XfDrawerCloseReason) {
   }
 }
 
+function closeFromSlot() {
+  void requestClose('close')
+}
+
 function onMask() {
   if (!props.mask || !props.maskClosable) return
   requestClose('mask')
@@ -217,7 +221,7 @@ onBeforeUnmount(() => {
               <slot />
             </div>
             <footer v-if="slots.footer" :class="ns.e('footer')">
-              <slot name="footer" :close="requestClose" />
+              <slot name="footer" :close="closeFromSlot" />
             </footer>
           </div>
         </div>

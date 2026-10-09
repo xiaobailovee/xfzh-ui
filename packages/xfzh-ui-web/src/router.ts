@@ -8,6 +8,10 @@ export const router = createRouter({
   },
   routes: [
     {
+      path: '/playground',
+      component: () => import('./pages/PlaygroundPage.vue'),
+    },
+    {
       path: '/',
       component: DocLayout,
       children: [

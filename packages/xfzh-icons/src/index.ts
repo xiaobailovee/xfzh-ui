@@ -986,6 +986,13 @@ export const icons = {
   'puzzle': icon('puzzle', [
     { tag: 'path', attrs: {"d":"M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"} },
   ]),
+  'flask': icon('flask', [
+    { tag: 'path', attrs: {"d":"M10 2v7.31"} },
+    { tag: 'path', attrs: {"d":"M14 9.3V2"} },
+    { tag: 'path', attrs: {"d":"M8.5 2h7"} },
+    { tag: 'path', attrs: {"d":"M14 9.3a6.5 6.5 0 1 1-4 0"} },
+    { tag: 'path', attrs: {"d":"M5.52 16h12.96"} },
+  ]),
   'component': icon('component', [
     { tag: 'path', attrs: {"d":"M15.536 11.293a1 1 0 0 0 0 1.414l2.376 2.377a1 1 0 0 0 1.414 0l2.377-2.377a1 1 0 0 0 0-1.414l-2.377-2.377a1 1 0 0 0-1.414 0z"} },
     { tag: 'path', attrs: {"d":"M2.297 11.293a1 1 0 0 0 0 1.414l2.377 2.377a1 1 0 0 0 1.414 0l2.377-2.377a1 1 0 0 0 0-1.414L6.088 8.916a1 1 0 0 0-1.414 0z"} },
@@ -1163,7 +1170,7 @@ export const iconGroups: { group: string; names: XfIconName[] }[] = [
   { group: '设备', names: ['monitor', 'smartphone', 'tablet', 'laptop', 'wifi', 'wifi-off', 'bluetooth', 'battery', 'battery-charging', 'printer', 'cpu', 'database', 'server', 'globe', 'map-pin', 'map', 'compass'] },
   { group: '编辑', names: ['type', 'bold', 'italic', 'underline', 'strikethrough', 'align-left', 'align-center', 'align-right', 'align-justify', 'quote'] },
   { group: '天气', names: ['sun', 'moon', 'cloud', 'cloud-rain', 'cloud-sun', 'snowflake', 'zap', 'flame', 'droplet', 'leaf', 'sparkles'] },
-  { group: '开发', names: ['code', 'code-xml', 'terminal', 'bug', 'git-branch', 'git-commit', 'package', 'box', 'layers', 'puzzle', 'component'] },
+  { group: '开发', names: ['code', 'code-xml', 'terminal', 'bug', 'git-branch', 'git-commit', 'package', 'box', 'layers', 'puzzle', 'component', 'flask'] },
   { group: '其他', names: ['palette', 'brush', 'pipette', 'wand-sparkles', 'wrench', 'hammer', 'lightbulb', 'flag', 'award', 'trophy', 'crown', 'gem', 'rocket', 'plane', 'car', 'building', 'store', 'coffee', 'utensils', 'power', 'activity', 'chart-column', 'chart-line', 'chart-pie', 'trending-up', 'trending-down', 'loading', 'hash', 'circle-plus', 'circle-minus'] },
 ]
 

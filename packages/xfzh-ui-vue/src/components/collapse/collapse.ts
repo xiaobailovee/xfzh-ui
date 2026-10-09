@@ -3,7 +3,7 @@ import type { InjectionKey, Ref } from 'vue'
 export type XfCollapseName = string | number
 
 export interface XfCollapseProps {
-  modelValue?: XfCollapseName[]
+  modelValue?: XfCollapseName | XfCollapseName[]
   accordion?: boolean
 }
 

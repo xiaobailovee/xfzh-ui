@@ -28,7 +28,7 @@ describe('XfPopconfirm', () => {
   it('emits confirm and closes', async () => {
     const wrapper = mountPopconfirm()
     await wrapper.get('.xf-popover').trigger('click')
-    const buttons = Array.from(document.body.querySelectorAll('.xf-popconfirm button'))
+    const buttons = Array.from(document.body.querySelectorAll<HTMLButtonElement>('.xf-popconfirm button'))
     buttons.find((b) => b.textContent === '确认')!.click()
     await nextTick()
     expect(wrapper.emitted('confirm')).toHaveLength(1)
@@ -39,7 +39,7 @@ describe('XfPopconfirm', () => {
   it('emits cancel and closes', async () => {
     const wrapper = mountPopconfirm()
     await wrapper.get('.xf-popover').trigger('click')
-    const buttons = Array.from(document.body.querySelectorAll('.xf-popconfirm button'))
+    const buttons = Array.from(document.body.querySelectorAll<HTMLButtonElement>('.xf-popconfirm button'))
     buttons.find((b) => b.textContent === '取消')!.click()
     await nextTick()
     expect(wrapper.emitted('cancel')).toHaveLength(1)

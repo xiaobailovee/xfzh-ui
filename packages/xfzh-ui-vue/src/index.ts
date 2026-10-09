@@ -8,6 +8,9 @@ import { XfSlider } from './components/slider'
 import { XfForm, XfFormItem } from './components/form'
 import { XfInput } from './components/input'
 import { XfInputNumber } from './components/input-number'
+import { XfInputTag } from './components/input-tag'
+import { XfOtpInput } from './components/otp-input'
+import { XfQrcode } from './components/qrcode'
 import { XfTextarea } from './components/textarea'
 import { XfSelect } from './components/select'
 import { XfCheckbox, XfCheckboxGroup } from './components/checkbox'
@@ -72,6 +75,7 @@ import { XfPagination } from './components/pagination'
 import { XfTable } from './components/table'
 import { message, XfMessage } from './components/message'
 import { notification, XfNotification } from './components/notification'
+import { confirm, XfConfirm } from './components/confirm'
 
 import 'xfzh-theme/variables.css'
 import 'xfzh-theme/scrollbar.css'
@@ -138,6 +142,9 @@ const components = [
   XfFormItem,
   XfInput,
   XfInputNumber,
+  XfInputTag,
+  XfOtpInput,
+  XfQrcode,
   XfTextarea,
   XfSelect,
   XfCheckbox,
@@ -187,6 +194,7 @@ export const XfzhUI: Plugin = {
     }
     app.config.globalProperties.$message = message
     app.config.globalProperties.$notification = notification
+    app.config.globalProperties.$confirm = confirm
   },
 }
 
@@ -251,6 +259,9 @@ export {
   XfFormItem,
   XfInput,
   XfInputNumber,
+  XfInputTag,
+  XfOtpInput,
+  XfQrcode,
   XfTextarea,
   XfSelect,
   XfCheckbox,
@@ -296,6 +307,8 @@ export {
   XfMessage,
   notification,
   XfNotification,
+  confirm,
+  XfConfirm,
 }
 
 export default XfzhUI
@@ -328,6 +341,10 @@ export type {
   XfFormValidateStatus,
 } from './components/form/form'
 export type { XfInputProps, XfInputType } from './components/input/input'
+export type { XfInputTagProps } from './components/input-tag/input-tag'
+export type { XfOtpInputProps, XfOtpInputType } from './components/otp-input/otp-input'
+export type { XfQrcodeAnchor, XfQrcodeDot, XfQrcodeLevel, XfQrcodeProps, XfQrcodeStatus } from './components/qrcode/qrcode'
+export type { XfConfirmOptions } from './components/confirm/confirm'
 export type { XfInputNumberProps } from './components/input-number/input-number'
 export type { XfTextareaAutosize, XfTextareaProps } from './components/textarea/textarea'
 export type { XfSelectOption, XfSelectProps } from './components/select/select'
@@ -362,7 +379,7 @@ export type {
 export type { XfListItemProps, XfListProps } from './components/list'
 export type { XfTreeNodeData, XfTreeNodeKey, XfTreeNodeOption, XfTreeProps } from './components/tree'
 export type { XfSkeletonProps } from './components/skeleton'
-export type { XfCarouselArrow, XfCarouselProps } from './components/carousel'
+export type { XfCarouselArrow, XfCarouselEffect, XfCarouselIndicatorShape, XfCarouselProps } from './components/carousel'
 export type { XfEmptyProps } from './components/empty'
 export type { XfCollapseItemProps, XfCollapseName, XfCollapseProps } from './components/collapse'
 export type { XfPopoverProps, XfPopoverTrigger } from './components/popover'

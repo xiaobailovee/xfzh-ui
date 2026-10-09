@@ -1085,6 +1085,58 @@ export const apis: Record<string, ApiSection[]> = {
       rows: [{ name: 'default', desc: '被叠印的内容', type: 'slot' }],
     },
   ],
+  qrcode: [
+    {
+      title: 'Props',
+      rows: [
+        { name: 'value', desc: '编码内容', type: 'string' },
+        { name: 'size', desc: '边长，单位像素', type: 'number', default: '160' },
+        { name: 'color', desc: '前景色', type: 'string' },
+        { name: 'background', desc: '背景色', type: 'string' },
+        { name: 'level', desc: '容错级别', type: "'L' | 'M' | 'Q' | 'H'", default: "'M'" },
+        { name: 'margin', desc: '静区模块数', type: 'number', default: '2' },
+        { name: 'dot', desc: '数据点形状', type: "'square' | 'rounded' | 'dot'", default: "'square'" },
+        { name: 'anchor', desc: '定位点形状', type: "'square' | 'rounded' | 'leaf'", default: "'square'" },
+        { name: 'icon', desc: '中心图标地址', type: 'string' },
+        { name: 'iconSize', desc: '中心图标边长', type: 'number', default: '28' },
+        { name: 'bordered', desc: '显示边框', type: 'boolean', default: 'true' },
+        { name: 'status', desc: '覆盖层状态', type: "'active' | 'expired' | 'loading' | 'scanned'", default: "'active'" },
+        { name: 'statusText', desc: '覆盖层文案', type: 'string' }
+      ],
+    },
+    {
+      title: 'Events',
+      rows: [{ name: 'refresh', desc: '过期态点击刷新', type: '() => void' }],
+    },
+    {
+      title: 'Methods',
+      rows: [
+        { name: 'toDataURL', desc: '导出图片地址', type: '(type?: string) => string' },
+        { name: 'download', desc: '下载为文件', type: '(name?: string) => void' }
+      ],
+    },
+  ],
+  confirm: [
+    {
+      title: 'confirm(options)',
+      rows: [
+        { name: 'title', desc: '标题', type: 'string' },
+        { name: 'content', desc: '正文', type: 'string' },
+        { name: 'type', desc: '图标语义', type: "'info' | 'success' | 'warning' | 'danger'" },
+        { name: 'okText', desc: '确定按钮文案', type: 'string' },
+        { name: 'cancelText', desc: '取消按钮文案', type: 'string' },
+        { name: 'okType', desc: '确定按钮类型', type: 'XfButtonType' },
+        { name: 'showCancel', desc: '显示取消按钮。false 时为仅提示', type: 'boolean', default: 'true' }
+      ],
+    },
+    {
+      title: '快捷方法',
+      rows: [
+        { name: 'confirm.info / success / warning / danger', desc: '带语义图标的确认，返回 Promise<boolean>', type: '(content: string, title?: string) => Promise<boolean>' },
+        { name: 'confirm.alert', desc: '仅确定的提示', type: '(content: string, title?: string) => Promise<boolean>' }
+      ],
+    },
+  ],
   segmented: [
     {
       title: 'Props',
@@ -1617,6 +1669,54 @@ export const apis: Record<string, ApiSection[]> = {
       rows: [
         { name: 'update:modelValue', desc: '值变化', type: '(value: number | null) => void' },
         { name: 'change', desc: '值变化', type: '(value: number | null) => void' },
+      ],
+    },
+  ],
+  'input-tag': [
+    {
+      title: 'Props',
+      rows: [
+        { name: 'modelValue', desc: '标签列表，支持 v-model', type: 'string[]', default: '[]' },
+        { name: 'placeholder', desc: '空列表时的占位', type: 'string' },
+        { name: 'size', desc: '尺寸，不传则跟随 ConfigProvider', type: "'sm' | 'md' | 'lg'" },
+        { name: 'disabled', desc: '禁用', type: 'boolean', default: 'false' },
+        { name: 'readonly', desc: '只读', type: 'boolean', default: 'false' },
+        { name: 'max', desc: '最多标签数', type: 'number' },
+        { name: 'allowRepeat', desc: '允许重复标签', type: 'boolean', default: 'false' },
+        { name: 'delimiter', desc: '一次写入多个标签的分隔符', type: 'string | RegExp' },
+        { name: 'tagType', desc: '标签语义', type: "'default' | 'primary' | 'success' | 'warning' | 'danger' | 'info'", default: "'primary'" },
+        { name: 'collapseTags', desc: '超出数量后折叠', type: 'boolean', default: 'false' },
+        { name: 'collapseCount', desc: '折叠前保留的标签数', type: 'number', default: '1' }
+      ],
+    },
+    {
+      title: 'Events',
+      rows: [
+        { name: 'update:modelValue', desc: '标签变化', type: '(value: string[]) => void' },
+        { name: 'add', desc: '新增标签', type: '(value: string) => void' },
+        { name: 'remove', desc: '移除标签', type: '(value: string) => void' }
+      ],
+    },
+  ],
+  'otp-input': [
+    {
+      title: 'Props',
+      rows: [
+        { name: 'modelValue', desc: '验证码字符串，支持 v-model', type: 'string', default: "''" },
+        { name: 'length', desc: '格点数，1–12', type: 'number', default: '6' },
+        { name: 'size', desc: '尺寸，不传则跟随 ConfigProvider', type: "'sm' | 'md' | 'lg'" },
+        { name: 'disabled', desc: '禁用', type: 'boolean', default: 'false' },
+        { name: 'readonly', desc: '只读', type: 'boolean', default: 'false' },
+        { name: 'mask', desc: '以掩码显示', type: 'boolean', default: 'false' },
+        { name: 'gap', desc: '格点间距', type: 'number', default: '8' },
+        { name: 'formatter', desc: '输入格式化', type: '(value: string) => string' }
+      ],
+    },
+    {
+      title: 'Events',
+      rows: [
+        { name: 'update:modelValue', desc: '内容变化', type: '(value: string) => void' },
+        { name: 'finish', desc: '填写完整', type: '(value: string) => void' }
       ],
     },
   ],

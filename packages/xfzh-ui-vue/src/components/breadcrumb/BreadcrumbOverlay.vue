@@ -1,8 +1,7 @@
 <script setup lang="ts">
-import { inject, nextTick, onBeforeUnmount, ref, watch } from 'vue'
+import { nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { useNamespace } from '../../composables/useNamespace'
 import { useZIndex } from '../../composables/useZIndex'
-import { breadcrumbContextKey } from './breadcrumb'
 
 defineOptions({ name: 'XfBreadcrumbOverlay' })
 
@@ -17,7 +16,6 @@ const emit = defineEmits<{
 }>()
 
 const ns = useNamespace('breadcrumb')
-const breadcrumb = inject(breadcrumbContextKey, null)
 const { next } = useZIndex()
 const popperRef = ref<HTMLElement | null>(null)
 const pos = ref({ top: '0px', left: '0px', zIndex: 0 })

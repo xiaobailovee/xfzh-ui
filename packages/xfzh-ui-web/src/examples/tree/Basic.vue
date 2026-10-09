@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { ref } from 'vue'
 import { XfTree } from 'xfzh-ui-vue'
 import type { XfTreeNodeData } from 'xfzh-ui-vue'
 

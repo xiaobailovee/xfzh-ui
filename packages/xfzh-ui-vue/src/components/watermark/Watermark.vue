@@ -14,7 +14,7 @@ defineOptions({ name: 'XfWatermark' })
 
 const props = withDefaults(defineProps<XfWatermarkProps>(), {
   rotate: -22,
-  gap: () => [100, 100],
+  gap: () => [72, 56],
   opacity: 1,
 })
 
@@ -28,8 +28,8 @@ let markNode: HTMLDivElement | null = null
 
 const lines = computed(() => normalizeContent(props.content))
 const gap = computed<[number, number]>(() => {
-  const value = props.gap ?? [100, 100]
-  return [value[0] ?? 100, value[1] ?? 100]
+  const value = props.gap ?? [72, 56]
+  return [value[0] ?? 72, value[1] ?? 56]
 })
 const offset = computed(() => {
   const value = props.offset
@@ -39,7 +39,7 @@ const offset = computed(() => {
 
 function fontFace() {
   const font = { ...DEFAULT_FONT, ...props.font }
-  const size = toFontPx(font.fontSize, 16)
+  const size = toFontPx(font.fontSize, 14)
   return {
     ...font,
     size,
@@ -72,8 +72,8 @@ function measureTextBox() {
   if (!ctx) return { width: props.width ?? 120, height: props.height ?? 64 }
   ctx.font = face.css
   const widths = lines.value.map((line) => ctx.measureText(line).width)
-  const width = Math.ceil(Math.max(props.width ?? 0, ...widths, 1) + 16)
-  const height = Math.ceil(props.height ?? lines.value.length * face.size * 1.4 + 16)
+  const width = Math.ceil(Math.max(props.width ?? 0, ...widths, 1) + 8)
+  const height = Math.ceil(props.height ?? Math.max(face.size, lines.value.length * face.size * 1.4) + 8)
   return { width, height }
 }
 

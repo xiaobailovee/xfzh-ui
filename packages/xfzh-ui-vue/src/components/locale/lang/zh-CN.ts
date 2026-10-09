@@ -18,6 +18,8 @@ export const zhCN = {
   timePicker: { placeholder: '选择时间' },
   transfer: { titles: ['列表 1', '列表 2'], filterPlaceholder: '请输入搜索内容' },
   select: { placeholder: '请选择', empty: '无匹配项' },
+  qrcode: { expired: '已过期', loading: '加载中', scanned: '已扫描', refresh: '刷新' },
+  confirm: { title: '确认操作', alertTitle: '提示' },
 }
 
 export type XfLocale = typeof zhCN

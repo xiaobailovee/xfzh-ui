@@ -38,7 +38,11 @@
 @use '../components/form/form';
 @use '../components/input/input';
 @use '../components/input-number/input-number';
+@use '../components/input-tag/input-tag';
+@use '../components/otp-input/otp-input';
+@use '../components/qrcode/qrcode';
 @use '../components/textarea/textarea';
+@use '../components/confirm/confirm';
 @use '../components/select/select';
 @use '../components/checkbox/checkbox';
 @use '../components/radio/radio';

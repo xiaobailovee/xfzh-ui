@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
-import { findComponent } from '../catalog'
+import { findComponent, neighbors } from '../catalog'
+import { relatedItems } from '../relations'
 import { demos, notes } from '../demos'
 import { apis } from '../apis'
 import DemoBlock from '../components/DemoBlock.vue'
@@ -13,6 +14,8 @@ const item = computed(() => findComponent(String(route.params.name)))
 const currentDemos = computed(() => (item.value ? demos[item.value.name] ?? [] : []))
 const currentNotes = computed(() => (item.value ? notes[item.value.name] : undefined))
 const currentApis = computed(() => (item.value ? apis[item.value.name] ?? [] : []))
+const related = computed(() => (item.value ? relatedItems(item.value.name) : []))
+const around = computed(() => (item.value ? neighbors(item.value.name) : { prev: undefined, next: undefined }))
 </script>
 
 <template>
@@ -23,6 +26,16 @@ const currentApis = computed(() => (item.value ? apis[item.value.name] ?? [] : [
       <StatusBadge :status="item.status" />
     </h1>
     <p class="doc-lead">{{ item.description }}</p>
+
+    <p v-if="related.length" class="doc-related">
+      本组件搭配了
+      <template v-for="(peer, index) in related" :key="peer.name">
+        <router-link class="doc-related__link" :to="`/components/${peer.name}`">{{ peer.titleZh }}组件</router-link>
+        <template v-if="index < related.length - 2">、</template>
+        <template v-else-if="index === related.length - 2"> 与 </template>
+      </template>
+      使用，具体详情可点击查看。
+    </p>
 
     <template v-if="item.status === 'done' && currentDemos.length">
       <DemoBlock v-for="demo in currentDemos" :key="demo.title" :title="demo.title" :source="demo.source">
@@ -39,6 +52,18 @@ const currentApis = computed(() => (item.value ? apis[item.value.name] ?? [] : [
       <p>该组件尚未实现。目录中保留此项，避免出现无效链接。</p>
       <p>预定标签 <code>&lt;xf-{{ item.name }}&gt;</code>，组件名 <code>Xf{{ item.title }}</code>。</p>
     </div>
+
+    <nav class="doc-pager">
+      <router-link v-if="around.prev" class="doc-pager__link is-prev" :to="`/components/${around.prev.name}`">
+        <small>上一篇</small>
+        <span>{{ around.prev.titleZh }}</span>
+      </router-link>
+      <span v-else />
+      <router-link v-if="around.next" class="doc-pager__link is-next" :to="`/components/${around.next.name}`">
+        <small>下一篇</small>
+        <span>{{ around.next.titleZh }}</span>
+      </router-link>
+    </nav>
   </article>
   <article v-else class="doc-prose">
     <h1>未找到组件</h1>

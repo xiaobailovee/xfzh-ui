@@ -14,12 +14,15 @@ describe('watermark helpers', () => {
     const tile = tileMetrics({ width: 80, height: 32, rotate: -22, gap: [40, 40] })
     expect(tile.canvasW).toBeGreaterThan(80)
     expect(tile.canvasH).toBeGreaterThan(32)
+    const tight = tileMetrics({ width: 80, height: 18, rotate: -22, gap: [24, 24] })
+    expect(tight.canvasW).toBeLessThan(160)
+    expect(tight.canvasH).toBeLessThan(120)
   })
 })
 
 describe('XfWatermark', () => {
   it('renders slotted content and a mark layer', async () => {
-    HTMLCanvasElement.prototype.getContext = () =>
+    HTMLCanvasElement.prototype.getContext = (() =>
       ({
         font: '',
         measureText: () => ({ width: 48 }),
@@ -29,7 +32,7 @@ describe('XfWatermark', () => {
         fillText() {},
         scale() {},
         drawImage() {},
-      }) as unknown as CanvasRenderingContext2D
+      })) as unknown as typeof HTMLCanvasElement.prototype.getContext
     HTMLCanvasElement.prototype.toDataURL = () => 'data:image/png;base64,xx'
     const wrapper = mount(XfWatermark, {
       props: { content: '内部资料' },

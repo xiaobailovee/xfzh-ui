@@ -243,7 +243,10 @@ export function resolveFestival(date: Date, kinds: XfCalendarFestivalKind[], ext
   if (custom) return { name: custom, kind: 'extra' as const }
   if (!kinds.length || date.getFullYear() < 1901 || date.getFullYear() > 2100) return null
   const marks = marksOfYear(date.getFullYear()).get(stamp(date)) ?? []
-  const matched = marks.filter((item) => kinds.includes(item.kind))
+  const matched = marks.filter(
+    (item): item is XfFestivalMark & { kind: XfCalendarFestivalKind } =>
+      item.kind !== 'extra' && kinds.includes(item.kind),
+  )
   matched.sort((a, b) => RANK[a.kind] - RANK[b.kind])
   return matched[0] ?? null
 }

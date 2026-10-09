@@ -20,12 +20,6 @@ function mountTour(props: Record<string, unknown> = {}) {
   return wrapper
 }
 
-function drop(wrapper: { unmount: () => void }) {
-  wrapper.unmount()
-  const index = mounted.indexOf(wrapper)
-  if (index >= 0) mounted.splice(index, 1)
-}
-
 function card() {
   return document.body.querySelector('.xf-tour__card') as HTMLElement | null
 }

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, inject, onBeforeUnmount, onMounted, provide, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, provide, ref, watch } from 'vue'
 import { cloneVNode, defineComponent, Fragment, useSlots, type PropType, type VNode } from 'vue'
 import { useNamespace } from '../../composables/useNamespace'
 import XfIcon from '../icon/Icon.vue'

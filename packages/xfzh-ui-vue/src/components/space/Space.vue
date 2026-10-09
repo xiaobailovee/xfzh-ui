@@ -8,7 +8,7 @@ const props = withDefaults(
   defineProps<{
     direction?: 'horizontal' | 'vertical'
     size?: number | string
-    align?: 'start' | 'center' | 'end' | 'baseline'
+    align?: 'start' | 'center' | 'end' | 'baseline' | 'stretch'
     wrap?: boolean
   }>(),
   {

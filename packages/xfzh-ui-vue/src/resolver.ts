@@ -74,6 +74,9 @@ const COMPONENTS: Record<string, { dir: string; name: string }> = {
   XfFormItem: { dir: 'form', name: 'XfFormItem' },
   XfInput: { dir: 'input', name: 'XfInput' },
   XfInputNumber: { dir: 'input-number', name: 'XfInputNumber' },
+  XfInputTag: { dir: 'input-tag', name: 'XfInputTag' },
+  XfOtpInput: { dir: 'otp-input', name: 'XfOtpInput' },
+  XfQrcode: { dir: 'qrcode', name: 'XfQrcode' },
   XfTextarea: { dir: 'textarea', name: 'XfTextarea' },
   XfSelect: { dir: 'select', name: 'XfSelect' },
   XfCheckbox: { dir: 'checkbox', name: 'XfCheckbox' },
@@ -121,6 +124,8 @@ const APIS: Record<string, { dir: string; name: string; as?: string }> = {
   XfMessage: { dir: 'message', name: 'message', as: 'XfMessage' },
   notification: { dir: 'notification', name: 'notification' },
   XfNotification: { dir: 'notification', name: 'notification', as: 'XfNotification' },
+  confirm: { dir: 'confirm', name: 'confirm' },
+  XfConfirm: { dir: 'confirm', name: 'confirm', as: 'XfConfirm' },
 }
 
 function sideEffectsOf(importStyle: boolean): string[] | undefined {

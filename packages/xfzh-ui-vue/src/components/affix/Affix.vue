@@ -34,6 +34,7 @@ let container: HTMLElement | Window | null = null
 
 const offsetTop = computed(() => toOffsetPx(props.offsetTop))
 const offsetBottom = computed(() => toOffsetPx(props.offsetBottom))
+const usesWindow = computed(() => !props.target)
 
 function currentScroll() {
   const el = container
@@ -61,7 +62,7 @@ function update() {
   let nextFixed = false
   let nextMode: 'top' | 'bottom' | null = null
   let top = 0
-  let left = rootRect.left
+  const left = rootRect.left
 
   if (offsetBottom.value != null && offsetTop.value == null) {
     const boundary = view.bottom - offsetBottom.value
@@ -81,7 +82,17 @@ function update() {
   }
 
   if (nextFixed) {
-    position.value = { top, left, width }
+    if (target === window) {
+      position.value = { top, left, width }
+    } else {
+      const scroller = target as HTMLElement
+      const localTop = Math.min(Math.max(top, view.top), view.bottom - height)
+      position.value = {
+        top: localTop - view.top + scroller.scrollTop,
+        left: left - view.left + scroller.scrollLeft,
+        width,
+      }
+    }
   }
 
   if (nextFixed !== fixed.value) {
@@ -100,7 +111,8 @@ function onScroll() {
 }
 
 function unbind() {
-  container?.removeEventListener('scroll', onScroll)
+  if (container && container !== window) container.removeEventListener('scroll', onScroll)
+  window.removeEventListener('scroll', onScroll)
   window.removeEventListener('resize', onScroll)
   container = null
 }
@@ -108,7 +120,8 @@ function unbind() {
 function bind() {
   unbind()
   container = resolveAffixTarget(props.target)
-  container.addEventListener('scroll', onScroll, { passive: true })
+  if (container !== window) container.addEventListener('scroll', onScroll, { passive: true })
+  window.addEventListener('scroll', onScroll, { passive: true })
   window.addEventListener('resize', onScroll, { passive: true })
   nextTick(update)
 }
@@ -129,7 +142,7 @@ const placeholderStyle = computed(() =>
 const contentStyle = computed<CSSProperties | undefined>(() => {
   if (!fixed.value) return undefined
   return {
-    position: 'fixed',
+    position: usesWindow.value || container === window ? 'fixed' : 'absolute',
     top: `${position.value.top}px`,
     left: `${position.value.left}px`,
     width: `${position.value.width}px`,

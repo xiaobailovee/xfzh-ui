@@ -25,6 +25,9 @@ describe('XfzhVueResolver', () => {
     expect(resolver.resolve('XfForm')?.from).toBe('xfzh-ui-vue/components/form')
     expect(resolver.resolve('XfFormItem')?.name).toBe('XfFormItem')
     expect(resolver.resolve('XfInput')?.from).toBe('xfzh-ui-vue/components/input')
+    expect(resolver.resolve('XfInputTag')?.from).toBe('xfzh-ui-vue/components/input-tag')
+    expect(resolver.resolve('XfOtpInput')?.from).toBe('xfzh-ui-vue/components/otp-input')
+    expect(resolver.resolve('XfQrcode')?.from).toBe('xfzh-ui-vue/components/qrcode')
     expect(resolver.resolve('XfInputNumber')?.from).toBe('xfzh-ui-vue/components/input-number')
     expect(resolver.resolve('XfTextarea')?.name).toBe('XfTextarea')
     expect(resolver.resolve('XfSelect')?.from).toBe('xfzh-ui-vue/components/select')
@@ -110,6 +113,19 @@ describe('XfzhVueResolver', () => {
       name: 'message',
       as: 'XfMessage',
       from: 'xfzh-ui-vue/components/message',
+    })
+  })
+
+  it('resolves confirm and XfConfirm for auto-import', () => {
+    const resolver = XfzhVueResolver()
+    expect(resolver.resolve('confirm')).toMatchObject({
+      name: 'confirm',
+      from: 'xfzh-ui-vue/components/confirm',
+    })
+    expect(resolver.resolve('XfConfirm')).toMatchObject({
+      name: 'confirm',
+      as: 'XfConfirm',
+      from: 'xfzh-ui-vue/components/confirm',
     })
   })
 

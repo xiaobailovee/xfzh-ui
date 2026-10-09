@@ -5,7 +5,7 @@ import XfIcon from '../icon/Icon.vue'
 
 defineOptions({ name: 'XfTag' })
 
-const props = withDefaults(
+withDefaults(
   defineProps<{
     type?: 'default' | 'primary' | 'success' | 'warning' | 'danger' | 'info'
     size?: 'sm' | 'md' | 'lg'

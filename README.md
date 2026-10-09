@@ -48,12 +48,12 @@ createApp(App).use(XfzhUI).mount('#app')
 
 ## 组件进度
 
-目录共 74 项，已全部实现。
+目录共 78 项，已全部实现。
 
 - 通用：ConfigProvider、ThemeToggle、Button、Icon、Link、Typography、Divider、Space
 - 布局：Grid、Layout、Flex、Splitter、Affix、Scrollbar
 - 导航：Menu、Navbar、Breadcrumb、Tabs、Pagination、Steps、Dropdown、Anchor、BackTop
-- 数据录入：Form、Input、InputNumber、Textarea、Select、Checkbox、Radio、Switch、Slider、DatePicker、TimePicker、Upload、Rate、ColorPicker、Cascader、TreeSelect、AutoComplete、Transfer、Mentions
-- 数据展示：Table、Tag、Avatar、Badge、Card、Collapse、Empty、Image、List、Tooltip、Popover、Tree、Timeline、Statistic、Skeleton、Carousel、Calendar、Watermark、Segmented、Descriptions
-- 反馈：Alert、Modal、Drawer、Message、Notification、Popconfirm、Progress、Result、Spin、Tour
+- 数据录入：Form、Input、InputTag、OtpInput、InputNumber、Textarea、Select、Checkbox、Radio、Switch、Slider、DatePicker、TimePicker、Upload、Rate、ColorPicker、Cascader、TreeSelect、AutoComplete、Transfer、Mentions
+- 数据展示：Table、Tag、Avatar、Badge、Card、Collapse、Empty、Qrcode、Image、List、Tooltip、Popover、Tree、Timeline、Statistic、Skeleton、Carousel、Calendar、Watermark、Segmented、Descriptions
+- 反馈：Alert、Modal、Drawer、Message、Notification、Popconfirm、Confirm、Progress、Result、Spin、Tour
 - 其他：Locale、Overlay

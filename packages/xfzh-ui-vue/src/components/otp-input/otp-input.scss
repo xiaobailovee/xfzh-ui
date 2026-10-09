@@ -1,0 +1,48 @@
+@use 'xfzh-theme/mixins' as *;
+
+.xf-otp-input {
+  display: inline-flex;
+  align-items: center;
+
+  &__cell {
+    box-sizing: border-box;
+    width: 40px;
+    height: var(--xf-control-height-md);
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--xf-color-border);
+    border-radius: var(--xf-radius-s);
+    background: var(--xf-color-bg-elevated);
+    color: var(--xf-color-text);
+    font: inherit;
+    font-size: var(--xf-font-size-l);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    outline: none;
+    transition:
+      border-color var(--xf-duration-fast) var(--xf-easing),
+      box-shadow var(--xf-duration-fast) var(--xf-easing);
+
+    &:focus,
+    &.is-focus {
+      border-color: var(--xf-color-primary);
+      box-shadow: var(--xf-focus-ring);
+    }
+  }
+
+  &--sm &__cell {
+    width: 32px;
+    height: var(--xf-control-height-sm);
+    font-size: var(--xf-font-size-m);
+  }
+
+  &--lg &__cell {
+    width: 48px;
+    height: var(--xf-control-height-lg);
+    font-size: var(--xf-font-size-xl);
+  }
+
+  &.is-disabled &__cell {
+    cursor: not-allowed;
+  }
+}

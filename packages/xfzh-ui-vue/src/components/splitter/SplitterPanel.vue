@@ -24,7 +24,7 @@ const emit = defineEmits<{
 }>()
 
 const ns = useNamespace('splitter-panel')
-const context = inject(splitterContextKey)
+const context = inject(splitterContextKey)!
 if (!context) throw new Error('XfSplitterPanel 必须放在 XfSplitter 内使用')
 
 const collapsed = ref(false)

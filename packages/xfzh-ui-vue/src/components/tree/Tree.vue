@@ -1,9 +1,8 @@
 <script setup lang="ts">
-import { computed, provide, ref, watch } from 'vue'
+import { provide, ref, watch } from 'vue'
 import { useNamespace } from '../../composables/useNamespace'
 import XfTreeNode from './TreeNode.vue'
 import {
-  collectChildKeys,
   TREE_KEY,
   type XfTreeNodeData,
   type XfTreeNodeKey,

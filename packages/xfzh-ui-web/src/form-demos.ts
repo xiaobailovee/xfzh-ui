@@ -93,6 +93,22 @@ import TransferSearch from './examples/transfer/Search.vue'
 import transferSearchSrc from './examples/transfer/Search.vue?raw'
 import MentionsBasic from './examples/mentions/Basic.vue'
 import mentionsBasicSrc from './examples/mentions/Basic.vue?raw'
+import InputTagBasic from './examples/input-tag/Basic.vue'
+import inputTagBasicSrc from './examples/input-tag/Basic.vue?raw'
+import InputTagMax from './examples/input-tag/Max.vue'
+import inputTagMaxSrc from './examples/input-tag/Max.vue?raw'
+import InputTagDelimiter from './examples/input-tag/Delimiter.vue'
+import inputTagDelimiterSrc from './examples/input-tag/Delimiter.vue?raw'
+import InputTagCollapse from './examples/input-tag/Collapse.vue'
+import inputTagCollapseSrc from './examples/input-tag/Collapse.vue?raw'
+import OtpBasic from './examples/otp-input/Basic.vue'
+import otpBasicSrc from './examples/otp-input/Basic.vue?raw'
+import OtpLength from './examples/otp-input/Length.vue'
+import otpLengthSrc from './examples/otp-input/Length.vue?raw'
+import OtpMask from './examples/otp-input/Mask.vue'
+import otpMaskSrc from './examples/otp-input/Mask.vue?raw'
+import OtpSize from './examples/otp-input/Size.vue'
+import otpSizeSrc from './examples/otp-input/Size.vue?raw'
 
 export const formDemos: Record<string, DemoEntry[]> = {
   form: [
@@ -113,6 +129,18 @@ export const formDemos: Record<string, DemoEntry[]> = {
     { title: '清空、密码与字数', component: InputFeature, source: inputFeatureSrc },
     { title: '前后缀', component: InputAddon, source: inputAddonSrc },
     { title: '尺寸与状态', component: InputSize, source: inputSizeSrc },
+  ],
+  'input-tag': [
+    { title: '基础用法', component: InputTagBasic, source: inputTagBasicSrc },
+    { title: '数量上限', component: InputTagMax, source: inputTagMaxSrc },
+    { title: '分隔符', component: InputTagDelimiter, source: inputTagDelimiterSrc },
+    { title: '折叠多余标签', component: InputTagCollapse, source: inputTagCollapseSrc },
+  ],
+  'otp-input': [
+    { title: '基础用法', component: OtpBasic, source: otpBasicSrc },
+    { title: '位数', component: OtpLength, source: otpLengthSrc },
+    { title: '掩码', component: OtpMask, source: otpMaskSrc },
+    { title: '不同尺寸', component: OtpSize, source: otpSizeSrc },
   ],
   textarea: [
     { title: '基础用法', component: TextareaBasic, source: textareaBasicSrc },

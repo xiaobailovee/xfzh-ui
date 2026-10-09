@@ -2,6 +2,18 @@
   <article class="doc-prose doc-changelog">
     <h1>更新日志</h1>
     <xf-timeline>
+      <xf-timeline-item time="2026-10-03" hollow>
+        <template #title>
+          <span class="doc-changelog__ver" data-doc-toc data-toc-title="0.4.1">0.4.1</span>
+          <span class="doc-changelog__kind">日常更新</span>
+        </template>
+        <ul>
+          <li>新增二维码组件</li>
+          <li>新增验证码组件</li>
+          <li>新增标签输入组件</li>
+          <li>新增命令式确认</li>
+        </ul>
+      </xf-timeline-item>
       <xf-timeline-item time="2026-10-03">
         <template #title>
           <span class="doc-changelog__ver" data-doc-toc data-toc-title="0.4.0">0.4.0</span>

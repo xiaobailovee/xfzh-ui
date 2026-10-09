@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, defineComponent, provide, reactive, useSlots, type PropType, type VNode } from 'vue'
+import { computed, defineComponent, provide, reactive, useSlots, type VNode } from 'vue'
 import { useConfig } from '../../composables/useConfig'
 import { useNamespace } from '../../composables/useNamespace'
 import {
@@ -16,10 +16,10 @@ defineOptions({ name: 'XfDescriptions' })
 const VNodeView = defineComponent({
   name: 'XfDescriptionsVNodeView',
   props: {
-    vnode: { type: [Object, Array] as PropType<unknown>, default: null },
+    vnode: { type: null, default: null },
   },
   setup(props) {
-    return () => props.vnode as VNode | VNode[] | null
+    return () => (props.vnode as VNode | VNode[] | null) ?? null
   },
 })
 

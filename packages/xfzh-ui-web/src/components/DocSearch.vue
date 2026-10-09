@@ -17,6 +17,7 @@ interface Suggestion {
 const extraPages = [
   { path: '/theme/tokens', titleZh: '设计变量', title: 'Token', group: '指南' },
   { path: '/changelog', titleZh: '更新日志', title: 'Changelog', group: '指南' },
+  { path: '/playground', titleZh: 'Playground', title: 'Playground', group: '指南' },
 ]
 
 function splitMatch(text: string, q: string): Seg[] {

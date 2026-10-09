@@ -20,4 +20,6 @@ export const en: XfLocale = {
   timePicker: { placeholder: 'Select time' },
   transfer: { titles: ['List 1', 'List 2'], filterPlaceholder: 'Search' },
   select: { placeholder: 'Please select', empty: 'No match' },
+  qrcode: { expired: 'Expired', loading: 'Loading', scanned: 'Scanned', refresh: 'Refresh' },
+  confirm: { title: 'Confirm', alertTitle: 'Notice' },
 }

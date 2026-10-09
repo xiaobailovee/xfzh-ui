@@ -173,6 +173,22 @@ import NotificationClosable from './examples/notification/Closable.vue'
 import notificationClosableSrc from './examples/notification/Closable.vue?raw'
 import NotificationClick from './examples/notification/Click.vue'
 import notificationClickSrc from './examples/notification/Click.vue?raw'
+import QrcodeBasic from './examples/qrcode/Basic.vue'
+import qrcodeBasicSrc from './examples/qrcode/Basic.vue?raw'
+import QrcodeColor from './examples/qrcode/Color.vue'
+import qrcodeColorSrc from './examples/qrcode/Color.vue?raw'
+import QrcodeDot from './examples/qrcode/Dot.vue'
+import qrcodeDotSrc from './examples/qrcode/Dot.vue?raw'
+import QrcodeIcon from './examples/qrcode/Icon.vue'
+import qrcodeIconSrc from './examples/qrcode/Icon.vue?raw'
+import QrcodeStatus from './examples/qrcode/Status.vue'
+import qrcodeStatusSrc from './examples/qrcode/Status.vue?raw'
+import QrcodeDownload from './examples/qrcode/Download.vue'
+import qrcodeDownloadSrc from './examples/qrcode/Download.vue?raw'
+import ConfirmBasic from './examples/confirm/Basic.vue'
+import confirmBasicSrc from './examples/confirm/Basic.vue?raw'
+import ConfirmTypes from './examples/confirm/Types.vue'
+import confirmTypesSrc from './examples/confirm/Types.vue?raw'
 
 export const displayDemos: Record<string, DemoEntry[]> = {
   avatar: [
@@ -277,6 +293,18 @@ export const displayDemos: Record<string, DemoEntry[]> = {
   tour: [
     { title: '基础用法', component: TourBasic, source: tourBasicSrc },
     { title: '受控步骤', component: TourControlled, source: tourControlledSrc },
+  ],
+  qrcode: [
+    { title: '基础用法', component: QrcodeBasic, source: qrcodeBasicSrc },
+    { title: '颜色', component: QrcodeColor, source: qrcodeColorSrc },
+    { title: '点阵形状', component: QrcodeDot, source: qrcodeDotSrc },
+    { title: '中心图标', component: QrcodeIcon, source: qrcodeIconSrc },
+    { title: '状态', component: QrcodeStatus, source: qrcodeStatusSrc },
+    { title: '下载', component: QrcodeDownload, source: qrcodeDownloadSrc },
+  ],
+  confirm: [
+    { title: '基础用法', component: ConfirmBasic, source: confirmBasicSrc },
+    { title: '不同类型', component: ConfirmTypes, source: confirmTypesSrc },
   ],
   statistic: [
     { title: '基础用法', component: StatisticBasic, source: statisticBasicSrc },

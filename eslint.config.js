@@ -6,7 +6,14 @@ import vueParser from 'vue-eslint-parser'
 
 export default [
   {
-    ignores: ['**/dist/**', '**/node_modules/**', 'coverage/**', '**/.zcode/**'],
+    ignores: [
+      '**/dist/**',
+      '**/node_modules/**',
+      'coverage/**',
+      '**/.zcode/**',
+      '**/playground-vendor/**',
+      '**/*.d.ts',
+    ],
   },
   js.configs.recommended,
   {
@@ -37,7 +44,13 @@ export default [
       'vue/html-self-closing': 'off',
       'vue/singleline-html-element-content-newline': 'off',
       'vue/require-default-prop': 'off',
+      'vue/html-indent': 'off',
+      'vue/first-attribute-linebreak': 'off',
+      'vue/html-closing-bracket-newline': 'off',
+      'vue/no-v-html': 'off',
+      'no-undef': 'off',
       '@typescript-eslint/no-explicit-any': 'off',
+      '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
     },
   },
 ]

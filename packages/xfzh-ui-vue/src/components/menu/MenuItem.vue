@@ -11,7 +11,7 @@ const props = withDefaults(defineProps<XfMenuItemProps>(), {
   danger: false,
 })
 
-const menu = inject(menuContextKey)
+const menu = inject(menuContextKey)!
 if (!menu) throw new Error('XfMenuItem 需要放在 XfMenu 内')
 
 const parent = inject(menuParentKey, null)

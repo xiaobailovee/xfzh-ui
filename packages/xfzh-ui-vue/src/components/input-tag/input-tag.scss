@@ -1,0 +1,27 @@
+@use '../../styles/control' as *;
+
+.xf-input-tag {
+  @include xf-shell;
+  @include xf-shell-size;
+  flex-wrap: wrap;
+  gap: 6px;
+  width: min(420px, 100%);
+  min-height: var(--xf-control-height-md);
+  height: auto;
+  padding: 4px 8px;
+
+  &--sm {
+    min-height: var(--xf-control-height-sm);
+  }
+
+  &--lg {
+    min-height: var(--xf-control-height-lg);
+  }
+
+  &__input {
+    @include xf-field;
+    flex: 1 1 80px;
+    min-width: 80px;
+    height: 24px;
+  }
+}

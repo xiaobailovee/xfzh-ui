@@ -7,7 +7,7 @@ defineOptions({ name: 'XfCollapse' })
 
 const props = withDefaults(
   defineProps<{
-    modelValue?: XfCollapseName[]
+    modelValue?: XfCollapseName | XfCollapseName[]
     accordion?: boolean
   }>(),
   {

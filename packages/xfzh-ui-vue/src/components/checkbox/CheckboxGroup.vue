@@ -20,7 +20,7 @@ const emit = defineEmits<{
 }>()
 
 const ns = useNamespace('checkbox-group')
-const { disabled, size, notify } = useFormControl(props)
+const { disabled, notify } = useFormControl(props)
 
 function has(value: XfOptionValue) {
   return props.modelValue.includes(value)

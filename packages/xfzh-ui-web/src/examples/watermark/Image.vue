@@ -9,7 +9,7 @@ const image =
 </script>
 
 <template>
-  <xf-watermark :image="image" :width="72" :height="28" :gap="[120, 88]">
+  <xf-watermark :image="image" :width="72" :height="28" :gap="[80, 56]">
     <div class="doc-watermark-stage">
       <p>也可以用图片作为水印单元，适合放标识或签名。</p>
     </div>

@@ -10,7 +10,7 @@ const props = withDefaults(defineProps<XfStepProps>(), {
   disabled: false,
 })
 
-const steps = inject(stepsContextKey)
+const steps = inject(stepsContextKey)!
 if (!steps) throw new Error('XfStep 必须放在 XfSteps 内使用')
 
 const ns = useNamespace('step')
