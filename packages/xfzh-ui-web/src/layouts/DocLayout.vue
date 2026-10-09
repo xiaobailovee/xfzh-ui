@@ -144,7 +144,12 @@ const inGuide = computed(() => route.path.startsWith('/guide') || route.path.sta
             </div>
           </transition>
         </router-view>
-        <footer class="doc-foot">溪浮札痕 UI · 溪蓝主题 · XF</footer>
+        <footer class="doc-foot">
+          <p>溪浮札痕 UI · XF</p>
+          <p>联系方式：<a href="mailto:2876848328@qq.com">2876848328@qq.com</a></p>
+          <p>文档站示例图片来源于网络，如涉及侵权请及时联系删除。</p>
+          <p>线性图标整理自开源图标路径，仅作组件演示使用。</p>
+        </footer>
       </main>
     </div>
     <xf-back-top />

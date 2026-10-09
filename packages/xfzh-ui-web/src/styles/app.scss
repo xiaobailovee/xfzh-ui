@@ -442,8 +442,31 @@ a {
 
 .doc-foot {
   margin-top: 64px;
+  padding-top: 20px;
+  border-top: 1px solid var(--xf-color-border);
   color: var(--xf-color-text-tertiary);
   font-size: 12px;
+  line-height: 1.7;
+
+  p {
+    margin: 0;
+  }
+
+  p + p {
+    margin-top: 4px;
+  }
+
+  a {
+    color: inherit;
+
+    &:hover {
+      color: var(--xf-color-primary);
+    }
+  }
+}
+
+.doc-guide-demo {
+  margin: 16px 0 8px;
 }
 
 .doc-kicker {

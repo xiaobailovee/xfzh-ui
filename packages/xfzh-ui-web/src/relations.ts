@@ -1,7 +1,7 @@
 import { catalog } from './catalog'
 
 export const related: Record<string, string[]> = {
-  'config-provider': ['theme-toggle', 'locale'],
+  'config-provider': ['theme-toggle'],
   'theme-toggle': ['config-provider'],
   space: ['flex', 'button'],
   flex: ['space', 'button'],
@@ -69,7 +69,6 @@ export const related: Record<string, string[]> = {
   result: ['button', 'icon'],
   spin: [],
   tour: ['button', 'overlay'],
-  locale: ['config-provider', 'empty', 'pagination'],
   overlay: ['modal', 'button', 'card'],
   affix: ['button'],
   scrollbar: [],

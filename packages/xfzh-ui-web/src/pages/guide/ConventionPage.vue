@@ -1,23 +1,29 @@
+<script setup lang="ts">
+import LocaleBasic from '../../examples/locale/Basic.vue'
+</script>
+
 <template>
   <article class="doc-prose">
-    <h1>组件约定</h1>
-    <h2>命名</h2>
-    <ul>
-      <li>组件前缀 <code>xf</code>：组件名 <code>Xf*</code>，标签 <code>xf-*</code>，BEM 类名 <code>.xf-block__el--mod</code>。</li>
-      <li>CSS 变量同样使用 <code>--xf-*</code>。</li>
-    </ul>
-    <h2>尺寸</h2>
-    <p>控件尺寸为 <code>sm</code> / <code>md</code> / <code>lg</code> 三档，未传入时跟随 <code>ConfigProvider</code>。</p>
-    <h2>语义色</h2>
-    <ul>
-      <li>主色：<code>--xf-color-primary</code>（溪蓝）</li>
-      <li>成功：<code>--xf-color-success</code>（浮萍）</li>
-      <li>警告：<code>--xf-color-warning</code>（萱草）</li>
-      <li>危险：<code>--xf-color-danger</code>（朱砂），仅用于危险操作，不用作默认按钮</li>
-      <li>信息：<code>--xf-color-info</code>（花青）</li>
-    </ul>
-    <h2>目录</h2>
-    <p>每个组件独立目录：<code>Button.vue</code>、<code>button.ts</code>、<code>button.scss</code>、<code>index.ts</code>。</p>
-    <p>目录中的组件均已实现。语言包通过 <code>ConfigProvider</code> 的 <code>locale</code> 注入，默认中文。</p>
+    <h1>国际化</h1>
+    <p>
+      组件内置中文与英文文案，默认使用中文。通过
+      <code>ConfigProvider</code>
+      的
+      <code>locale</code>
+      切换语言。语言包不是独立组件。
+    </p>
+    <h2>切换语言</h2>
+    <p>
+      <code>locale</code>
+      可传入
+      <code>zhCN</code>、<code>en</code>
+      ，或
+      <code>'zh-CN'</code>、<code>'en'</code>。未设置时使用中文。
+    </p>
+    <div class="doc-guide-demo">
+      <LocaleBasic />
+    </div>
+    <h2>覆盖文案</h2>
+    <p>如需调整个别文案，可在语言包对象上覆盖对应字段后再传入 <code>locale</code>。</p>
   </article>
 </template>

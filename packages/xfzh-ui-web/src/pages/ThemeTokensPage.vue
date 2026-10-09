@@ -9,7 +9,7 @@ const shared = tokens.shared
 <template>
   <article class="doc-prose">
     <h1>设计变量</h1>
-    <p>当前主题：<strong>{{ resolved }}</strong>。切换右上角主题后，色板同步更新。</p>
+    <p>以下为当前主题下的颜色、圆角、间距与断点。切换右上角主题后，色板会同步更新。</p>
 
     <h2>颜色</h2>
     <div class="doc-swatches">

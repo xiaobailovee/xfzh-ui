@@ -28,14 +28,17 @@ export default defineConfig({
   },
   build: {
     lib: {
-      entry: fileURLToPath(new URL('./src/index.ts', import.meta.url)),
+      entry: {
+        index: fileURLToPath(new URL('./src/index.ts', import.meta.url)),
+        resolver: fileURLToPath(new URL('./src/resolver.ts', import.meta.url)),
+      },
       name: 'XfzhUI',
-      fileName: 'index',
       formats: ['es'],
     },
     rollupOptions: {
-      external: ['vue'],
+      external: ['vue', 'qrcode', 'xfzh-icons', 'xfzh-theme'],
       output: {
+        entryFileNames: '[name].js',
         assetFileNames: (asset) => (asset.name?.endsWith('.css') ? 'style.css' : (asset.name ?? 'asset')),
         globals: { vue: 'Vue' },
       },

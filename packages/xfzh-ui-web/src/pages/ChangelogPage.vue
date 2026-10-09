@@ -2,6 +2,28 @@
   <article class="doc-prose doc-changelog">
     <h1>更新日志</h1>
     <xf-timeline>
+      <xf-timeline-item time="2026-10-09">
+        <template #title>
+          <span class="doc-changelog__ver" data-doc-toc data-toc-title="1.0.0">1.0.0</span>
+          <span class="doc-changelog__kind">阶段更新</span>
+        </template>
+        <ul>
+          <li>包版本调整为 1.0.0，组件库发布入口改为 dist</li>
+        </ul>
+      </xf-timeline-item>
+      <xf-timeline-item time="2026-10-09" hollow>
+        <template #title>
+          <span class="doc-changelog__ver" data-doc-toc data-toc-title="0.4.2">0.4.2</span>
+          <span class="doc-changelog__kind">日常更新</span>
+        </template>
+        <ul>
+          <li>新增二维码组件</li>
+          <li>新增验证码输入组件</li>
+          <li>新增标签输入框组件</li>
+          <li>新增命令式确认</li>
+          <li>文档站支持 Playground</li>
+        </ul>
+      </xf-timeline-item>
       <xf-timeline-item time="2026-10-03" hollow>
         <template #title>
           <span class="doc-changelog__ver" data-doc-toc data-toc-title="0.4.1">0.4.1</span>

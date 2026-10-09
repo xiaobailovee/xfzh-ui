@@ -68,8 +68,8 @@ export const catalog: CatalogItem[] = [
 
   item('form', 'Form', '表单', '数据录入', 'done', '对齐、栅格与行内布局，校验规则、动态项、反馈与提交'),
   item('input', 'Input', '输入框', '数据录入', 'done', '单行文本，支持清空、密码、字数与前后缀', 'field'),
-  item('input-tag', 'InputTag', '标签输入', '数据录入', 'done', '回车或分隔符写入多个标签，支持上限、去重、折叠与删除', 'field'),
-  item('otp-input', 'OtpInput', '验证码', '数据录入', 'done', '分格输入一次性验证码，支持粘贴、掩码、长度与完成回调', 'field'),
+  item('input-tag', 'InputTag', '标签输入框', '数据录入', 'done', '回车或分隔符写入多个标签，支持上限、去重、折叠与删除', 'field'),
+  item('otp-input', 'OtpInput', '验证码输入', '数据录入', 'done', '分格输入一次性验证码，支持粘贴、掩码、长度与完成回调', 'field'),
   item('input-number', 'InputNumber', '数字输入', '数据录入', 'done', '按步长增减数字，支持精度与上下限', 'field'),
   item('textarea', 'Textarea', '文本域', '数据录入', 'done', '多行文本，支持自适应高度与字数统计', 'field'),
   item('select', 'Select', '选择器', '数据录入', 'done', '下拉选择单值或多值，支持搜索与清空', 'choice'),
@@ -95,7 +95,7 @@ export const catalog: CatalogItem[] = [
   item('card', 'Card', '卡片', '数据展示', 'done', '承载一块独立内容，含页眉、页脚与投影模式'),
   item('collapse', 'Collapse', '折叠面板', '数据展示', 'done', '展开或收起内容区块，支持手风琴、禁用与自定义标题'),
   item('empty', 'Empty', '空状态', '数据展示', 'done', '无数据时的占位，可自定义图标与补充操作'),
-  item('qrcode', 'Qrcode', '二维码', '数据展示', 'done', '将文本编码为二维码，支持容错、点阵形状、中心图标、过期态与下载'),
+  item('qrcode', 'QRCode', '二维码', '数据展示', 'done', '将文本编码为二维码，支持容错、点阵形状、中心图标、过期态与下载'),
   item('image', 'Image', '图片', '数据展示', 'done', '展示图片，支持适应方式、失败回退、懒加载和预览', 'media'),
   item('list', 'List', '列表', '数据展示', 'done', '纵向信息列表，支持头部底部说明、分隔线、附加内容与三种尺寸'),
   item('tooltip', 'Tooltip', '文字提示', '数据展示', 'done', '悬停或聚焦时的轻量说明', 'float'),
@@ -122,18 +122,16 @@ export const catalog: CatalogItem[] = [
   item('spin', 'Spin', '加载', '反馈', 'done', '区域或全屏的加载指示，包裹内容时半透明遮罩，支持提示文字与三种尺寸'),
   item('tour', 'Tour', '漫游式引导', '反馈', 'done', '分步介绍界面，遮罩挖孔高亮目标元素，卡片跟随定位，步骤可受控'),
 
-  item('locale', 'Locale', '国际化', '其他', 'done', '文案语言包。内置中文与英文，通过 ConfigProvider 的 locale 切换'),
   item('overlay', 'Overlay', '遮罩层', '其他', 'done', '全屏遮罩与居中内容层，可锁滚动、自定义颜色并点击关闭', 'layer'),
 ]
 
 export const guideLinks = [
   { path: '/guide/intro', title: '介绍' },
   { path: '/guide/install', title: '安装' },
-  { path: '/guide/quickstart', title: '快速上手' },
-  { path: '/guide/theme', title: '主题与变量' },
+  { path: '/guide/quickstart', title: '快速开始' },
+  { path: '/guide/theme', title: '定制主题' },
   { path: '/guide/dark', title: '暗色模式' },
-  { path: '/guide/convention', title: '组件约定' },
-  { path: '/playground', title: 'Playground' },
+  { path: '/guide/convention', title: '国际化' },
 ]
 
 export function findComponent(name: string) {

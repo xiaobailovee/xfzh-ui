@@ -1,19 +1,33 @@
 <template>
   <article class="doc-prose">
-    <h1>主题与变量</h1>
+    <h1>定制主题</h1>
     <p>
-      颜色、圆角、间距、阴影均以 CSS 变量定义在 <code>xfzh-theme</code> 中。
-      组件样式只消费变量，不硬编码色值。
+      颜色、圆角、间距、阴影与动效均定义在 <code>xfzh-theme</code> 的 CSS 变量中。
+      组件样式只消费这些变量，不写死色值。
     </p>
-    <h2>主色</h2>
-    <ul>
-      <li>亮色 <code>--xf-color-primary: #2E8BA8</code></li>
-      <li>暗色 <code>--xf-color-primary: #5EBFCF</code></li>
-    </ul>
+    <h2>引入变量</h2>
+    <p>完整引入或按需导入时，需先加载主题变量：</p>
+    <pre><code>import 'xfzh-theme/variables.css'</code></pre>
     <h2>覆盖变量</h2>
+    <p>在全局样式中覆盖对应的 <code>--xf-*</code> 变量即可调整主题。例如：</p>
+    <pre><code>:root {
+  --xf-color-primary: #2e8ba8;
+  --xf-radius-m: 10px;
+}</code></pre>
     <p>
-      在页面中覆盖对应的 <code>--xf-*</code> 变量即可定制主题。完整变量表见
+      暗色模式请覆盖
+      <code>[data-theme='dark']</code>
+      下的同名变量。完整列表见
       <router-link to="/theme/tokens">设计变量</router-link>。
+    </p>
+    <h2>全局配置</h2>
+    <p>
+      组件尺寸、主题模式与语言可通过
+      <code>XfConfigProvider</code>
+      统一设置，详见
+      <router-link to="/guide/dark">暗色模式</router-link>
+      与
+      <router-link to="/components/config-provider">全局配置</router-link>。
     </p>
   </article>
 </template>

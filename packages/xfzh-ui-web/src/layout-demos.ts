@@ -79,9 +79,6 @@ import OverlayBasic from './examples/overlay/Basic.vue'
 import overlayBasicSrc from './examples/overlay/Basic.vue?raw'
 import OverlayColor from './examples/overlay/Color.vue'
 import overlayColorSrc from './examples/overlay/Color.vue?raw'
-import LocaleBasic from './examples/locale/Basic.vue'
-import localeBasicSrc from './examples/locale/Basic.vue?raw'
-
 export const layoutDemos: Record<string, DemoEntry[]> = {
   flex: [
     { title: '基础用法', component: FlexBasic, source: flexBasicSrc },
@@ -138,8 +135,5 @@ export const layoutDemos: Record<string, DemoEntry[]> = {
   overlay: [
     { title: '基础用法', component: OverlayBasic, source: overlayBasicSrc },
     { title: '遮罩颜色', component: OverlayColor, source: overlayColorSrc },
-  ],
-  locale: [
-    { title: '语言切换', component: LocaleBasic, source: localeBasicSrc },
   ],
 }
