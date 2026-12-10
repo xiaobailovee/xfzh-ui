@@ -81,6 +81,26 @@ pnpm version major    # 1.0.0 → 2.0.0  破坏性改动
 git push && git push --tags
 ```
 
+## 废弃上一版
+
+每发一个新版，就给**上一个**版本打废弃标记，让仍在旧版上的用户看到升级提示：
+
+```bash
+npm deprecate "@xfzh/ui@<旧版本>" "<原因，说明为什么要升级>" \
+  --registry=https://registry.npmjs.org/ --otp=<6位码>
+```
+
+例如：
+
+```bash
+npm deprecate "@xfzh/ui@1.0.0" "resolver 注入了不存在的 @xfzh/theme，按需导入会报错，请升级到 1.0.1" \
+  --registry=https://registry.npmjs.org/
+```
+
+- **例外**：新版本只是兼容性 / 性能优化类改动时可以不打。判断标准是「旧版会不会让人踩到坑」。
+- `deprecate` 和 `publish` 一样**需要 2FA**，不带 `--otp` 会报 `EOTP`。
+- 废弃只影响 `npm install` 时的告警与 npm 页面上的标记，不删除任何已发布内容。
+
 ## 常见问题
 
 ### `ERR_PNPM_GIT_UNCLEAN` / 要求工作区干净
