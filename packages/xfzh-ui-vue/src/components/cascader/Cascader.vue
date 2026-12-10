@@ -158,41 +158,43 @@ const classes = computed(() => [
       <xf-icon name="chevron-down" :size="16" :class="ns.e('arrow')" />
     </div>
     <Teleport to="body">
-      <div
-        v-if="popper.visible.value"
-        :ref="(el) => (popper.popperRef.value = el as HTMLElement)"
-        :class="ns.e('panel')"
-        :style="popper.style.value"
-      >
-        <div v-if="filterable && query.trim()" :class="ns.e('suggest')">
-          <button
-            v-for="row in suggestions"
-            :key="row.values.join('/')"
-            type="button"
-            :class="ns.e('option')"
-            :disabled="row.disabled"
-            @click="pickFlat(row)"
-          >
-            {{ row.labels }}
-          </button>
-          <div v-if="!suggestions.length" :class="ns.e('empty')">无匹配结果</div>
-        </div>
-        <div v-else :class="ns.e('columns')">
-          <div v-for="(column, columnIndex) in columns" :key="columnIndex" :class="ns.e('column')">
+      <Transition name="xf-popup">
+        <div
+          v-if="popper.visible.value"
+          :ref="(el) => (popper.popperRef.value = el as HTMLElement)"
+          :class="ns.e('panel')"
+          :style="popper.style.value"
+        >
+          <div v-if="filterable && query.trim()" :class="ns.e('suggest')">
             <button
-              v-for="option in column"
-              :key="option.value"
+              v-for="row in suggestions"
+              :key="row.values.join('/')"
               type="button"
-              :class="[ns.e('option'), ns.is('active', expanded[columnIndex] === option.value || modelValue[columnIndex] === option.value)]"
-              :disabled="option.disabled"
-              @click="choose(option, columnIndex)"
+              :class="ns.e('option')"
+              :disabled="row.disabled"
+              @click="pickFlat(row)"
             >
-              <span>{{ option.label }}</span>
-              <xf-icon v-if="option.children?.length" name="chevron-right" :size="14" />
+              {{ row.labels }}
             </button>
+            <div v-if="!suggestions.length" :class="ns.e('empty')">无匹配结果</div>
+          </div>
+          <div v-else :class="ns.e('columns')">
+            <div v-for="(column, columnIndex) in columns" :key="columnIndex" :class="ns.e('column')">
+              <button
+                v-for="option in column"
+                :key="option.value"
+                type="button"
+                :class="[ns.e('option'), ns.is('active', expanded[columnIndex] === option.value || modelValue[columnIndex] === option.value)]"
+                :disabled="option.disabled"
+                @click="choose(option, columnIndex)"
+              >
+                <span>{{ option.label }}</span>
+                <xf-icon v-if="option.children?.length" name="chevron-right" :size="14" />
+              </button>
+            </div>
           </div>
         </div>
-      </div>
+      </Transition>
     </Teleport>
   </div>
 </template>

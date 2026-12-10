@@ -11,6 +11,7 @@ import type {
   XfTableAlign,
   XfTableColumn,
   XfTableFlatRow,
+  XfTableHeaderCell,
   XfTableKey,
   XfTablePagination,
   XfTableProps,
@@ -227,7 +228,9 @@ const visibleLeaves = computed(() =>
   leafColumns(visibleTree.value).filter((col) => !hiddenKeys.value.has(col.key)),
 )
 
-const headerMatrix = computed(() => headerRows(visibleTree.value))
+// The annotation breaks an inference cycle: read without it, the template's `cell` in
+// `v-for="cell in row"` resolves back through this computed and lands on `any`.
+const headerMatrix = computed<XfTableHeaderCell[][]>(() => headerRows(visibleTree.value))
 
 const settingColumns = computed(() =>
   leafColumns(resolvedColumns.value).filter((col) => col.hideable !== false && !isActionColumn(col) && col.type !== 'expand'),

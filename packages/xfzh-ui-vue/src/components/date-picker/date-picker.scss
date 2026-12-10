@@ -182,7 +182,7 @@
     height: 32px;
     border-radius: var(--xf-radius-s);
 
-    &:hover:not(:disabled):not(.is-selected):not(.is-in-range) {
+    &:hover:not(:disabled, .is-selected, .is-in-range) {
       background: var(--xf-color-bg-muted);
     }
 
@@ -298,7 +298,7 @@
     line-height: var(--xf-time-row);
     text-align: center;
 
-    &:hover:not(:disabled):not(.is-selected) {
+    &:hover:not(:disabled, .is-selected) {
       color: var(--xf-color-text);
     }
 

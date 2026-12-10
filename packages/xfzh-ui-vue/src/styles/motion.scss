@@ -1,0 +1,29 @@
+/*
+ * Shared popup motion, following Ant Design's `slide-up` curve: the panel unfolds from
+ * the corner it hangs off and fades in, instead of appearing at full size in one frame.
+ * Every popper in this library is placed below and to the left of its trigger
+ * (see usePopper → place), so the origin is that corner.
+ *
+ * 200ms is the duration Ant Design uses for this motion; the shared easing is already
+ * an ease-out, which reads as "opens quickly, settles gently".
+ */
+.xf-popup-enter-active,
+.xf-popup-leave-active {
+  transition:
+    opacity var(--xf-duration-normal) var(--xf-easing),
+    transform var(--xf-duration-normal) var(--xf-easing);
+  transform-origin: top left;
+}
+
+.xf-popup-enter-from,
+.xf-popup-leave-to {
+  opacity: 0;
+  transform: scaleY(0.8);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xf-popup-enter-active,
+  .xf-popup-leave-active {
+    transition: none;
+  }
+}

@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import { tokens } from 'xfzh-theme'
-import { useDocTheme } from '../theme'
 
-const { resolved } = useDocTheme()
 const shared = tokens.shared
 </script>
 

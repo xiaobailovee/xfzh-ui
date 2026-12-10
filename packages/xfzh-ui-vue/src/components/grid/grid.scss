@@ -4,7 +4,7 @@
   box-sizing: border-box;
   min-width: 0;
   margin-inline: calc(var(--xf-row-gutter-x, 0px) / -2);
-  row-gap: var(--xf-row-gutter-y, 0px);
+  row-gap: var(--xf-row-gutter-y, 0);
   transition:
     margin-inline var(--xf-duration-normal) var(--xf-easing),
     row-gap var(--xf-duration-normal) var(--xf-easing);

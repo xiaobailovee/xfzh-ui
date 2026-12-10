@@ -60,13 +60,6 @@
     }
   }
 
-  &__card.is-center {
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 360px;
-  }
-
   &__body {
     padding: 16px 16px 0;
   }
@@ -90,7 +83,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding: 14px 16px 14px;
+    padding: 14px 16px;
   }
 
   &__count {

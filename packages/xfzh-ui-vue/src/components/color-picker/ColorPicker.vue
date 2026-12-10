@@ -100,37 +100,39 @@ const swatchStyle = computed(() => ({ backgroundColor: output.value }))
       <span :class="ns.e('text')">{{ output }}</span>
     </button>
     <Teleport to="body">
-      <div
-        v-if="popper.visible.value"
-        :ref="(el) => (popper.popperRef.value = el as HTMLElement)"
-        :class="ns.e('panel')"
-        :style="popper.style.value"
-      >
-        <div :class="ns.e('sv')" :style="{ backgroundColor: hueColor }" @pointerdown="drag($event, 'sv')">
-          <span :class="ns.e('sv-white')" />
-          <span :class="ns.e('sv-black')" />
-          <span :class="ns.e('knob')" :style="{ left: `${hsv.s * 100}%`, top: `${(1 - hsv.v) * 100}%` }" />
+      <Transition name="xf-popup">
+        <div
+          v-if="popper.visible.value"
+          :ref="(el) => (popper.popperRef.value = el as HTMLElement)"
+          :class="ns.e('panel')"
+          :style="popper.style.value"
+        >
+          <div :class="ns.e('sv')" :style="{ backgroundColor: hueColor }" @pointerdown="drag($event, 'sv')">
+            <span :class="ns.e('sv-white')" />
+            <span :class="ns.e('sv-black')" />
+            <span :class="ns.e('knob')" :style="{ left: `${hsv.s * 100}%`, top: `${(1 - hsv.v) * 100}%` }" />
+          </div>
+          <div :class="[ns.e('slider'), ns.e('hue')]" @pointerdown="drag($event, 'hue')">
+            <span :class="ns.e('knob')" :style="{ left: `${(hsv.h / 360) * 100}%` }" />
+          </div>
+          <div v-if="showAlpha" :class="[ns.e('slider'), ns.e('alpha')]" @pointerdown="drag($event, 'alpha')">
+            <span :class="ns.e('alpha-bar')" :style="{ backgroundImage: `linear-gradient(90deg, transparent, ${hueColor})` }" />
+            <span :class="ns.e('knob')" :style="{ left: `${hsv.a * 100}%` }" />
+          </div>
+          <input :class="ns.e('hex')" :value="hex" aria-label="颜色值" @change="hex = ($event.target as HTMLInputElement).value; applyHex()" />
+          <div v-if="presets.length" :class="ns.e('presets')">
+            <button
+              v-for="color in presets"
+              :key="color"
+              type="button"
+              :class="ns.e('preset')"
+              :style="{ backgroundColor: color }"
+              :aria-label="color"
+              @click="applyPreset(color)"
+            />
+          </div>
         </div>
-        <div :class="[ns.e('slider'), ns.e('hue')]" @pointerdown="drag($event, 'hue')">
-          <span :class="ns.e('knob')" :style="{ left: `${(hsv.h / 360) * 100}%` }" />
-        </div>
-        <div v-if="showAlpha" :class="[ns.e('slider'), ns.e('alpha')]" @pointerdown="drag($event, 'alpha')">
-          <span :class="ns.e('alpha-bar')" :style="{ backgroundImage: `linear-gradient(90deg, transparent, ${hueColor})` }" />
-          <span :class="ns.e('knob')" :style="{ left: `${hsv.a * 100}%` }" />
-        </div>
-        <input :class="ns.e('hex')" :value="hex" aria-label="颜色值" @change="hex = ($event.target as HTMLInputElement).value; applyHex()" />
-        <div v-if="presets.length" :class="ns.e('presets')">
-          <button
-            v-for="color in presets"
-            :key="color"
-            type="button"
-            :class="ns.e('preset')"
-            :style="{ backgroundColor: color }"
-            :aria-label="color"
-            @click="applyPreset(color)"
-          />
-        </div>
-      </div>
+      </Transition>
     </Teleport>
   </div>
 </template>

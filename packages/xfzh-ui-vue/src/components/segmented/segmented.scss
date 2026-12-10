@@ -72,7 +72,7 @@
       flex: 1;
     }
 
-    &:hover:not(.is-disabled):not(.is-active) {
+    &:hover:not(.is-disabled, .is-active) {
       color: var(--xf-color-text);
     }
 

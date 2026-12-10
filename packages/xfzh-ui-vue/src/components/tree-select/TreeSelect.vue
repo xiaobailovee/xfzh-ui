@@ -149,35 +149,37 @@ const classes = computed(() => [
       <xf-icon name="chevron-down" :size="16" :class="ns.e('arrow')" />
     </div>
     <Teleport to="body">
-      <div
-        v-if="popper.visible.value"
-        :ref="(el) => (popper.popperRef.value = el as HTMLElement)"
-        :class="ns.e('panel')"
-        :style="popper.style.value"
-      >
-        <template v-if="filterable && queryText.trim()">
-          <button
-            v-for="node in flat"
-            :key="node.value"
-            type="button"
-            :class="[ns.e('node'), ns.is('selected', selectedValues.includes(node.value))]"
-            :disabled="node.disabled"
-            @click="pick(node)"
-          >
-            {{ node.label }}
-          </button>
-          <div v-if="!flat.length" :class="ns.e('empty')">无匹配结果</div>
-        </template>
-        <xf-tree-nodes
-          v-else
-          :nodes="data"
-          :expanded="expanded"
-          :selected="selectedValues"
-          :multiple="multiple"
-          @toggle="toggle"
-          @pick="pick"
-        />
-      </div>
+      <Transition name="xf-popup">
+        <div
+          v-if="popper.visible.value"
+          :ref="(el) => (popper.popperRef.value = el as HTMLElement)"
+          :class="ns.e('panel')"
+          :style="popper.style.value"
+        >
+          <template v-if="filterable && queryText.trim()">
+            <button
+              v-for="node in flat"
+              :key="node.value"
+              type="button"
+              :class="[ns.e('node'), ns.is('selected', selectedValues.includes(node.value))]"
+              :disabled="node.disabled"
+              @click="pick(node)"
+            >
+              {{ node.label }}
+            </button>
+            <div v-if="!flat.length" :class="ns.e('empty')">无匹配结果</div>
+          </template>
+          <xf-tree-nodes
+            v-else
+            :nodes="data"
+            :expanded="expanded"
+            :selected="selectedValues"
+            :multiple="multiple"
+            @toggle="toggle"
+            @pick="pick"
+          />
+        </div>
+      </Transition>
     </Teleport>
   </div>
 </template>

@@ -104,7 +104,7 @@
     margin-top: 4px;
   }
 
-  &:hover:not(:disabled):not(.is-disabled) {
+  &:hover:not(:disabled, .is-disabled) {
     background: var(--xf-color-bg-muted);
   }
 

@@ -16,6 +16,7 @@
   }
 
   &__inner { @include xf-field; height: 100%; }
+
   &__clear {
     @include xf-reset-button;
     color: var(--xf-color-text-secondary);

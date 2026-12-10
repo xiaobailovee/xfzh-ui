@@ -9,9 +9,9 @@
   --xf-color-text: #2a2e30;
   --xf-color-text-secondary: #565c60;
   --xf-color-text-tertiary: #9ea4a9;
-  --xf-color-text-inverse: #ffffff;
+  --xf-color-text-inverse: #fff;
   --xf-color-bg: #f8f7f4;
-  --xf-color-bg-elevated: #ffffff;
+  --xf-color-bg-elevated: #fff;
   --xf-color-bg-muted: #f1efec;
   --xf-color-bg-inverse: #2a2e30;
   --xf-color-border: #e4e1db;
@@ -67,8 +67,7 @@
   --xf-shadow-s: 0 1px 2px rgb(0 0 0 / 40%);
   --xf-shadow-m: 0 4px 16px rgb(0 0 0 / 45%);
   --xf-shadow-l: 0 16px 48px rgb(0 0 0 / 55%);
-  --xf-layout-sider-dark-bg: #101214;
-  --xf-layout-sider-dark-color: #e8e6e1;
+  color-scheme: dark;
 }
 
 :root {
@@ -132,8 +131,4 @@
 html,
 body {
   color-scheme: light;
-}
-
-[data-theme='dark'] {
-  color-scheme: dark;
 }

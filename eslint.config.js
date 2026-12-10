@@ -53,4 +53,12 @@ export default [
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
     },
   },
+  {
+    // A test file defines several small components on purpose (a form item, a child that
+    // emits, a wrapper); the one-component-per-file rule is about SFCs, not fixtures.
+    files: ['**/*.test.ts', '**/*.spec.ts'],
+    rules: {
+      'vue/one-component-per-file': 'off',
+    },
+  },
 ]

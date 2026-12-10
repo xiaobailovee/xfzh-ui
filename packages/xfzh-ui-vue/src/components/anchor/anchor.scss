@@ -6,8 +6,7 @@
   padding-inline-start: 10px;
 
   &--horizontal {
-    flex-direction: row;
-    flex-wrap: wrap;
+    flex-flow: row wrap;
     gap: 4px 16px;
     padding-inline-start: 0;
     padding-bottom: 8px;

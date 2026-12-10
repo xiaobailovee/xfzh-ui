@@ -219,7 +219,7 @@
     color: var(--xf-calendar-text, var(--xf-color-text));
     border-radius: var(--xf-radius-s);
 
-    &:hover:not(:disabled):not(.is-selected) {
+    &:hover:not(:disabled, .is-selected) {
       background: var(--xf-calendar-hover, var(--xf-color-bg-muted));
     }
   }
@@ -238,7 +238,7 @@
     color: var(--xf-color-text-tertiary);
   }
 
-  &__cell.is-sunday:not(.is-outside):not(.is-selected) {
+  &__cell.is-sunday:not(.is-outside, .is-selected) {
     color: var(--xf-calendar-sunday, var(--xf-calendar-text, var(--xf-color-text)));
   }
 
@@ -318,7 +318,7 @@
     min-height: 72px;
     border-radius: var(--xf-radius-s);
 
-    &:hover:not(:disabled):not(.is-selected) {
+    &:hover:not(:disabled, .is-selected) {
       background: var(--xf-calendar-hover, var(--xf-color-bg-muted));
     }
 

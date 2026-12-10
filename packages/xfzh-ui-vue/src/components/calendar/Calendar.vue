@@ -219,6 +219,17 @@ function togglePicker() {
   yearPage.value = base
 }
 
+/** Everything the header slot gets; one object so the template needs a single v-bind. */
+const headerSlotProps = computed(() => ({
+  year: year.value,
+  month: month.value,
+  mode: innerMode.value,
+  onPrev: goPrev,
+  onNext: goNext,
+  onToday: goToday,
+  onMode: setMode,
+}))
+
 function pickYear(value: number) {
   moveTo(new Date(value, month.value - 1, 1))
   pickerStage.value = 'month'
@@ -259,17 +270,9 @@ function monthCurrent(index: number) {
 
 <template>
   <section :class="[ns.b(), ns.is('card', !fullscreen)]" :style="cssVars()">
-    <slot
-      v-if="slots.header"
-      name="header"
-      :year="year"
-      :month="month"
-      :mode="innerMode"
-      :onPrev="goPrev"
-      :onNext="goNext"
-      :onToday="goToday"
-      :onMode="setMode"
-    />
+    <!-- The header slot receives one object: the callbacks are handlers, not DOM attributes,
+         and a single v-bind keeps both the names (onPrev) and the lint rule clean. -->
+    <slot v-if="slots.header" name="header" v-bind="headerSlotProps" />
     <template v-else>
       <div v-if="pickerOpen" :class="ns.e('mask')" @pointerdown="closePicker" />
       <header ref="headRef" :class="[ns.e('head'), ns.is('open', pickerOpen)]">

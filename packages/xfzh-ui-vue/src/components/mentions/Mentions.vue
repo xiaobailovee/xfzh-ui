@@ -73,8 +73,12 @@ function onInput(event: Event) {
 function pick(option: XfMentionOption) {
   if (!hit.value || option.disabled) return
   const end = caret.value
-  const next = `${props.modelValue.slice(0, hit.value.start)}${hit.value.prefix}${option.value}${props.split}${props.modelValue.slice(end)}`
-  const nextCaret = hit.value.start + hit.value.prefix.length + option.value.length + props.split.length
+  const tail = props.modelValue.slice(end)
+  // Only add the separator when the text behind the caret does not already space the
+  // mention off from what follows — "@张三 请看" must not become "@张三  请看".
+  const joiner = /^\s/.test(tail) ? '' : props.split
+  const next = `${props.modelValue.slice(0, hit.value.start)}${hit.value.prefix}${option.value}${joiner}${tail}`
+  const nextCaret = hit.value.start + hit.value.prefix.length + option.value.length + joiner.length
   emit('update:modelValue', next)
   emit('change', next)
   emit('select', option, hit.value.prefix)
@@ -137,25 +141,27 @@ const classes = computed(() => [
       @blur="notify('blur')"
     />
     <Teleport to="body">
-      <div
-        v-if="popper.visible.value && filtered.length"
-        :ref="(el) => (popper.popperRef.value = el as HTMLElement)"
-        :class="ns.e('panel')"
-        :style="popper.style.value"
-        role="listbox"
-      >
-        <button
-          v-for="(option, index) in filtered"
-          :key="option.value"
-          type="button"
-          :class="[ns.e('option'), ns.is('active', index === active)]"
-          :disabled="option.disabled"
-          @mousedown.prevent
-          @click="pick(option)"
+      <Transition name="xf-popup">
+        <div
+          v-if="popper.visible.value && filtered.length"
+          :ref="(el) => (popper.popperRef.value = el as HTMLElement)"
+          :class="ns.e('panel')"
+          :style="popper.style.value"
+          role="listbox"
         >
-          <slot name="option" :option="option">{{ option.label ?? option.value }}</slot>
-        </button>
-      </div>
+          <button
+            v-for="(option, index) in filtered"
+            :key="option.value"
+            type="button"
+            :class="[ns.e('option'), ns.is('active', index === active)]"
+            :disabled="option.disabled"
+            @mousedown.prevent
+            @click="pick(option)"
+          >
+            <slot name="option" :option="option">{{ option.label ?? option.value }}</slot>
+          </button>
+        </div>
+      </Transition>
     </Teleport>
   </div>
 </template>

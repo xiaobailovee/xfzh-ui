@@ -16,13 +16,17 @@
     "format": "prettier --write ."
   },
   "pnpm": {
-    "onlyBuiltDependencies": ["esbuild", "@parcel/watcher"]
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "@parcel/watcher"
+    ]
   },
   "devDependencies": {
     "@eslint/js": "^9.21.0",
     "eslint": "^9.21.0",
     "eslint-plugin-vue": "^10.0.0",
     "globals": "^16.0.0",
+    "postcss-html": "^2.0.1",
     "prettier": "^3.5.3",
     "stylelint": "^16.16.0",
     "stylelint-config-standard-scss": "^14.0.0",

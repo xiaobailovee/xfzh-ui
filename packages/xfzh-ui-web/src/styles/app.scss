@@ -283,8 +283,48 @@ a {
   }
 }
 
+/*
+ * A collapsing submenu measured by content, not by a hard-coded max-height: the outer
+ * grid animates 0fr → 1fr while the inner box clips the overflow. `visibility` is what
+ * keeps a closed list out of the tab order and the a11y tree; on close it is delayed
+ * until the height has finished shrinking, otherwise the links would vanish instantly.
+ */
 .doc-side__children {
-  padding: 0 0 4px 8px;
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--xf-duration-normal) var(--xf-easing),
+    opacity var(--xf-duration-normal) var(--xf-easing),
+    visibility 0s linear var(--xf-duration-normal);
+}
+
+.doc-side__family.is-open > .doc-side__children {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  opacity: 1;
+  transition:
+    grid-template-rows var(--xf-duration-normal) var(--xf-easing),
+    opacity var(--xf-duration-normal) var(--xf-easing),
+    visibility 0s;
+}
+
+/*
+ * Padding cannot live on the clipped box: padding survives `overflow: hidden`, so a
+ * collapsed list would keep a permanent empty band. Only the left indent stays here
+ * and the bottom breathing room comes from the links' own padding.
+ */
+.doc-side__children-inner {
+  min-height: 0;
+  overflow: hidden;
+  padding: 0 0 0 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doc-side__children {
+    transition: none;
+  }
 }
 
 .doc-side__label {
@@ -1218,7 +1258,7 @@ a {
   max-width: 360px;
 }
 
-@media (max-width: 768px) {
+@media (width <= 768px) {
   .doc-layout-pair {
     grid-template-columns: 1fr;
   }
@@ -1383,13 +1423,13 @@ a {
   }
 }
 
-@media (max-width: 1200px) {
+@media (width <= 1200px) {
   .doc-toc {
     display: none;
   }
 }
 
-@media (max-width: 960px) {
+@media (width <= 960px) {
   .doc-top__menu {
     display: grid;
     place-items: center;

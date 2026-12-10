@@ -181,28 +181,30 @@ const classes = computed(() => [
       <xf-icon name="chevron-down" :size="16" :class="ns.e('arrow')" />
     </div>
     <Teleport to="body">
-      <div
-        v-if="popper.visible.value"
-        :ref="(el) => (popper.popperRef.value = el as HTMLElement)"
-        :class="ns.e('panel')"
-        :style="popper.style.value"
-        role="listbox"
-      >
-        <button
-          v-for="(option, index) in filtered"
-          :key="option.value"
-          type="button"
-          :class="[ns.e('option'), ns.is('selected', isSelected(option)), ns.is('active', index === active), ns.is('disabled', option.disabled)]"
-          :disabled="option.disabled"
-          role="option"
-          :aria-selected="isSelected(option)"
-          @click="pick(option)"
+      <Transition name="xf-popup">
+        <div
+          v-if="popper.visible.value"
+          :ref="(el) => (popper.popperRef.value = el as HTMLElement)"
+          :class="ns.e('panel')"
+          :style="popper.style.value"
+          role="listbox"
         >
-          <slot name="option" :option="option">{{ option.label }}</slot>
-          <xf-icon v-if="isSelected(option)" name="check" :size="14" />
-        </button>
-        <div v-if="!filtered.length" :class="ns.e('empty')">无匹配结果</div>
-      </div>
+          <button
+            v-for="(option, index) in filtered"
+            :key="option.value"
+            type="button"
+            :class="[ns.e('option'), ns.is('selected', isSelected(option)), ns.is('active', index === active), ns.is('disabled', option.disabled)]"
+            :disabled="option.disabled"
+            role="option"
+            :aria-selected="isSelected(option)"
+            @click="pick(option)"
+          >
+            <slot name="option" :option="option">{{ option.label }}</slot>
+            <xf-icon v-if="isSelected(option)" name="check" :size="14" />
+          </button>
+          <div v-if="!filtered.length" :class="ns.e('empty')">无匹配结果</div>
+        </div>
+      </Transition>
     </Teleport>
   </div>
 </template>

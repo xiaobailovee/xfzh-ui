@@ -123,8 +123,7 @@
   }
 
   &.is-overlay.is-end {
-    inset-inline-start: auto;
-    inset-inline-end: 0;
+    inset-inline: auto 0;
   }
 
   &.is-zero {
@@ -208,8 +207,7 @@
   }
 
   &.is-end &__zero-trigger {
-    inset-inline-end: auto;
-    inset-inline-start: 0;
+    inset-inline: 0 auto;
     border-radius: var(--xf-radius-s) 0 0 var(--xf-radius-s);
     transform: translateX(-100%);
   }

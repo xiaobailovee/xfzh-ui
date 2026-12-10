@@ -106,25 +106,27 @@ const classes = computed(() => [
       </button>
     </div>
     <Teleport to="body">
-      <div
-        v-if="popper.visible.value && filtered.length"
-        :ref="(el) => (popper.popperRef.value = el as HTMLElement)"
-        :class="ns.e('panel')"
-        :style="popper.style.value"
-        role="listbox"
-      >
-        <button
-          v-for="(option, index) in filtered"
-          :key="option.value"
-          type="button"
-          :class="[ns.e('option'), ns.is('active', index === active)]"
-          :disabled="option.disabled"
-          @mousedown.prevent
-          @click="pick(option)"
+      <Transition name="xf-popup">
+        <div
+          v-if="popper.visible.value && filtered.length"
+          :ref="(el) => (popper.popperRef.value = el as HTMLElement)"
+          :class="ns.e('panel')"
+          :style="popper.style.value"
+          role="listbox"
         >
-          <slot name="option" :option="option">{{ option.label }}</slot>
-        </button>
-      </div>
+          <button
+            v-for="(option, index) in filtered"
+            :key="option.value"
+            type="button"
+            :class="[ns.e('option'), ns.is('active', index === active)]"
+            :disabled="option.disabled"
+            @mousedown.prevent
+            @click="pick(option)"
+          >
+            <slot name="option" :option="option">{{ option.label }}</slot>
+          </button>
+        </div>
+      </Transition>
     </Teleport>
   </div>
 </template>

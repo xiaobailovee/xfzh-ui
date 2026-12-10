@@ -225,7 +225,6 @@ watch(
         :disabled="disabled"
         :readonly="readonly || !editable"
         @focus="openPanel"
-        @keydown.enter.prevent="applyText"
       />
       <span v-if="range" :class="ns.e('separator')">{{ rangeSeparator }}</span>
       <input
@@ -236,7 +235,6 @@ watch(
         :disabled="disabled"
         :readonly="readonly || !editable"
         @focus="openPanel"
-        @keydown.enter.prevent="applyText"
       />
       <button v-if="showClear" type="button" :class="ns.e('clear')" aria-label="清空" @click="clear">
         <xf-icon name="close" :size="14" />

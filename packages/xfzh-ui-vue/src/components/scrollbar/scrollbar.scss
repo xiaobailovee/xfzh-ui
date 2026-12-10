@@ -19,8 +19,8 @@
   }
 
   &--dark {
-    --xf-scrollbar-thumb: color-mix(in srgb, #ffffff 38%, transparent);
-    --xf-scrollbar-thumb-hover: color-mix(in srgb, #ffffff 58%, transparent);
+    --xf-scrollbar-thumb: color-mix(in srgb, #fff 38%, transparent);
+    --xf-scrollbar-thumb-hover: color-mix(in srgb, #fff 58%, transparent);
   }
 
   &__wrap {

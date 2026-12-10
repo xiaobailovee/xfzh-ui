@@ -48,7 +48,7 @@
     color: var(--xf-color-text);
     box-shadow: var(--xf-shadow-l);
     outline: none;
-    transform: translate(var(--xf-modal-x, 0px), var(--xf-modal-y, 0px));
+    transform: translate(var(--xf-modal-x, 0), var(--xf-modal-y, 0));
   }
 
   &--sm &__panel {
@@ -251,11 +251,11 @@
   opacity: 0;
 
   .xf-modal__panel {
-    transform: translate(var(--xf-modal-x, 0px), calc(var(--xf-modal-y, 0px) + 8px)) scale(0.98);
+    transform: translate(var(--xf-modal-x, 0), calc(var(--xf-modal-y, 0px) + 8px)) scale(0.98);
   }
 
   &.is-top .xf-modal__panel {
-    transform: translate(var(--xf-modal-x, 0px), calc(var(--xf-modal-y, 0px) - 8px)) scale(0.98);
+    transform: translate(var(--xf-modal-x, 0), calc(var(--xf-modal-y, 0px) - 8px)) scale(0.98);
   }
 }
 

@@ -60,7 +60,7 @@
     position: relative;
     display: flex;
     align-items: stretch;
-    gap: var(--xf-tabs-gutter, 0px);
+    gap: var(--xf-tabs-gutter, 0);
     min-width: max-content;
   }
 
@@ -99,7 +99,7 @@
       color var(--xf-duration-fast) var(--xf-easing),
       background-color var(--xf-duration-fast) var(--xf-easing);
 
-    &:hover:not(.is-disabled):not(.is-active) {
+    &:hover:not(.is-disabled, .is-active) {
       color: var(--xf-color-text);
     }
 
@@ -309,7 +309,7 @@
       color var(--xf-duration-fast) var(--xf-easing),
       background-color var(--xf-duration-fast) var(--xf-easing);
 
-    &:hover:not(.is-disabled):not(:disabled) {
+    &:hover:not(.is-disabled, :disabled) {
       color: var(--xf-color-primary);
       background: var(--xf-color-primary-soft);
     }

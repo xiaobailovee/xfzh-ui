@@ -185,8 +185,7 @@
 
   &__scroller {
     position: relative;
-    overflow-x: auto;
-    overflow-y: visible;
+    overflow: auto visible;
     border-radius: 0 0 var(--xf-radius-m) var(--xf-radius-m);
   }
 
@@ -290,11 +289,11 @@
 
       &:first-child {
         margin-bottom: 2px;
-        border-bottom: 5px solid currentColor;
+        border-bottom: 5px solid currentcolor;
       }
 
       &:last-child {
-        border-top: 5px solid currentColor;
+        border-top: 5px solid currentcolor;
       }
 
       &.is-on {
@@ -351,7 +350,7 @@
     }
   }
 
-  &.is-stripe .xf-table__body tr:nth-child(even):not(.is-selected):not(.is-current) .xf-table__cell {
+  &.is-stripe .xf-table__body tr:nth-child(even):not(.is-selected, .is-current) .xf-table__cell {
     background: var(--xf-color-bg);
   }
 

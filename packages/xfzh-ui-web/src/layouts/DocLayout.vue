@@ -95,7 +95,12 @@ const inGuide = computed(() => route.path.startsWith('/guide') || route.path.sta
 
         <template v-for="group in grouped" :key="group.group">
           <p class="doc-side__label">{{ group.group }}</p>
-          <div v-for="family in group.families" :key="family.key" class="doc-side__family">
+          <div
+            v-for="family in group.families"
+            :key="family.key"
+            class="doc-side__family"
+            :class="{ 'is-open': isFamilyOpen(group.group, family.key) }"
+          >
             <button
               type="button"
               class="doc-side__fold"
@@ -107,18 +112,25 @@ const inGuide = computed(() => route.path.startsWith('/guide') || route.path.sta
               <span>{{ family.title }}</span>
               <small>{{ family.items.length }}</small>
             </button>
-            <div v-show="isFamilyOpen(group.group, family.key)" class="doc-side__children">
-              <router-link
-                v-for="item in family.items"
-                :key="item.name"
-                :to="`/components/${item.name}`"
-                class="doc-side__link is-child"
-                :class="{ 'is-active': currentName === item.name }"
-                @click="open = false"
-              >
-                <span>{{ item.titleZh }}</span>
-                <small>{{ item.title }}</small>
-              </router-link>
+            <!--
+              Stays mounted so the height can animate: the outer grid goes 0fr → 1fr and
+              the inner box clips. v-show cannot animate, and v-if would remount every
+              link on each toggle.
+            -->
+            <div class="doc-side__children">
+              <div class="doc-side__children-inner">
+                <router-link
+                  v-for="item in family.items"
+                  :key="item.name"
+                  :to="`/components/${item.name}`"
+                  class="doc-side__link is-child"
+                  :class="{ 'is-active': currentName === item.name }"
+                  @click="open = false"
+                >
+                  <span>{{ item.titleZh }}</span>
+                  <small>{{ item.title }}</small>
+                </router-link>
+              </div>
             </div>
           </div>
           <router-link

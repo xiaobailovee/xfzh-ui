@@ -23,6 +23,20 @@
   &__content {
     flex: 1;
     min-width: 0;
+
+    .xf-input,
+    .xf-textarea,
+    .xf-input-number,
+    .xf-select,
+    .xf-cascader,
+    .xf-tree-select,
+    .xf-auto-complete,
+    .xf-mentions,
+    .xf-date-picker,
+    .xf-time-picker,
+    .xf-color-picker {
+      width: 100%;
+    }
   }
 
   &__main {
@@ -209,18 +223,3 @@
   }
 }
 
-.xf-form__content {
-  .xf-input,
-  .xf-textarea,
-  .xf-input-number,
-  .xf-select,
-  .xf-cascader,
-  .xf-tree-select,
-  .xf-auto-complete,
-  .xf-mentions,
-  .xf-date-picker,
-  .xf-time-picker,
-  .xf-color-picker {
-    width: 100%;
-  }
-}

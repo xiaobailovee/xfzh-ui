@@ -5,12 +5,18 @@ import type { XfMessageItem, XfMessageOptions, XfMessageType } from './message'
 const state = reactive({ list: [] as XfMessageItem[] })
 const timers = new Map<number, number>()
 let seed = 0
-let mounted = false
+let host: HTMLElement | null = null
 
+/**
+ * The host element is created once and reused. It is checked against the document on
+ * every call, not just the first: a hot reload, or a page that replaces body content,
+ * can detach it, and a stale `mounted` flag would then swallow every later message.
+ */
 function mountHost() {
-  if (mounted || typeof document === 'undefined') return
-  const el = document.createElement('div')
-  document.body.appendChild(el)
+  if (typeof document === 'undefined') return
+  if (host && host.isConnected) return
+  host = document.createElement('div')
+  document.body.appendChild(host)
   createApp({
     setup() {
       return () =>
@@ -19,8 +25,7 @@ function mountHost() {
           onClose: close,
         })
     },
-  }).mount(el)
-  mounted = true
+  }).mount(host)
 }
 
 function clearTimer(id: number) {
