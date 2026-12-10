@@ -5,7 +5,6 @@ const full = highlightCode(
   [
     "import { createApp } from 'vue'",
     "import XfzhUI from '@xfzh/ui'",
-    "import '@xfzh/theme/variables.css'",
     "import '@xfzh/ui/style.css'",
     '',
     "createApp(App).use(XfzhUI).mount('#app')",
@@ -51,7 +50,6 @@ const usage = highlightCode(
 const manual = highlightCode(
   [
     "import { XfButton, message } from '@xfzh/ui'",
-    "import '@xfzh/theme/variables.css'",
     "import '@xfzh/ui/style.css'",
     '',
     "message.success('这是一条成功消息')",
@@ -65,7 +63,7 @@ const manual = highlightCode(
     <p>完成安装后，可按完整引入、按需自动导入或手动按需引入三种方式使用。</p>
 
     <h2>完整引入</h2>
-    <p>在入口文件中注册组件库，并引入主题变量与组件样式：</p>
+    <p>在入口文件中注册组件库并引入一次样式文件（主题变量已包含在内）：</p>
     <pre><code v-html="full" /></pre>
     <p>注册后即可在模板中使用全部组件，例如 <code>&lt;xf-button type="primary"&gt;主要按钮&lt;/xf-button&gt;</code>。</p>
 
@@ -84,7 +82,7 @@ const manual = highlightCode(
     <pre><code v-html="plugin" /></pre>
     <pre><code v-html="usage" /></pre>
     <p>
-      默认会同时注入主题变量与组件样式。若只自动导入组件、样式自行控制，请传入
+      默认会同时注入组件样式与主题变量（两者在同一个文件里）。若只自动导入组件、样式自行控制，请传入
       <code>XfzhVueResolver({ importStyle: false })</code>。
     </p>
 

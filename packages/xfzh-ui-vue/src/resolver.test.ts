@@ -8,11 +8,7 @@ describe('XfzhVueResolver', () => {
       name: 'XfButton',
       from: '@xfzh/ui/components/button',
     })
-    expect(resolved?.sideEffects).toEqual([
-      '@xfzh/theme/variables.css',
-      '@xfzh/theme/scrollbar.css',
-      '@xfzh/ui/style.css',
-    ])
+    expect(resolved?.sideEffects).toEqual(['@xfzh/ui/style.css'])
   })
 
   it('resolves table, pagination and typography names', () => {

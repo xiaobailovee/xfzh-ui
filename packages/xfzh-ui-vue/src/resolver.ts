@@ -130,7 +130,10 @@ const APIS: Record<string, { dir: string; name: string; as?: string }> = {
 
 function sideEffectsOf(importStyle: boolean): string[] | undefined {
   if (!importStyle) return undefined
-  return ['@xfzh/theme/variables.css', '@xfzh/theme/scrollbar.css', '@xfzh/ui/style.css']
+  // Theme variables and scrollbar styles are inlined into style.css, so a single
+  // import covers everything. Listing @xfzh/theme here would break consumers: that
+  // package is neither published nor installed alongside @xfzh/ui.
+  return ['@xfzh/ui/style.css']
 }
 
 export function XfzhVueResolver(options: XfzhVueResolverOptions = {}) {

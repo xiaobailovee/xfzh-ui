@@ -7,6 +7,8 @@ import { XfButton } from '@xfzh/ui'
 </template>
 `
 
+// Older demos carried separate theme imports. They are stripped so the Playground shows
+// only the code a user needs, which since 1.0.0 is a single style import.
 const STYLE_IMPORTS = [
   "import '@xfzh/theme/variables.css'",
   "import '@xfzh/theme/scrollbar.css'",
