@@ -30,6 +30,8 @@ function localImports() {
   return {
     imports: {
       'xfzh-ui-vue': '/playground-vendor/xfzh-ui-vue.js',
+      // The built library imports this by bare specifier, so the preview needs it mapped.
+      'xfzh-icons': '/playground-vendor/xfzh-icons.js',
       'xfzh-theme/variables.css': '/playground-vendor/xfzh-theme-variables.css',
       'xfzh-theme/scrollbar.css': '/playground-vendor/xfzh-theme-scrollbar.css',
       'xfzh-ui-vue/style.css': '/playground-vendor/xfzh-ui-vue.css',
