@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfSegmented } from 'xfzh-ui-vue'
+import { XfSegmented } from '@xfzh/ui'
 
 const value = ref('中')
 </script>

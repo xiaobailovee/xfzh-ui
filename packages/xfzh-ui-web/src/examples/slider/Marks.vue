@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfSlider } from 'xfzh-ui-vue'
+import { XfSlider } from '@xfzh/ui'
 
 const value = ref(40)
 const marks = {

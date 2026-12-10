@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfColorPicker, XfSpace } from 'xfzh-ui-vue'
+import { XfColorPicker, XfSpace } from '@xfzh/ui'
 const color = ref('#2e8ba880')
 </script>
 <template>

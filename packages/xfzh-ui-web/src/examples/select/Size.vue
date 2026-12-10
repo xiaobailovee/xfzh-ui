@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfSelect, XfSpace } from 'xfzh-ui-vue'
+import { XfSelect, XfSpace } from '@xfzh/ui'
 const value = ref('a')
 const options = [{ label: '甲', value: 'a' }, { label: '乙', value: 'b' }]
 </script>

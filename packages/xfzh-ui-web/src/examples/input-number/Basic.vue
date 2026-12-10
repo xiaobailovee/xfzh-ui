@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfInputNumber } from 'xfzh-ui-vue'
+import { XfInputNumber } from '@xfzh/ui'
 const value = ref(2)
 </script>
 <template><xf-input-number v-model="value" /></template>

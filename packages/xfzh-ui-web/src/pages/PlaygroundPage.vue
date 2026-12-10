@@ -4,7 +4,7 @@ import { Repl, useStore, useVueImportMap } from '@vue/repl'
 import CodeMirror from '@vue/repl/codemirror-editor'
 import '@vue/repl/style.css'
 import { useRoute, useRouter } from 'vue-router'
-import { XfIcon, XfThemeToggle } from 'xfzh-ui-vue'
+import { XfIcon, XfThemeToggle } from '@xfzh/ui'
 import { useDocTheme } from '../theme'
 import { DEFAULT_DEMO, decodePlaygroundSource, withPlaygroundStyles } from '../playground'
 
@@ -26,15 +26,18 @@ const backTo = computed(() => {
   return from.startsWith('/components/') ? from : '/components/button'
 })
 
+// The import-map keys are the published package names; the values are plain files in
+// public/playground-vendor. A scoped name cannot be used as a file name there (`@` and
+// `/` are not path characters), so the targets stay flat.
 function localImports() {
   return {
     imports: {
-      'xfzh-ui-vue': '/playground-vendor/xfzh-ui-vue.js',
+      '@xfzh/ui': '/playground-vendor/xfzh-ui-vue.js',
       // The built library imports this by bare specifier, so the preview needs it mapped.
-      'xfzh-icons': '/playground-vendor/xfzh-icons.js',
-      'xfzh-theme/variables.css': '/playground-vendor/xfzh-theme-variables.css',
-      'xfzh-theme/scrollbar.css': '/playground-vendor/xfzh-theme-scrollbar.css',
-      'xfzh-ui-vue/style.css': '/playground-vendor/xfzh-ui-vue.css',
+      '@xfzh/icons': '/playground-vendor/xfzh-icons.js',
+      '@xfzh/theme/variables.css': '/playground-vendor/xfzh-theme-variables.css',
+      '@xfzh/theme/scrollbar.css': '/playground-vendor/xfzh-theme-scrollbar.css',
+      '@xfzh/ui/style.css': '/playground-vendor/xfzh-ui-vue.css',
     },
   }
 }
@@ -57,7 +60,7 @@ const previewOptions = {
     '<style>html,body,#app{margin:0;min-height:100%;background:var(--xf-color-bg,#fff);color:var(--xf-color-text,#1c1e20);font:14px/1.6 system-ui,sans-serif}#app{padding:16px}</style>',
   ].join(''),
   customCode: {
-    importCode: "import XfzhUI from 'xfzh-ui-vue'",
+    importCode: "import XfzhUI from '@xfzh/ui'",
     useCode: 'app.use(XfzhUI)',
   },
 }

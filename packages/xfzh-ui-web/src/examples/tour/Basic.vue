@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfButton, XfTour } from 'xfzh-ui-vue'
-import type { XfTourStep } from 'xfzh-ui-vue'
+import { XfButton, XfTour } from '@xfzh/ui'
+import type { XfTourStep } from '@xfzh/ui'
 
 const open = ref(false)
 

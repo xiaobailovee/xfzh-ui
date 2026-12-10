@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfCheckboxGroup, XfSpace } from 'xfzh-ui-vue'
+import { XfCheckboxGroup, XfSpace } from '@xfzh/ui'
 const picked = ref(['read'])
 const options = [
   { label: '阅读', value: 'read' },

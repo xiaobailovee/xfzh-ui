@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { XfCol, XfRow } from 'xfzh-ui-vue'
+import { XfCol, XfRow } from '@xfzh/ui'
 </script>
 
 <template>

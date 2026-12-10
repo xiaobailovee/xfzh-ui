@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfIcon } from 'xfzh-ui-vue'
+import { XfIcon } from '@xfzh/ui'
 
 const presets = [
   { name: '溪蓝', color: 'var(--xf-color-primary)' },

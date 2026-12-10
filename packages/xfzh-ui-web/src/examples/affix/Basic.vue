@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfAffix, XfButton } from 'xfzh-ui-vue'
+import { XfAffix, XfButton } from '@xfzh/ui'
 
 const scroller = ref<HTMLElement | null>(null)
 </script>

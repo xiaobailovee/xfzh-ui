@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { XfAnchor } from 'xfzh-ui-vue'
+import { XfAnchor } from '@xfzh/ui'
 </script>
 
 <template>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { XfDatePicker, XfSpace } from 'xfzh-ui-vue'
+import { XfDatePicker, XfSpace } from '@xfzh/ui'
 </script>
 
 <template>

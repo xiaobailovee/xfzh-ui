@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfRadioGroup } from 'xfzh-ui-vue'
+import { XfRadioGroup } from '@xfzh/ui'
 const value = ref('light')
 const options = [
   { label: '浅色', value: 'light' },

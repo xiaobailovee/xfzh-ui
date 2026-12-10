@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfCheckbox, XfSpace } from 'xfzh-ui-vue'
+import { XfCheckbox, XfSpace } from '@xfzh/ui'
 const agree = ref(true)
 </script>
 <template>

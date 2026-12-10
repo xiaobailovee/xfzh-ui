@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfLink } from 'xfzh-ui-vue'
+import { XfLink } from '@xfzh/ui'
 
 const presets = [
   { name: '溪蓝', color: 'var(--xf-color-primary)' },

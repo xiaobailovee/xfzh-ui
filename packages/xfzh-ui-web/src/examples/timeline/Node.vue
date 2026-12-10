@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { XfTimeline } from 'xfzh-ui-vue'
-import type { XfTimelineItemData } from 'xfzh-ui-vue'
+import { XfTimeline } from '@xfzh/ui'
+import type { XfTimelineItemData } from '@xfzh/ui'
 
 const items: XfTimelineItemData[] = [
   { time: '09-15', title: '主要', content: '默认使用主色实心节点。', type: 'primary' },

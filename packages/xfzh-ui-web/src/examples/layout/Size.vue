@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfContent, XfHeader, XfLayout, XfMenu, XfSider, XfSlider } from 'xfzh-ui-vue'
+import { XfContent, XfHeader, XfLayout, XfMenu, XfSider, XfSlider } from '@xfzh/ui'
 import { layoutNavItems, layoutNavLabels } from './nav'
 
 const headerHeight = ref(56)

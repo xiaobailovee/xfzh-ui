@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfMenu } from 'xfzh-ui-vue'
+import { XfMenu } from '@xfzh/ui'
 import { menuItems } from './items'
 
 const selectedKeys = ref(['home'])

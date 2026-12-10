@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfPagination } from 'xfzh-ui-vue'
+import { XfPagination } from '@xfzh/ui'
 
 const current = ref(1)
 const pageSize = ref(10)

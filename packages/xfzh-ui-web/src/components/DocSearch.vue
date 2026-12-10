@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
-import { XfIcon } from 'xfzh-ui-vue'
+import { XfIcon } from '@xfzh/ui'
 import { catalog, guideLinks } from '../catalog'
 
 type Seg = { text: string; hit: boolean }

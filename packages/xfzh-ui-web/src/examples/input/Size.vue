@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfInput, XfSpace } from 'xfzh-ui-vue'
+import { XfInput, XfSpace } from '@xfzh/ui'
 const value = ref('尺寸')
 </script>
 <template>

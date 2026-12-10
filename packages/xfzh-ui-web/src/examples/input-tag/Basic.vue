@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfInputTag } from 'xfzh-ui-vue'
+import { XfInputTag } from '@xfzh/ui'
 
 const value = ref(['溪蓝', '札痕'])
 </script>

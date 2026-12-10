@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { XfBreadcrumb, XfSpace } from 'xfzh-ui-vue'
+import { XfBreadcrumb, XfSpace } from '@xfzh/ui'
 
 const items = [
   { key: 'home', label: '首页' },

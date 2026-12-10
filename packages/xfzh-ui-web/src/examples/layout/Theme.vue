@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfContent, XfLayout, XfMenu, XfSider } from 'xfzh-ui-vue'
+import { XfContent, XfLayout, XfMenu, XfSider } from '@xfzh/ui'
 import { layoutNavItems, layoutNavLabels } from './nav'
 
 const lightKeys = ref(['home'])

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { XfButton, XfFlex } from 'xfzh-ui-vue'
+import { XfButton, XfFlex } from '@xfzh/ui'
 
 const modes = ['start', 'center', 'end', 'stretch', 'baseline'] as const
 </script>

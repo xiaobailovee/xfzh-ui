@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfTreeSelect } from 'xfzh-ui-vue'
+import { XfTreeSelect } from '@xfzh/ui'
 const value = ref()
 const data = [
   { label: '设计', value: 'design', children: [{ label: '界面', value: 'ui' }, { label: '品牌', value: 'brand' }] },

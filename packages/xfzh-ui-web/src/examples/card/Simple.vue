@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { XfCard } from 'xfzh-ui-vue'
+import { XfCard } from '@xfzh/ui'
 </script>
 
 <template>

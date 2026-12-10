@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfOtpInput } from 'xfzh-ui-vue'
+import { XfOtpInput } from '@xfzh/ui'
 
 const value = ref('246810')
 </script>

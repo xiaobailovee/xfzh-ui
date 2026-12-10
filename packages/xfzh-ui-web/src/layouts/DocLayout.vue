@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import { XfBackTop, XfIcon, XfThemeToggle } from 'xfzh-ui-vue'
+import { XfBackTop, XfIcon, XfThemeToggle } from '@xfzh/ui'
 import { catalogByGroup, findComponent, guideLinks, progress } from '../catalog'
 import { useDocTheme } from '../theme'
 import DocSearch from '../components/DocSearch.vue'

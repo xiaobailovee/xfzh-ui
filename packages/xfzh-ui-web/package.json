@@ -16,9 +16,9 @@
     "@vue/repl": "^4.7.2",
     "vue": "^3.5.13",
     "vue-router": "^4.5.0",
-    "xfzh-icons": "workspace:*",
-    "xfzh-theme": "workspace:*",
-    "xfzh-ui-vue": "workspace:*"
+    "@xfzh/icons": "workspace:*",
+    "@xfzh/theme": "workspace:*",
+    "@xfzh/ui": "workspace:*"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^5.2.3",

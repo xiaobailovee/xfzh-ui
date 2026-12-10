@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfButton, XfQrcode } from 'xfzh-ui-vue'
+import { XfButton, XfQrcode } from '@xfzh/ui'
 
 const qr = ref<{ download: (name?: string) => void } | null>(null)
 </script>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfRadioGroup, XfSpace } from 'xfzh-ui-vue'
+import { XfRadioGroup, XfSpace } from '@xfzh/ui'
 const value = ref('md')
 const options = [
   { label: '小', value: 'sm' },

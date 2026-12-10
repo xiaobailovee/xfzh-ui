@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfButton, XfPopconfirm } from 'xfzh-ui-vue'
+import { XfButton, XfPopconfirm } from '@xfzh/ui'
 
 const result = ref('')
 </script>

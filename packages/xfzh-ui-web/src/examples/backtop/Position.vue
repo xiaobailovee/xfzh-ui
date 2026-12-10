@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfBackTop, XfSlider } from 'xfzh-ui-vue'
+import { XfBackTop, XfSlider } from '@xfzh/ui'
 
 const right = ref(16)
 const bottom = ref(16)

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { reactive, ref } from 'vue'
-import { XfButton, XfForm, XfFormItem, XfIcon, XfInput, XfTextarea, type XfFormRule } from 'xfzh-ui-vue'
+import { XfButton, XfForm, XfFormItem, XfIcon, XfInput, XfTextarea, type XfFormRule } from '@xfzh/ui'
 
 const model = reactive({ nick: '', email: '', note: '' })
 const form = ref()

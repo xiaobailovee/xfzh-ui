@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfButton, XfSwitch, XfTooltip } from 'xfzh-ui-vue'
+import { XfButton, XfSwitch, XfTooltip } from '@xfzh/ui'
 
 const disabled = ref(true)
 </script>

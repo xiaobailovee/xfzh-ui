@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfButton, XfSkeleton, XfCard } from 'xfzh-ui-vue'
+import { XfButton, XfSkeleton, XfCard } from '@xfzh/ui'
 
 const loading = ref(true)
 

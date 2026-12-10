@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { XfSpace, XfTabs } from 'xfzh-ui-vue'
+import { XfSpace, XfTabs } from '@xfzh/ui'
 
 const items = [
   { name: 'a', label: '札记', content: '线型标签，底部指示条跟随当前项。' },

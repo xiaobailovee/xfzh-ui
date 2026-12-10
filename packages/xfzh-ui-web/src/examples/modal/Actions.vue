@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfButton, XfModal } from 'xfzh-ui-vue'
-import type { XfModalAction } from 'xfzh-ui-vue'
+import { XfButton, XfModal } from '@xfzh/ui'
+import type { XfModalAction } from '@xfzh/ui'
 
 const open = ref(false)
 

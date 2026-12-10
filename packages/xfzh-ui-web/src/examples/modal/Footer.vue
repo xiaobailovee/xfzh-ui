@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfButton, XfModal, XfSpace } from 'xfzh-ui-vue'
-import type { XfModalFooterAlign } from 'xfzh-ui-vue'
+import { XfButton, XfModal, XfSpace } from '@xfzh/ui'
+import type { XfModalFooterAlign } from '@xfzh/ui'
 
 const open = ref(false)
 const align = ref<XfModalFooterAlign>('end')

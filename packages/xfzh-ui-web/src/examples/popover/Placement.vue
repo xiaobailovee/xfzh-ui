@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { XfButton, XfPopover, XfSpace } from 'xfzh-ui-vue'
+import { XfButton, XfPopover, XfSpace } from '@xfzh/ui'
 
 const placements = ['top', 'bottom', 'left', 'right'] as const
 </script>

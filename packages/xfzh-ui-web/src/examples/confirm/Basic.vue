@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { confirm, message, XfButton, XfSpace } from 'xfzh-ui-vue'
+import { confirm, message, XfButton, XfSpace } from '@xfzh/ui'
 
 async function onDelete() {
   const ok = await confirm.danger('删除后无法恢复，确认继续？', '删除文件')

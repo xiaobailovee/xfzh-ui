@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { XfWatermark } from 'xfzh-ui-vue'
+import { XfWatermark } from '@xfzh/ui'
 </script>
 
 <template>

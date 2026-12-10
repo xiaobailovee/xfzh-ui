@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { tokens } from 'xfzh-theme'
+import { tokens } from '@xfzh/theme'
 
 const shared = tokens.shared
 </script>

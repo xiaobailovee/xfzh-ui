@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { XfThemeToggle } from 'xfzh-ui-vue'
+import { XfThemeToggle } from '@xfzh/ui'
 </script>
 
 <template>

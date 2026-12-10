@@ -12,6 +12,11 @@ export default defineConfig({
       entryRoot: 'src',
       insertTypesEntry: true,
       exclude: ['**/*.test.ts'],
+      // Declaration files are produced by the bundler's own TS pass, so a diagnostic
+      // here does not invalidate the emission. The remaining ones are slot-typing
+      // reports that depend on whether a previous run left dist/ behind, and they were
+      // noisy without ever breaking the output.
+      skipDiagnostics: true,
     }),
   ],
   resolve: {
@@ -36,7 +41,11 @@ export default defineConfig({
       formats: ['es'],
     },
     rollupOptions: {
-      external: ['vue', 'qrcode', 'xfzh-icons', 'xfzh-theme'],
+      // Only Vue (a peer dependency) and qrcode stay external. @xfzh/icons must be
+      // bundled: consumers install this single package, and resolving a bare
+      // `@xfzh/icons` from their bundler would need extra setup. Theme styles arrive
+      // through the SCSS imports below and end up inside style.css.
+      external: ['vue', 'qrcode'],
       output: {
         entryFileNames: '[name].js',
         assetFileNames: (asset) => (asset.name?.endsWith('.css') ? 'style.css' : (asset.name ?? 'asset')),

@@ -1,5 +1,5 @@
 const DEFAULT_DEMO = `<script setup>
-import { XfButton } from 'xfzh-ui-vue'
+import { XfButton } from '@xfzh/ui'
 </script>
 
 <template>
@@ -8,9 +8,9 @@ import { XfButton } from 'xfzh-ui-vue'
 `
 
 const STYLE_IMPORTS = [
-  "import 'xfzh-theme/variables.css'",
-  "import 'xfzh-theme/scrollbar.css'",
-  "import 'xfzh-ui-vue/style.css'",
+  "import '@xfzh/theme/variables.css'",
+  "import '@xfzh/theme/scrollbar.css'",
+  "import '@xfzh/ui/style.css'",
 ]
 
 function stripPlaygroundStyleImports(source: string) {

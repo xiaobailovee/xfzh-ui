@@ -6,7 +6,7 @@ import {
   type XfTableColumn,
   type XfTableRow,
   type XfThemeTransition,
-} from 'xfzh-ui-vue'
+} from '@xfzh/ui'
 
 const columns: XfTableColumn[] = [
   { key: 'label', title: '效果名字', width: 128, align: 'left', headerAlign: 'left' },

@@ -14,7 +14,7 @@ import {
   type XfTableColumn,
   type XfTableKey,
   type XfTableRow,
-} from 'xfzh-ui-vue'
+} from '@xfzh/ui'
 
 const formOpen = ref(false)
 const tableOpen = ref(false)

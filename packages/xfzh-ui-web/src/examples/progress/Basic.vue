@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfButton, XfProgress, XfSpace } from 'xfzh-ui-vue'
+import { XfButton, XfProgress, XfSpace } from '@xfzh/ui'
 
 const percent = ref(60)
 

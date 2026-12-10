@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { XfCarousel, XfCarouselItem } from 'xfzh-ui-vue'
-import type { XfCarouselEffect } from 'xfzh-ui-vue'
+import { XfCarousel, XfCarouselItem } from '@xfzh/ui'
+import type { XfCarouselEffect } from '@xfzh/ui'
 
 const effects: Array<{ value: XfCarouselEffect; label: string }> = [
   { value: 'slide', label: '滑动' },

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { getIcon } from 'xfzh-icons'
+import { getIcon } from '@xfzh/icons'
 import { useNamespace } from '../../composables/useNamespace'
 
 defineOptions({ name: 'XfIcon' })

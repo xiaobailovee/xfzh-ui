@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { XfCheckbox, XfCheckboxGroup } from 'xfzh-ui-vue'
+import { XfCheckbox, XfCheckboxGroup } from '@xfzh/ui'
 const options = [
   { label: '标题', value: 'title' },
   { label: '正文', value: 'body' },

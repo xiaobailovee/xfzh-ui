@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { XfList, XfListItem } from 'xfzh-ui-vue'
+import { XfList, XfListItem } from '@xfzh/ui'
 
 const activities = ['整理札记', '校对引文', '补充配图']
 </script>

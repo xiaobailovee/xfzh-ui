@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { XfPagination, XfSpace } from 'xfzh-ui-vue'
+import { XfPagination, XfSpace } from '@xfzh/ui'
 </script>
 
 <template>

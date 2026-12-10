@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { XfTable, type XfTableColumn, type XfTableRow } from 'xfzh-ui-vue'
+import { XfTable, type XfTableColumn, type XfTableRow } from '@xfzh/ui'
 
 const columns: XfTableColumn[] = [
   { key: 'name', title: '名称', align: 'left', headerAlign: 'left' },

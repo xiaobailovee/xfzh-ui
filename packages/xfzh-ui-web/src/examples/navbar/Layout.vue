@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfContent, XfHeader, XfLayout, XfMenu, XfNavbar, XfSider } from 'xfzh-ui-vue'
-import type { XfMenuItemData } from 'xfzh-ui-vue'
+import { XfContent, XfHeader, XfLayout, XfMenu, XfNavbar, XfSider } from '@xfzh/ui'
+import type { XfMenuItemData } from '@xfzh/ui'
 
 const siderItems: XfMenuItemData[] = [
   { key: 'home', label: '首页', icon: 'home' },

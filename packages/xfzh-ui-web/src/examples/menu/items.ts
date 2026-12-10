@@ -1,4 +1,4 @@
-import type { XfMenuItemData } from 'xfzh-ui-vue'
+import type { XfMenuItemData } from '@xfzh/ui'
 
 export const menuItems: XfMenuItemData[] = [
   { key: 'home', label: '首页', icon: 'home' },

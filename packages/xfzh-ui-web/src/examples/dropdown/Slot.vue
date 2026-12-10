@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { XfButton, XfDropdown, XfDropdownItem, XfDropdownMenu, message } from 'xfzh-ui-vue'
+import { XfButton, XfDropdown, XfDropdownItem, XfDropdownMenu, message } from '@xfzh/ui'
 </script>
 
 <template>

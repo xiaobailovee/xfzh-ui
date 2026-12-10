@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfButton, XfSlider, message } from 'xfzh-ui-vue'
+import { XfButton, XfSlider, message } from '@xfzh/ui'
 
 const duration = ref(3000)
 </script>

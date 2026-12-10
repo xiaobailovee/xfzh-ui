@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { XfContent, XfHeader, XfLayout } from 'xfzh-ui-vue'
+import { XfContent, XfHeader, XfLayout } from '@xfzh/ui'
 </script>
 
 <template>

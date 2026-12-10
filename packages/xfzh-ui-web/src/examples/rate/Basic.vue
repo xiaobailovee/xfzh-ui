@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfRate, XfSpace } from 'xfzh-ui-vue'
+import { XfRate, XfSpace } from '@xfzh/ui'
 const value = ref(3)
 </script>
 <template>

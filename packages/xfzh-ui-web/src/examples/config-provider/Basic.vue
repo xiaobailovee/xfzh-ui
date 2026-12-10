@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfButton, XfConfigProvider, XfPagination, XfSpace, XfSwitch } from 'xfzh-ui-vue'
+import { XfButton, XfConfigProvider, XfPagination, XfSpace, XfSwitch } from '@xfzh/ui'
 
 const size = ref<'sm' | 'md' | 'lg'>('md')
 const on = ref(true)

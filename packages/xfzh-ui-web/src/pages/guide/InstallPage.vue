@@ -8,17 +8,17 @@
       <li>现代浏览器</li>
     </ul>
     <h2>安装</h2>
-    <pre><code>pnpm add xfzh-ui-vue xfzh-theme</code></pre>
+    <pre><code>pnpm add @xfzh/ui @xfzh/theme</code></pre>
     <p>使用 npm：</p>
-    <pre><code>npm install xfzh-ui-vue xfzh-theme</code></pre>
+    <pre><code>npm install @xfzh/ui @xfzh/theme</code></pre>
     <p>使用 yarn：</p>
-    <pre><code>yarn add xfzh-ui-vue xfzh-theme</code></pre>
+    <pre><code>yarn add @xfzh/ui @xfzh/theme</code></pre>
     <h2>本仓库</h2>
     <p>在 monorepo 中开发时，可在业务包中声明 workspace 依赖：</p>
     <pre><code>{
   "dependencies": {
-    "xfzh-ui-vue": "workspace:*",
-    "xfzh-theme": "workspace:*"
+    "@xfzh/ui": "workspace:*",
+    "@xfzh/theme": "workspace:*"
   }
 }</code></pre>
     <p>安装完成后，请继续阅读 <router-link to="/guide/quickstart">快速开始</router-link>。</p>

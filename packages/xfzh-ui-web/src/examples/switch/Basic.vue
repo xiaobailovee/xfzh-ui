@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfSpace, XfSwitch } from 'xfzh-ui-vue'
+import { XfSpace, XfSwitch } from '@xfzh/ui'
 
 const on = ref(true)
 </script>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { XfProgress } from 'xfzh-ui-vue'
+import { XfProgress } from '@xfzh/ui'
 </script>
 
 <template>

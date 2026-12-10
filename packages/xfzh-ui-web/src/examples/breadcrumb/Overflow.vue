@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfBreadcrumb, XfSlider } from 'xfzh-ui-vue'
+import { XfBreadcrumb, XfSlider } from '@xfzh/ui'
 
 const maxCount = ref(3)
 const items = [

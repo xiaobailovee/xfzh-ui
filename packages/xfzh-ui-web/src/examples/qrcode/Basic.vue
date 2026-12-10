@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { XfQrcode } from 'xfzh-ui-vue'
+import { XfQrcode } from '@xfzh/ui'
 </script>
 
 <template>

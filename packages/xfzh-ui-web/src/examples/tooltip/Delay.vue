@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfButton, XfSlider, XfTooltip } from 'xfzh-ui-vue'
+import { XfButton, XfSlider, XfTooltip } from '@xfzh/ui'
 
 const delay = ref(300)
 </script>

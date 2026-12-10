@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfDatePicker, XfSpace } from 'xfzh-ui-vue'
+import { XfDatePicker, XfSpace } from '@xfzh/ui'
 
 const days = ref<string[]>([])
 const months = ref<string[]>([])

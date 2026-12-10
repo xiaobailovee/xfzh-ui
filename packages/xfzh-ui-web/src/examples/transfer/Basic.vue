@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfTransfer } from 'xfzh-ui-vue'
+import { XfTransfer } from '@xfzh/ui'
 const target = ref(['note'])
 const data = [
   { key: 'note', label: '笔记', description: '日常记录' },

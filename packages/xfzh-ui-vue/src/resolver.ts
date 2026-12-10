@@ -130,7 +130,7 @@ const APIS: Record<string, { dir: string; name: string; as?: string }> = {
 
 function sideEffectsOf(importStyle: boolean): string[] | undefined {
   if (!importStyle) return undefined
-  return ['xfzh-theme/variables.css', 'xfzh-theme/scrollbar.css', 'xfzh-ui-vue/style.css']
+  return ['@xfzh/theme/variables.css', '@xfzh/theme/scrollbar.css', '@xfzh/ui/style.css']
 }
 
 export function XfzhVueResolver(options: XfzhVueResolverOptions = {}) {
@@ -145,7 +145,7 @@ export function XfzhVueResolver(options: XfzhVueResolverOptions = {}) {
         return {
           name: api.name,
           ...(api.as ? { as: api.as } : {}),
-          from: `xfzh-ui-vue/components/${api.dir}`,
+          from: `@xfzh/ui/components/${api.dir}`,
           ...(sideEffects ? { sideEffects } : {}),
         }
       }
@@ -153,7 +153,7 @@ export function XfzhVueResolver(options: XfzhVueResolverOptions = {}) {
       if (!component) return undefined
       return {
         name: component.name,
-        from: `xfzh-ui-vue/components/${component.dir}`,
+        from: `@xfzh/ui/components/${component.dir}`,
         ...(sideEffects ? { sideEffects } : {}),
       }
     },

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfSpace, XfTimePicker } from 'xfzh-ui-vue'
+import { XfSpace, XfTimePicker } from '@xfzh/ui'
 
 const time = ref('')
 

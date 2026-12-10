@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { XfButton, XfDropdown, message } from 'xfzh-ui-vue'
+import { XfButton, XfDropdown, message } from '@xfzh/ui'
 
 const items = [
   { key: 'profile', label: '个人资料' },

@@ -1,4 +1,4 @@
-@use 'xfzh-theme/mixins' as *;
+@use '@xfzh/theme/mixins' as *;
 
 .xf-button {
   @include xf-reset-button;

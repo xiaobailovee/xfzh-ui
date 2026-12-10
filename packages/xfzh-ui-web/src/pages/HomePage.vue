@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useRouter } from 'vue-router'
-import { XfButton, XfSpace } from 'xfzh-ui-vue'
+import { XfButton, XfSpace } from '@xfzh/ui'
 import { progress } from '../catalog'
 
 const router = useRouter()

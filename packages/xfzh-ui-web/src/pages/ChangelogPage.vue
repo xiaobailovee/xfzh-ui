@@ -274,7 +274,7 @@
           <li>Table：排序、筛选、固定表头与列、展开行、树形、虚拟滚动、合计、分页、表头分组与单元格合并。工具栏、列设置、刷新与全屏为增量能力</li>
           <li>Pagination：默认每页 10 条，档位 [10, 20, 50, 100] 可配置。Table 内置分页复用该组件</li>
           <li>组件前缀定为 <code>xf</code>：标签 <code>xf-button</code>、组件名 <code>XfButton</code>、类名 <code>.xf-button</code></li>
-          <li>按需自动导入：<code>xfzh-ui-vue/resolver</code> 配合 unplugin-vue-components / unplugin-auto-import</li>
+          <li>按需自动导入：<code>@xfzh/ui/resolver</code> 配合 unplugin-vue-components / unplugin-auto-import</li>
         </ul>
       </xf-timeline-item>
       <xf-timeline-item time="2026-09-15" hollow>

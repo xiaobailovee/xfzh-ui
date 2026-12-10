@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfSlider, XfTabs } from 'xfzh-ui-vue'
+import { XfSlider, XfTabs } from '@xfzh/ui'
 
 const gutter = ref(16)
 </script>

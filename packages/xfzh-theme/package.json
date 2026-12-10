@@ -1,5 +1,5 @@
 {
-  "name": "xfzh-theme",
+  "name": "@xfzh/theme",
   "version": "1.0.0",
   "description": "溪浮札痕设计 token — 溪蓝 × 宣纸",
   "author": "XF",
@@ -17,7 +17,15 @@
   "files": [
     "src"
   ],
+  "sideEffects": [
+    "**/*.css",
+    "**/*.scss"
+  ],
   "scripts": {
     "build": "node -e \"process.exit(0)\""
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   }
 }

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfCascader } from 'xfzh-ui-vue'
+import { XfCascader } from '@xfzh/ui'
 const value = ref([])
 const options = [
   { label: '浙江', value: 'zj', children: [{ label: '杭州', value: 'hz', children: [{ label: '西湖', value: 'xh' }] }, { label: '宁波', value: 'nb' }] },

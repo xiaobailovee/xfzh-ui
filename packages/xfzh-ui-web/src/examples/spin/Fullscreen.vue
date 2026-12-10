@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfButton, XfSpin } from 'xfzh-ui-vue'
+import { XfButton, XfSpin } from '@xfzh/ui'
 
 const fullscreen = ref(false)
 

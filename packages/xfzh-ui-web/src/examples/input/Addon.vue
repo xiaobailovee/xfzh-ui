@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfInput, XfSpace } from 'xfzh-ui-vue'
+import { XfInput, XfSpace } from '@xfzh/ui'
 const site = ref('xfzh')
 const keyword = ref('')
 </script>

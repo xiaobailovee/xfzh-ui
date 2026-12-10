@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfInputNumber, XfSpace } from 'xfzh-ui-vue'
+import { XfInputNumber, XfSpace } from '@xfzh/ui'
 const loose = ref(1.5)
 const strict = ref(0)
 </script>

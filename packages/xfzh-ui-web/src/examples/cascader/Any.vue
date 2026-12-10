@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfCascader, XfSpace } from 'xfzh-ui-vue'
+import { XfCascader, XfSpace } from '@xfzh/ui'
 const any = ref([])
 const found = ref([])
 const options = [

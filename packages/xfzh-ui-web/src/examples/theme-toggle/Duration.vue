@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfSlider, XfThemeToggle } from 'xfzh-ui-vue'
+import { XfSlider, XfThemeToggle } from '@xfzh/ui'
 
 const duration = ref(2000)
 </script>

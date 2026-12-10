@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfButton, XfFlex, XfSlider } from 'xfzh-ui-vue'
+import { XfButton, XfFlex, XfSlider } from '@xfzh/ui'
 
 const gap = ref(12)
 </script>

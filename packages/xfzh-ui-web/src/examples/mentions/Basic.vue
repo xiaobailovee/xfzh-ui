@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfMentions, XfSpace } from 'xfzh-ui-vue'
+import { XfMentions, XfSpace } from '@xfzh/ui'
 const text = ref('')
 const topic = ref('')
 const people = [

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfOtpInput, XfSlider } from 'xfzh-ui-vue'
+import { XfOtpInput, XfSlider } from '@xfzh/ui'
 
 const length = ref(6)
 const value = ref('')

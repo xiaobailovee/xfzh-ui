@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfCarousel, XfCarouselItem } from 'xfzh-ui-vue'
+import { XfCarousel, XfCarouselItem } from '@xfzh/ui'
 
 const current = ref(0)
 </script>

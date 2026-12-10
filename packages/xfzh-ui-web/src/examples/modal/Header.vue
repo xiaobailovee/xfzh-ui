@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfButton, XfModal, XfSpace } from 'xfzh-ui-vue'
+import { XfButton, XfModal, XfSpace } from '@xfzh/ui'
 
 const rich = ref(false)
 const plain = ref(false)

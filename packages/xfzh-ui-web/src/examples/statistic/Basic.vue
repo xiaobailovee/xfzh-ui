@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { XfStatistic } from 'xfzh-ui-vue'
+import { XfStatistic } from '@xfzh/ui'
 </script>
 
 <template>

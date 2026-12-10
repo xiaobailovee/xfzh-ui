@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfBackTop, XfSlider } from 'xfzh-ui-vue'
+import { XfBackTop, XfSlider } from '@xfzh/ui'
 
 const visibilityHeight = ref(80)
 const scroller = ref<HTMLElement | null>(null)

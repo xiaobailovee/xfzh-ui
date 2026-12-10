@@ -9,9 +9,9 @@
   "packageManager": "pnpm@10.32.1",
   "scripts": {
     "dev": "pnpm --filter xfzh-ui-web dev",
-    "build": "pnpm --filter xfzh-theme build && pnpm --filter xfzh-icons build && pnpm --filter xfzh-ui-vue build && pnpm --filter xfzh-ui-web build",
-    "build:vue": "pnpm --filter xfzh-ui-vue build",
-    "test": "pnpm --filter xfzh-ui-vue test",
+    "build": "pnpm --filter @xfzh/theme build && pnpm --filter @xfzh/icons build && pnpm --filter @xfzh/ui build && pnpm --filter xfzh-ui-web build",
+    "build:vue": "pnpm --filter @xfzh/ui build",
+    "test": "pnpm --filter @xfzh/ui test",
     "lint": "eslint . && stylelint \"**/*.{css,scss,vue}\"",
     "format": "prettier --write ."
   },

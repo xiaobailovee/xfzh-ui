@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfSelect, XfSpace } from 'xfzh-ui-vue'
+import { XfSelect, XfSpace } from '@xfzh/ui'
 const value = ref()
 const options = ['杭州', '苏州', '扬州', '泉州'].map((label) => ({ label, value: label }))
 </script>

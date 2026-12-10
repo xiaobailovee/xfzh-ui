@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfAlert, XfButton } from 'xfzh-ui-vue'
+import { XfAlert, XfButton } from '@xfzh/ui'
 
 const seed = ref(0)
 

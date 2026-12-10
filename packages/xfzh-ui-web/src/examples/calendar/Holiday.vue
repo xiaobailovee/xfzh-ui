@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { parseHolidays, XfButton, XfCalendar, XfSpace, type XfCalendarHoliday } from 'xfzh-ui-vue'
+import { parseHolidays, XfButton, XfCalendar, XfSpace, type XfCalendarHoliday } from '@xfzh/ui'
 
 const day = ref('2026-09-01')
 const file = ref<HTMLInputElement>()

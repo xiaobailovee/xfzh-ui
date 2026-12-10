@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfButton, XfCard, XfOverlay } from 'xfzh-ui-vue'
+import { XfButton, XfCard, XfOverlay } from '@xfzh/ui'
 
 const open = ref(false)
 </script>

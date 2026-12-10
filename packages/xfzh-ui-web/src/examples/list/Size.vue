@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { XfList, XfListItem } from 'xfzh-ui-vue'
+import { XfList, XfListItem } from '@xfzh/ui'
 </script>
 
 <template>

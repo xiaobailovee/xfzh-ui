@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfAutoComplete, XfSpace } from 'xfzh-ui-vue'
+import { XfAutoComplete, XfSpace } from '@xfzh/ui'
 const value = ref('')
 </script>
 <template>

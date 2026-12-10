@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfAvatar, XfBadge, XfButton, XfSpace } from 'xfzh-ui-vue'
+import { XfAvatar, XfBadge, XfButton, XfSpace } from '@xfzh/ui'
 
 const chat = ref(true)
 const notice = ref(true)

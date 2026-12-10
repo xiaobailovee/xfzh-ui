@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfMenu, XfMenuItem, XfSubMenu } from 'xfzh-ui-vue'
+import { XfMenu, XfMenuItem, XfSubMenu } from '@xfzh/ui'
 
 const selectedKeys = ref(['notes-all'])
 </script>

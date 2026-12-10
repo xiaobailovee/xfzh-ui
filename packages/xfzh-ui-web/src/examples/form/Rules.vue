@@ -8,7 +8,7 @@ import {
   XfInput,
   XfInputNumber,
   type XfFormRule,
-} from 'xfzh-ui-vue'
+} from '@xfzh/ui'
 
 const model = reactive({
   name: '',

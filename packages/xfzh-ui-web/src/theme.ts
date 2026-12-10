@@ -1,5 +1,5 @@
 import { computed, ref } from 'vue'
-import { applyTheme, resolveTheme, type XfThemeMode } from 'xfzh-ui-vue'
+import { applyTheme, resolveTheme, type XfThemeMode } from '@xfzh/ui'
 
 const KEY = 'xf-docs-theme'
 

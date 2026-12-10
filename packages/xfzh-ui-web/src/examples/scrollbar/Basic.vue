@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { XfScrollbar } from 'xfzh-ui-vue'
+import { XfScrollbar } from '@xfzh/ui'
 </script>
 
 <template>

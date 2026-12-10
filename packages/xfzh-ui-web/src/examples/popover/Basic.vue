@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { XfButton, XfPopover } from 'xfzh-ui-vue'
+import { XfButton, XfPopover } from '@xfzh/ui'
 </script>
 
 <template>

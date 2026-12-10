@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfMenu, XfSlider } from 'xfzh-ui-vue'
+import { XfMenu, XfSlider } from '@xfzh/ui'
 import { menuItems } from './items'
 
 const indent = ref(20)

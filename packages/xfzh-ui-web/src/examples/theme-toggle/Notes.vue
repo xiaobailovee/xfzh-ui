@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { XfAlert, XfSpace } from 'xfzh-ui-vue'
+import { XfAlert, XfSpace } from '@xfzh/ui'
 </script>
 
 <template>

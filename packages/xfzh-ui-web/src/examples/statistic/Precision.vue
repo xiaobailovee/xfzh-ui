@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfSlider, XfStatistic } from 'xfzh-ui-vue'
+import { XfSlider, XfStatistic } from '@xfzh/ui'
 
 const precision = ref(2)
 </script>

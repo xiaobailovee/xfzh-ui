@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { XfSplitter, XfSplitterPanel } from 'xfzh-ui-vue'
+import { XfSplitter, XfSplitterPanel } from '@xfzh/ui'
 </script>
 
 <template>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfButton, XfSpace, XfTable, type XfTableColumn, type XfTableRow } from 'xfzh-ui-vue'
+import { XfButton, XfSpace, XfTable, type XfTableColumn, type XfTableRow } from '@xfzh/ui'
 
 const columns: XfTableColumn[] = [
   { key: 'name', title: '姓名' },

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { XfDivider } from 'xfzh-ui-vue'
+import { XfDivider } from '@xfzh/ui'
 </script>
 
 <template>

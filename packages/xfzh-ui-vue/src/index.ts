@@ -77,8 +77,8 @@ import { message, XfMessage } from './components/message'
 import { notification, XfNotification } from './components/notification'
 import { confirm, XfConfirm } from './components/confirm'
 
-import 'xfzh-theme/variables.css'
-import 'xfzh-theme/scrollbar.css'
+import '@xfzh/theme/variables.css'
+import '@xfzh/theme/scrollbar.css'
 import './styles/index.scss'
 
 const components = [

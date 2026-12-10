@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { XfParagraph, XfSpace, XfText } from 'xfzh-ui-vue'
+import { XfParagraph, XfSpace, XfText } from '@xfzh/ui'
 </script>
 
 <template>

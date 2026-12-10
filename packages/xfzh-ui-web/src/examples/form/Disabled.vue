@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { reactive } from 'vue'
-import { XfButton, XfCol, XfForm, XfFormItem, XfInput, XfRow, XfSlider, XfSwitch } from 'xfzh-ui-vue'
+import { XfButton, XfCol, XfForm, XfFormItem, XfInput, XfRow, XfSlider, XfSwitch } from '@xfzh/ui'
 
 const model = reactive({ name: '陈溪', notify: true, level: 40 })
 </script>

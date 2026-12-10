@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfButton, notification } from 'xfzh-ui-vue'
+import { XfButton, notification } from '@xfzh/ui'
 
 const clicked = ref(0)
 

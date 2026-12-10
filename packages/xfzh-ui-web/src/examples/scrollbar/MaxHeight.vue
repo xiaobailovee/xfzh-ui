@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfButton, XfScrollbar, XfSpace } from 'xfzh-ui-vue'
+import { XfButton, XfScrollbar, XfSpace } from '@xfzh/ui'
 
 const count = ref(3)
 </script>

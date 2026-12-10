@@ -1,18 +1,31 @@
 {
-  "name": "xfzh-icons",
+  "name": "@xfzh/icons",
   "version": "1.0.0",
   "description": "溪浮札痕线性图标 — 框架无关 SVG",
   "author": "XF",
   "license": "MIT",
   "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
-    ".": "./src/index.ts"
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./src/*": "./src/*"
   },
   "files": [
+    "dist",
     "src"
   ],
+  "sideEffects": false,
   "scripts": {
-    "build": "node -e \"process.exit(0)\"",
+    "build": "tsc -p tsconfig.json",
     "sync": "node scripts/fetch-lucide.mjs"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   }
 }

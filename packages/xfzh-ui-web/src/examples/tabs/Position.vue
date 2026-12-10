@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfButton, XfSpace, XfTabs } from 'xfzh-ui-vue'
-import type { XfTabPosition } from 'xfzh-ui-vue'
+import { XfButton, XfSpace, XfTabs } from '@xfzh/ui'
+import type { XfTabPosition } from '@xfzh/ui'
 
 const position = ref<XfTabPosition>('top')
 const items = [

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { XfSpace, XfTimePicker } from 'xfzh-ui-vue'
+import { XfSpace, XfTimePicker } from '@xfzh/ui'
 </script>
 
 <template>

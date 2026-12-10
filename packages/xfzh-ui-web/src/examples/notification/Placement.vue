@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { XfButton, XfSpace, notification } from 'xfzh-ui-vue'
-import type { XfNotificationPlacement } from 'xfzh-ui-vue'
+import { XfButton, XfSpace, notification } from '@xfzh/ui'
+import type { XfNotificationPlacement } from '@xfzh/ui'
 
 const PLACEMENTS: Array<{ value: XfNotificationPlacement; label: string }> = [
   { value: 'top-right', label: '右上角' },

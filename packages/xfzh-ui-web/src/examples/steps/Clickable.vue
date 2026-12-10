@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfButton, XfSpace, XfStep, XfSteps } from 'xfzh-ui-vue'
+import { XfButton, XfSpace, XfStep, XfSteps } from '@xfzh/ui'
 
 const current = ref(0)
 </script>

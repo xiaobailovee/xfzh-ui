@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { XfIcon, XfTooltip, message } from 'xfzh-ui-vue'
-import { iconGroups } from 'xfzh-icons'
+import { XfIcon, XfTooltip, message } from '@xfzh/ui'
+import { iconGroups } from '@xfzh/icons'
 import { tocId } from '../../outline'
 
 async function copyName(name: string) {

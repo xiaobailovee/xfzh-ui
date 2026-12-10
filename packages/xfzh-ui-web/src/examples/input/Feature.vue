@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfInput, XfSpace } from 'xfzh-ui-vue'
+import { XfInput, XfSpace } from '@xfzh/ui'
 const name = ref('可清空')
 const password = ref('secret')
 const brief = ref('不超过二十字')

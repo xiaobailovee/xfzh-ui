@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfButton, XfModal, XfSlider, XfSpace } from 'xfzh-ui-vue'
-import type { XfModalSize } from 'xfzh-ui-vue'
+import { XfButton, XfModal, XfSlider, XfSpace } from '@xfzh/ui'
+import type { XfModalSize } from '@xfzh/ui'
 
 const open = ref(false)
 const size = ref<XfModalSize>('md')

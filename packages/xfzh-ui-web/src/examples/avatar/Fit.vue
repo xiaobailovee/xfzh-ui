@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { XfAvatar, XfSpace } from 'xfzh-ui-vue'
+import { XfAvatar, XfSpace } from '@xfzh/ui'
 
 const fits = [
   { value: 'cover', label: '覆盖' },

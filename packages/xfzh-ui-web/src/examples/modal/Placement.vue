@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfButton, XfModal, XfSlider, XfSpace } from 'xfzh-ui-vue'
-import type { XfModalAlign } from 'xfzh-ui-vue'
+import { XfButton, XfModal, XfSlider, XfSpace } from '@xfzh/ui'
+import type { XfModalAlign } from '@xfzh/ui'
 
 const open = ref(false)
 const align = ref<XfModalAlign>('center')

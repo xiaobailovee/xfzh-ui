@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfTabs } from 'xfzh-ui-vue'
+import { XfTabs } from '@xfzh/ui'
 
 const active = ref('notes')
 

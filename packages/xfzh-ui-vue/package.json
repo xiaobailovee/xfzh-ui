@@ -1,7 +1,7 @@
 {
-  "name": "xfzh-ui-vue",
+  "name": "@xfzh/ui",
   "version": "1.0.0",
-  "description": "溪浮札痕 Vue 3 组件库",
+  "description": "溪浮札痕 Vue 3 组件库 — 77 个组件，溪蓝主题，亮暗双主题",
   "author": "XF",
   "license": "MIT",
   "type": "module",
@@ -30,6 +30,28 @@
     "**/*.css",
     "**/*.scss"
   ],
+  "keywords": [
+    "vue",
+    "vue3",
+    "ui",
+    "component-library",
+    "components",
+    "design-system",
+    "xfzh"
+  ],
+  "homepage": "https://ui.xfzh.top",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xiaobailovee/xfzh-ui.git",
+    "directory": "packages/xfzh-ui-vue"
+  },
+  "bugs": {
+    "url": "https://github.com/xiaobailovee/xfzh-ui/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
   "scripts": {
     "build": "vite build",
     "test": "vitest run",
@@ -39,14 +61,14 @@
     "vue": "^3.4.0"
   },
   "dependencies": {
-    "qrcode": "^1.5.4",
-    "xfzh-icons": "workspace:*",
-    "xfzh-theme": "workspace:*"
+    "qrcode": "^1.5.4"
   },
   "devDependencies": {
     "@types/qrcode": "^1.5.6",
     "@vitejs/plugin-vue": "^5.2.3",
     "@vue/test-utils": "^2.4.6",
+    "@xfzh/icons": "workspace:*",
+    "@xfzh/theme": "workspace:*",
     "jsdom": "^26.0.0",
     "sass": "^1.86.0",
     "vite": "^6.2.3",

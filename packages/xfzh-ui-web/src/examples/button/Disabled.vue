@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { XfButton, XfSpace } from 'xfzh-ui-vue'
+import { XfButton, XfSpace } from '@xfzh/ui'
 </script>
 
 <template>

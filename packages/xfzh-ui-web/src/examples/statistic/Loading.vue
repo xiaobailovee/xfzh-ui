@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfStatistic, XfSwitch } from 'xfzh-ui-vue'
+import { XfStatistic, XfSwitch } from '@xfzh/ui'
 
 const loading = ref(true)
 </script>

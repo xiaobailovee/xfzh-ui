@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { XfOtpInput } from 'xfzh-ui-vue'
+import { XfOtpInput } from '@xfzh/ui'
 </script>
 
 <template>

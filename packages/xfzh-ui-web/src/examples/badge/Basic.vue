@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { XfAvatar, XfBadge, XfSpace } from 'xfzh-ui-vue'
+import { XfAvatar, XfBadge, XfSpace } from '@xfzh/ui'
 </script>
 
 <template>

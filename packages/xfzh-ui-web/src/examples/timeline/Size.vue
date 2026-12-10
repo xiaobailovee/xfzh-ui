@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { XfCol, XfRow, XfTimeline } from 'xfzh-ui-vue'
-import type { XfSize } from 'xfzh-ui-vue'
-import type { XfTimelineItemData } from 'xfzh-ui-vue'
+import { XfCol, XfRow, XfTimeline } from '@xfzh/ui'
+import type { XfSize } from '@xfzh/ui'
+import type { XfTimelineItemData } from '@xfzh/ui'
 
 const items: XfTimelineItemData[] = [
   { time: '09-15', title: '起笔', content: '第一稿。' },

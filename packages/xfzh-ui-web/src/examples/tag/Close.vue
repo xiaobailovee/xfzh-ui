@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfSpace, XfTag } from 'xfzh-ui-vue'
+import { XfSpace, XfTag } from '@xfzh/ui'
 
 const visible = ref(true)
 </script>

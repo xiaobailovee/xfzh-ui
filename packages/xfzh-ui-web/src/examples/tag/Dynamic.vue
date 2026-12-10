@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfInput, XfSpace, XfTag } from 'xfzh-ui-vue'
+import { XfInput, XfSpace, XfTag } from '@xfzh/ui'
 
 const items = ref(['溪蓝', '札痕'])
 const text = ref('')

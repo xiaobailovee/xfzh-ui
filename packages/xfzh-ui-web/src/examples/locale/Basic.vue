@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfConfigProvider, XfEmpty, XfPagination, XfSegmented, XfSpace } from 'xfzh-ui-vue'
+import { XfConfigProvider, XfEmpty, XfPagination, XfSegmented, XfSpace } from '@xfzh/ui'
 
 const locale = ref<'zh-CN' | 'en'>('zh-CN')
 </script>

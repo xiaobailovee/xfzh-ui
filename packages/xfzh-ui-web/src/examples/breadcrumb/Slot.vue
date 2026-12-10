@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { XfBreadcrumb, XfBreadcrumbItem } from 'xfzh-ui-vue'
+import { XfBreadcrumb, XfBreadcrumbItem } from '@xfzh/ui'
 </script>
 
 <template>

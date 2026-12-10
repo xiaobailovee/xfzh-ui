@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { XfButton, XfModal, XfSpace } from 'xfzh-ui-vue'
+import { XfButton, XfModal, XfSpace } from '@xfzh/ui'
 
 type Preset = 'any' | 'still' | 'button' | 'bare'
 

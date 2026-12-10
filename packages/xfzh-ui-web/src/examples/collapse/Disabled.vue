@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfCollapse, XfCollapseItem } from 'xfzh-ui-vue'
+import { XfCollapse, XfCollapseItem } from '@xfzh/ui'
 
 const active = ref([])
 </script>

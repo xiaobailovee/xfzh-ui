@@ -57,7 +57,7 @@ describe('XfIcon', () => {
   it('keeps every icon in the registry drawable', async () => {
     // A renamed or dropped path would leave a blank glyph; the registry and the
     // renderer must agree on all of them.
-    const { iconNames } = await import('xfzh-icons')
+    const { iconNames } = await import('@xfzh/icons')
     for (const name of iconNames.slice(0, 40)) {
       const wrapper = mount(XfIcon, { props: { name } })
       expect(wrapper.find('svg').exists(), `${name} has no drawing`).toBe(true)

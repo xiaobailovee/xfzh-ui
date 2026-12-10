@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { XfTree } from 'xfzh-ui-vue'
-import type { XfTreeNodeData } from 'xfzh-ui-vue'
+import { XfTree } from '@xfzh/ui'
+import type { XfTreeNodeData } from '@xfzh/ui'
 
 const data: XfTreeNodeData[] = [
   {

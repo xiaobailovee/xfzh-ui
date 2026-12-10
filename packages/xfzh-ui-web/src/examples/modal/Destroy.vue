@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfButton, XfModal, XfSpace } from 'xfzh-ui-vue'
+import { XfButton, XfModal, XfSpace } from '@xfzh/ui'
 
 const kept = ref(false)
 const destroyed = ref(false)

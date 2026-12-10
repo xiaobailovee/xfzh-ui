@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { XfResult } from 'xfzh-ui-vue'
+import { XfResult } from '@xfzh/ui'
 </script>
 
 <template>

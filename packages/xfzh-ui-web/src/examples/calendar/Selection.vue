@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfCalendar, XfSpace } from 'xfzh-ui-vue'
+import { XfCalendar, XfSpace } from '@xfzh/ui'
 
 const now = new Date()
 const other = new Date(now.getFullYear(), now.getMonth(), now.getDate() === 1 ? 2 : 1)

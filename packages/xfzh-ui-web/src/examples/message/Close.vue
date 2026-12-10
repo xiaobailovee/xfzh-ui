@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfButton, XfSpace, message } from 'xfzh-ui-vue'
+import { XfButton, XfSpace, message } from '@xfzh/ui'
 
 const lastId = ref<number | null>(null)
 

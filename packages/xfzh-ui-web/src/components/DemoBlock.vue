@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useRoute } from 'vue-router'
-import { XfIcon } from 'xfzh-ui-vue'
+import { XfIcon } from '@xfzh/ui'
 import { tocId } from '../outline'
 import { highlightCode } from '../highlight'
 import { playgroundHref } from '../playground'

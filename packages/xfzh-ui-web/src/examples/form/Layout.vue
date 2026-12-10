@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { reactive } from 'vue'
-import { XfCol, XfForm, XfFormItem, XfInput, XfRow } from 'xfzh-ui-vue'
+import { XfCol, XfForm, XfFormItem, XfInput, XfRow } from '@xfzh/ui'
 
 const model = reactive({
   city: '杭州市西湖区',

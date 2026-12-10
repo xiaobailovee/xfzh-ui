@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { XfCountdown } from 'xfzh-ui-vue'
+import { XfCountdown } from '@xfzh/ui'
 
 const deadline = Date.now() + 1000 * 60 * 60 * 26
 </script>

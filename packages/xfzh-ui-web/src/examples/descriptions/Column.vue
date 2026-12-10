@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfDescriptions, XfDescriptionsItem, XfSlider } from 'xfzh-ui-vue'
+import { XfDescriptions, XfDescriptionsItem, XfSlider } from '@xfzh/ui'
 
 const column = ref(3)
 </script>

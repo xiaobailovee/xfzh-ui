@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { reactive, ref } from 'vue'
-import { XfButton, XfForm, XfFormItem, XfInput, type XfFormRule } from 'xfzh-ui-vue'
+import { XfButton, XfForm, XfFormItem, XfInput, type XfFormRule } from '@xfzh/ui'
 
 const model = reactive({
   contacts: [{ name: '', phone: '' }],

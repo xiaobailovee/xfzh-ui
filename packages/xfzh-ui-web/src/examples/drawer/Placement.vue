@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfButton, XfDrawer, XfSpace } from 'xfzh-ui-vue'
-import type { XfDrawerPlacement } from 'xfzh-ui-vue'
+import { XfButton, XfDrawer, XfSpace } from '@xfzh/ui'
+import type { XfDrawerPlacement } from '@xfzh/ui'
 
 const open = ref(false)
 const placement = ref<XfDrawerPlacement>('right')

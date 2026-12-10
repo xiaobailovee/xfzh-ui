@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { XfCarousel, XfCarouselItem } from 'xfzh-ui-vue'
+import { XfCarousel, XfCarouselItem } from '@xfzh/ui'
 
 const slides = ['溪蓝 #2e8ba8', '浅滩 #d8eef4', '墨石 #1c1e20']
 </script>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { XfSpace, XfTabPane, XfTabs } from 'xfzh-ui-vue'
+import { XfSpace, XfTabPane, XfTabs } from '@xfzh/ui'
 </script>
 
 <template>

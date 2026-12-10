@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { XfCarousel, XfCarouselItem } from 'xfzh-ui-vue'
+import { XfCarousel, XfCarouselItem } from '@xfzh/ui'
 </script>
 
 <template>

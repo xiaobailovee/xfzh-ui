@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { XfFlex, XfFlexItem } from 'xfzh-ui-vue'
+import { XfFlex, XfFlexItem } from '@xfzh/ui'
 </script>
 
 <template>

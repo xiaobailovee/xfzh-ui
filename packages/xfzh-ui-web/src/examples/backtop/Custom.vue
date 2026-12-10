@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfBackTop } from 'xfzh-ui-vue'
+import { XfBackTop } from '@xfzh/ui'
 
 const scroller = ref<HTMLElement | null>(null)
 </script>

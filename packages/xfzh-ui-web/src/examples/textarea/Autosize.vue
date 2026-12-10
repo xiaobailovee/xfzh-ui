@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfSlider, XfSpace, XfTextarea } from 'xfzh-ui-vue'
+import { XfSlider, XfSpace, XfTextarea } from '@xfzh/ui'
 const value = ref('第一行')
 const rows = ref(3)
 </script>

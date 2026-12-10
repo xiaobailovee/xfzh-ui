@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { XfSkeleton } from 'xfzh-ui-vue'
+import { XfSkeleton } from '@xfzh/ui'
 </script>
 
 <template>

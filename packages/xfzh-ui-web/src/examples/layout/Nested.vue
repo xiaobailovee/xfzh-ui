@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfContent, XfFooter, XfHeader, XfLayout, XfMenu, XfSider } from 'xfzh-ui-vue'
+import { XfContent, XfFooter, XfHeader, XfLayout, XfMenu, XfSider } from '@xfzh/ui'
 import { layoutNavItems, layoutNavLabels } from './nav'
 
 const selectedKeys = ref(['home'])

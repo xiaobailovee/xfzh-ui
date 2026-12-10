@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { reactive, ref } from 'vue'
-import { XfButton, XfForm, XfFormItem, XfInput, XfSelect } from 'xfzh-ui-vue'
+import { XfButton, XfForm, XfFormItem, XfInput, XfSelect } from '@xfzh/ui'
 
 const model = reactive({ keyword: '', city: '', status: 'all' })
 const result = ref('尚未查询')

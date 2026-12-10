@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfButton, XfSlider, XfSpace } from 'xfzh-ui-vue'
+import { XfButton, XfSlider, XfSpace } from '@xfzh/ui'
 
 const size = ref(12)
 </script>

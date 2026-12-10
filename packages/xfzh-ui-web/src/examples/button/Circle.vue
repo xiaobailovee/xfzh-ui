@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfButton, XfSpace, XfSwitch } from 'xfzh-ui-vue'
+import { XfButton, XfSpace, XfSwitch } from '@xfzh/ui'
 
 const circle = ref(true)
 </script>

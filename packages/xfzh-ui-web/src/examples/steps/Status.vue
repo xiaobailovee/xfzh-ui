@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { XfStep, XfSteps } from 'xfzh-ui-vue'
+import { XfStep, XfSteps } from '@xfzh/ui'
 </script>
 
 <template>

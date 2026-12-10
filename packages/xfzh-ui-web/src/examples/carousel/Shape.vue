@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { XfCarousel, XfCarouselItem } from 'xfzh-ui-vue'
-import type { XfCarouselIndicatorShape } from 'xfzh-ui-vue'
+import { XfCarousel, XfCarouselItem } from '@xfzh/ui'
+import type { XfCarouselIndicatorShape } from '@xfzh/ui'
 
 const shapes: Array<{ value: XfCarouselIndicatorShape; label: string }> = [
   { value: 'bar', label: '长条' },

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfCalendar, XfSpace } from 'xfzh-ui-vue'
+import { XfCalendar, XfSpace } from '@xfzh/ui'
 
 const sunday = ref('')
 const monday = ref('')

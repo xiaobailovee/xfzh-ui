@@ -4,9 +4,9 @@ import { highlightCode } from '../../highlight'
 const full = highlightCode(
   [
     "import { createApp } from 'vue'",
-    "import XfzhUI from 'xfzh-ui-vue'",
-    "import 'xfzh-theme/variables.css'",
-    "import 'xfzh-ui-vue/style.css'",
+    "import XfzhUI from '@xfzh/ui'",
+    "import '@xfzh/theme/variables.css'",
+    "import '@xfzh/ui/style.css'",
     '',
     "createApp(App).use(XfzhUI).mount('#app')",
   ].join('\n'),
@@ -18,7 +18,7 @@ const plugin = highlightCode(
     "import vue from '@vitejs/plugin-vue'",
     "import AutoImport from 'unplugin-auto-import/vite'",
     "import Components from 'unplugin-vue-components/vite'",
-    "import { XfzhVueResolver } from 'xfzh-ui-vue/resolver'",
+    "import { XfzhVueResolver } from '@xfzh/ui/resolver'",
     '',
     'export default defineConfig({',
     '  plugins: [',
@@ -50,9 +50,9 @@ const usage = highlightCode(
 
 const manual = highlightCode(
   [
-    "import { XfButton, message } from 'xfzh-ui-vue'",
-    "import 'xfzh-theme/variables.css'",
-    "import 'xfzh-ui-vue/style.css'",
+    "import { XfButton, message } from '@xfzh/ui'",
+    "import '@xfzh/theme/variables.css'",
+    "import '@xfzh/ui/style.css'",
     '',
     "message.success('这是一条成功消息')",
   ].join('\n'),

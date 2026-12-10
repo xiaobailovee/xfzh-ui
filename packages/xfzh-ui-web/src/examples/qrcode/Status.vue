@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfQrcode, XfSegmented } from 'xfzh-ui-vue'
+import { XfQrcode, XfSegmented } from '@xfzh/ui'
 
 const status = ref<'active' | 'expired' | 'loading' | 'scanned'>('expired')
 </script>

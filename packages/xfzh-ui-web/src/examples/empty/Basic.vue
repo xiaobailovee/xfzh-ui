@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { XfEmpty } from 'xfzh-ui-vue'
+import { XfEmpty } from '@xfzh/ui'
 </script>
 
 <template>

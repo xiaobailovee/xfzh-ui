@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { XfSelect } from 'xfzh-ui-vue'
+import { XfSelect } from '@xfzh/ui'
 const value = ref(['blue', 'green'])
 const options = [
   { label: '溪蓝', value: 'blue' },

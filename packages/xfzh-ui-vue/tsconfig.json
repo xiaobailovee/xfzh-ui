@@ -5,5 +5,9 @@
     "rootDir": "src",
     "types": ["vite/client"]
   },
-  "include": ["src", "env.d.ts"]
+  "include": ["src", "env.d.ts"],
+  // Without this, tsc reads the .d.ts files it wrote to dist on the previous run and
+  // resolves a component's slot types through its own declaration, so the second build
+  // fails with TS7022/TS2339 on files that compiled fine the first time.
+  "exclude": ["dist", "node_modules"]
 }
