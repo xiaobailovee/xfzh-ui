@@ -1,18 +1,14 @@
 # @xfzh/icons
 
-溪浮札痕线性图标集 — 框架无关的 SVG 数据，可单独引用。
+溪浮札痕线性图标集 —— 框架无关的 SVG 数据，可直接取用图标路径。
 
-```bash
-npm i @xfzh/icons
-```
+本包是组件库的内部依赖，已内联进 `@xfzh/ui`，使用组件库时无需单独安装。仅在需要图标原始数据、不引入组件库的场景下才需直接引用。
 
 ```ts
 import { getIcon, iconNames } from '@xfzh/icons'
 
-const arrow = getIcon('arrow-up')  // { name, viewBox, nodes }
+const arrow = getIcon('arrow-up') // { name, viewBox, nodes }
 ```
-
-`@xfzh/ui` 已内置本包，单独安装只在需要图标数据而不需要组件时才有意义。
 
 ## 许可
 
