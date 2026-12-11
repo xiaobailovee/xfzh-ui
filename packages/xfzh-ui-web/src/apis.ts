@@ -2436,7 +2436,7 @@ export const apis: Record<string, ApiSection[]> = {
         { name: 'defaultExpandAll', desc: '默认展开全部节点', type: 'boolean', default: 'false' },
         { name: 'defaultExpandedKeys', desc: '默认展开的节点 key', type: 'Array<string | number>' },
         { name: 'selectable', desc: '节点可选中', type: 'boolean', default: 'true' },
-        { name: 'selectedKey', desc: '当前选中节点的 key，支持 v-model:selectedKey', type: 'string | number' },
+        { name: 'selectedKey', desc: '当前选中节点的 key，支持 v-model:selectedKey。再次点击已选中的节点会取消选中', type: 'string | number' },
       ],
     },
     {

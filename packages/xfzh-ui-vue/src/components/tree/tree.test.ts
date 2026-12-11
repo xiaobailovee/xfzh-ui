@@ -82,6 +82,18 @@ describe('XfTree', () => {
     expect(wrapper.emitted('select')?.[0]?.[0]).toMatchObject({ key: 'c' })
   })
 
+  it('clears the selection when the selected node is clicked again', async () => {
+    const wrapper = mountTree({ selectable: true })
+    rowByLabel('节点 C').click()
+    await nextTick()
+    rowByLabel('节点 C').click()
+    await nextTick()
+    expect(rowByLabel('节点 C').classList.contains('is-selected')).toBe(false)
+    expect(wrapper.emitted('update:selectedKey')?.[1]).toEqual([undefined])
+    // `select` reports the act of selecting; clearing is not a selection.
+    expect(wrapper.emitted('select')).toHaveLength(1)
+  })
+
   it('keeps disabled nodes unselectable but expandable', async () => {
     const wrapper = mountTree()
     rowByLabel('节点 B').click()

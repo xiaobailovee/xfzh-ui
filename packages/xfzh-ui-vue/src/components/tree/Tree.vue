@@ -66,6 +66,13 @@ function toggle(node: XfTreeNodeData) {
 
 function select(node: XfTreeNodeData) {
   if (!props.selectable || node.disabled) return
+  // Clicking the selected node clears the selection, matching the convention in
+  // Ant Design and Element Plus. Without this the selection could never be undone.
+  if (currentKey.value === node.key) {
+    currentKey.value = undefined
+    emit('update:selectedKey', undefined)
+    return
+  }
   currentKey.value = node.key
   emit('update:selectedKey', node.key)
   emit('select', node)
