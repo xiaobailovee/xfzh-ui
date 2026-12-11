@@ -2,7 +2,7 @@
 import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { XfBackTop, XfIcon, XfThemeToggle } from '@xfzh/ui'
-import { catalogByGroup, findComponent, guideLinks, progress } from '../catalog'
+import { catalogByGroup, findComponent, guideLinks } from '../catalog'
 import { useDocTheme } from '../theme'
 import DocSearch from '../components/DocSearch.vue'
 import DocToc from '../components/DocToc.vue'
@@ -10,7 +10,6 @@ import DocToc from '../components/DocToc.vue'
 const route = useRoute()
 const { theme, setTheme } = useDocTheme()
 const grouped = catalogByGroup()
-const stats = progress()
 const open = ref(false)
 const openFamilies = ref<Record<string, boolean>>({})
 
@@ -72,7 +71,6 @@ const inGuide = computed(() => route.path.startsWith('/guide') || route.path.sta
       </nav>
       <DocSearch />
       <div class="doc-top__right">
-        <span class="doc-progress">{{ stats.done }}/{{ stats.total }}</span>
         <xf-theme-toggle :model-value="theme" transition="circle-click" @update:model-value="setTheme" />
       </div>
     </header>

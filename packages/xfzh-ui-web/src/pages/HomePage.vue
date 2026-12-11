@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { useRouter } from 'vue-router'
 import { XfButton, XfSpace } from '@xfzh/ui'
-import { progress } from '../catalog'
+import { catalog } from '../catalog'
 
 const router = useRouter()
-const stats = progress()
+const componentCount = catalog.length
 </script>
 
 <template>
@@ -20,7 +20,7 @@ const stats = progress()
     </xf-space>
     <ul class="doc-home__facts">
       <li>
-        <strong>{{ stats.total }}</strong>
+        <strong>{{ componentCount }}</strong>
         <span>组件</span>
       </li>
       <li>
