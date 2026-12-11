@@ -50,7 +50,9 @@ function serve() {
         return
       }
       if (existsSync(file) && extname(file)) {
-        res.writeHead(200, { 'Content-Type': MIME[extname(file).toLowerCase()] ?? 'application/octet-stream' })
+        res.writeHead(200, {
+          'Content-Type': MIME[extname(file).toLowerCase()] ?? 'application/octet-stream',
+        })
         res.end(await readFile(file))
         return
       }
@@ -77,9 +79,7 @@ function chromePath() {
   ].filter(Boolean)
   const found = candidates.find((p) => existsSync(p))
   if (!found) {
-    throw new Error(
-      'No Chrome or Edge found. Install one, or set CHROME_PATH to the executable.',
-    )
+    throw new Error('No Chrome or Edge found. Install one, or set CHROME_PATH to the executable.')
   }
   return found
 }
@@ -122,7 +122,9 @@ async function main() {
   let done = 0
 
   for (const path of list) {
-    await page.goto(`http://127.0.0.1:${port}${path}`, { waitUntil: 'networkidle0', timeout: 30000 })
+    // `load` is enough: the waitForFunction below is the real readiness gate, and
+    // networkidle0 turns flaky when a route keeps a long-lived request open.
+    await page.goto(`http://127.0.0.1:${port}${path}`, { waitUntil: 'load', timeout: 60000 })
     // Wait for the router view to actually mount inside #app.
     await page.waitForFunction(
       () => {
@@ -137,7 +139,8 @@ async function main() {
     const rendered = await page.evaluate(() => ({
       app: document.getElementById('app')?.innerHTML ?? '',
       title: document.title,
-      description: document.querySelector('meta[name="description"]')?.getAttribute('content') ?? '',
+      description:
+        document.querySelector('meta[name="description"]')?.getAttribute('content') ?? '',
     }))
 
     const html = inject(shell, { ...rendered, path })
@@ -170,10 +173,7 @@ function inject(shell, { app, title, description, path }) {
     )
   }
   const url = `https://ui.xfzh.top${path === '/' ? '/' : path}`
-  out = out.replace(
-    /<link\s+rel="canonical"[\s\S]*?\/?>/,
-    `<link rel="canonical" href="${url}">`,
-  )
+  out = out.replace(/<link\s+rel="canonical"[\s\S]*?\/?>/, `<link rel="canonical" href="${url}">`)
   return out
 }
 

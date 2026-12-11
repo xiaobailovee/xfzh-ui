@@ -81,6 +81,20 @@ import TreeBasic from './examples/tree/Basic.vue'
 import treeBasicSrc from './examples/tree/Basic.vue?raw'
 import TreeSelect from './examples/tree/Select.vue'
 import treeSelectSrc from './examples/tree/Select.vue?raw'
+import TreeCheckable from './examples/tree/Checkable.vue'
+import treeCheckableSrc from './examples/tree/Checkable.vue?raw'
+import TreeMultiple from './examples/tree/Multiple.vue'
+import treeMultipleSrc from './examples/tree/Multiple.vue?raw'
+import TreeLineIcon from './examples/tree/LineIcon.vue'
+import treeLineIconSrc from './examples/tree/LineIcon.vue?raw'
+import TreeFilter from './examples/tree/Filter.vue'
+import treeFilterSrc from './examples/tree/Filter.vue?raw'
+import TreeDraggable from './examples/tree/Draggable.vue'
+import treeDraggableSrc from './examples/tree/Draggable.vue?raw'
+import TreeLazy from './examples/tree/Lazy.vue'
+import treeLazySrc from './examples/tree/Lazy.vue?raw'
+import TreeVirtual from './examples/tree/Virtual.vue'
+import treeVirtualSrc from './examples/tree/Virtual.vue?raw'
 import SkeletonBasic from './examples/skeleton/Basic.vue'
 import skeletonBasicSrc from './examples/skeleton/Basic.vue?raw'
 import SkeletonMix from './examples/skeleton/Mix.vue'
@@ -243,9 +257,7 @@ export const displayDemos: Record<string, DemoEntry[]> = {
     { title: '触发方式', component: PopoverTrigger, source: popoverTriggerSrc },
     { title: '不同位置', component: PopoverPlacement, source: popoverPlacementSrc },
   ],
-  popconfirm: [
-    { title: '基础用法', component: PopconfirmBasic, source: popconfirmBasicSrc },
-  ],
+  popconfirm: [{ title: '基础用法', component: PopconfirmBasic, source: popconfirmBasicSrc }],
   drawer: [
     { title: '基础用法', component: DrawerBasic, source: drawerBasicSrc },
     { title: '方向', component: DrawerPlacement, source: drawerPlacementSrc },
@@ -265,6 +277,13 @@ export const displayDemos: Record<string, DemoEntry[]> = {
   tree: [
     { title: '基础用法', component: TreeBasic, source: treeBasicSrc },
     { title: '节点选中', component: TreeSelect, source: treeSelectSrc },
+    { title: '复选框', component: TreeCheckable, source: treeCheckableSrc },
+    { title: '多选', component: TreeMultiple, source: treeMultipleSrc },
+    { title: '连接线与图标', component: TreeLineIcon, source: treeLineIconSrc },
+    { title: '搜索过滤', component: TreeFilter, source: treeFilterSrc },
+    { title: '拖拽排序', component: TreeDraggable, source: treeDraggableSrc },
+    { title: '异步加载', component: TreeLazy, source: treeLazySrc },
+    { title: '虚拟滚动', component: TreeVirtual, source: treeVirtualSrc },
   ],
   skeleton: [
     { title: '基础用法', component: SkeletonBasic, source: skeletonBasicSrc },

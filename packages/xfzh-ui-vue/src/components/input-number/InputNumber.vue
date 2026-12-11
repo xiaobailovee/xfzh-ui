@@ -26,8 +26,10 @@ const { disabled, size, status, notify } = useFormControl(props)
 const inputRef = ref<HTMLInputElement | null>(null)
 const editing = ref(false)
 const text = ref('')
-let holdTimer: number | undefined
-let repeatTimer: number | undefined
+// Handles are typed against the platform timers, not `number`: the value comes
+// from window.setTimeout/setInterval and must stay cleared on unmount.
+let holdTimer: ReturnType<typeof setTimeout> | undefined
+let repeatTimer: ReturnType<typeof setInterval> | undefined
 
 function decimalsOf(step: number) {
   const textStep = String(step)
@@ -117,6 +119,9 @@ function stopHold() {
 
 function startHold(direction: 1 | -1) {
   if (disabled.value || props.readonly) return
+  // A second press before the repeat kicks in must not orphan the pending timer,
+  // otherwise it fires after unmount when no window exists.
+  stopHold()
   stepBy(direction)
   holdTimer = window.setTimeout(() => {
     repeatTimer = window.setInterval(() => stepBy(direction), 80)

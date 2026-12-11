@@ -2434,17 +2434,154 @@ export const apis: Record<string, ApiSection[]> = {
       rows: [
         { name: 'data', desc: '树形数据', type: 'XfTreeNodeData[]', default: '[]' },
         { name: 'defaultExpandAll', desc: '默认展开全部节点', type: 'boolean', default: 'false' },
-        { name: 'defaultExpandedKeys', desc: '默认展开的节点 key', type: 'Array<string | number>' },
+        {
+          name: 'defaultExpandedKeys',
+          desc: '默认展开的节点 key（非受控）',
+          type: 'Array<string | number>',
+        },
+        {
+          name: 'expandedKeys',
+          desc: '受控展开的节点 key，提供后展开状态完全由外部驱动',
+          type: 'Array<string | number>',
+        },
         { name: 'selectable', desc: '节点可选中', type: 'boolean', default: 'true' },
-        { name: 'selectedKey', desc: '当前选中节点的 key，支持 v-model:selectedKey。再次点击已选中的节点会取消选中', type: 'string | number' },
+        { name: 'multiple', desc: '允许选中多个节点', type: 'boolean', default: 'false' },
+        {
+          name: 'selectedKey',
+          desc: '单选时选中节点的 key，支持 v-model:selectedKey。再次点击已选中的节点会取消选中',
+          type: 'string | number',
+        },
+        {
+          name: 'selectedKeys',
+          desc: '多选时选中节点的 key 列表，支持 v-model:selectedKeys',
+          type: 'Array<string | number>',
+        },
+        {
+          name: 'defaultSelectedKeys',
+          desc: '默认选中的节点 key（非受控）',
+          type: 'Array<string | number>',
+        },
+        { name: 'checkable', desc: '显示复选框', type: 'boolean', default: 'false' },
+        {
+          name: 'checkedKeys',
+          desc: '受控的勾选 key，支持 v-model:checkedKeys',
+          type: 'Array<string | number>',
+        },
+        {
+          name: 'defaultCheckedKeys',
+          desc: '默认勾选的节点 key（非受控）',
+          type: 'Array<string | number>',
+        },
+        {
+          name: 'checkStrictly',
+          desc: '父子勾选互不联动。关闭时勾选父节点会带上整个子树，并自动推导父级的勾选与半选状态',
+          type: 'boolean',
+          default: 'false',
+        },
+        { name: 'showLine', desc: '显示连接线', type: 'boolean', default: 'false' },
+        {
+          name: 'showIcon',
+          desc: '显示节点图标，读取数据里的 icon 字段',
+          type: 'boolean',
+          default: 'false',
+        },
+        {
+          name: 'draggable',
+          desc: '允许拖拽节点，配合 drop 事件自行调整数据',
+          type: 'boolean',
+          default: 'false',
+        },
+        {
+          name: 'loadData',
+          desc: '展开空节点时异步加载子节点，同一节点只加载一次',
+          type: '(node: XfTreeNodeData) => Promise<void>',
+        },
+        {
+          name: 'loadedKeys',
+          desc: '已加载完成的节点 key，受控时与 loadData 配合',
+          type: 'Array<string | number>',
+        },
+        {
+          name: 'filterTreeNode',
+          desc: '过滤节点，返回 true 的节点保留，其祖先与后代一并显示',
+          type: '(query: string, node: XfTreeNodeData) => boolean',
+        },
+        {
+          name: 'searchValue',
+          desc: '过滤关键词，配合 filterTreeNode 使用',
+          type: 'string',
+          default: "''",
+        },
+        { name: 'height', desc: '虚拟滚动容器高度，传入该值即开启虚拟滚动', type: 'number' },
+        { name: 'itemHeight', desc: '虚拟滚动时每行高度', type: 'number', default: '28' },
+        { name: 'blockNode', desc: '整行作为点击区域', type: 'boolean', default: 'true' },
       ],
     },
     {
       title: 'XfTree Events',
       rows: [
-        { name: 'update:selectedKey', desc: '选中节点变化', type: '(key: string | number | undefined) => void' },
-        { name: 'select', desc: '点击节点', type: '(node: XfTreeNodeData) => void' },
-        { name: 'expand', desc: '节点展开或收起', type: '(expandedKeys: Array<string | number>, node: XfTreeNodeData) => void' },
+        {
+          name: 'update:selectedKey',
+          desc: '单选时选中节点变化，取消时返回 undefined',
+          type: '(key: string | number | undefined) => void',
+        },
+        {
+          name: 'update:selectedKeys',
+          desc: '选中节点列表变化',
+          type: '(keys: Array<string | number>) => void',
+        },
+        {
+          name: 'update:checkedKeys',
+          desc: '勾选节点变化',
+          type: '(keys: Array<string | number>) => void',
+        },
+        {
+          name: 'update:expandedKeys',
+          desc: '展开节点变化',
+          type: '(keys: Array<string | number>) => void',
+        },
+        {
+          name: 'select',
+          desc: '选中节点时触发，取消选中不触发',
+          type: '(node: XfTreeNodeData, selected: boolean) => void',
+        },
+        {
+          name: 'check',
+          desc: '勾选状态变化',
+          type: '(keys: Array<string | number>, node: XfTreeNodeData, checked: boolean) => void',
+        },
+        {
+          name: 'expand',
+          desc: '节点展开或收起',
+          type: '(expandedKeys: Array<string | number>, node: XfTreeNodeData) => void',
+        },
+        {
+          name: 'dragstart',
+          desc: '开始拖拽节点',
+          type: '(info: { dragKey: string | number }) => void',
+        },
+        {
+          name: 'drop',
+          desc: '节点放下。position 为 before、after 或 inside，需自行更新 data',
+          type: '(info: { dragKey: string | number; dropKey: string | number; position: "before" | "after" | "inside" }) => void',
+        },
+      ],
+    },
+    {
+      title: 'XfTree Slots',
+      rows: [{ name: 'default', desc: '自定义节点内容，作用域参数为 { node }', type: 'slot' }],
+    },
+    {
+      title: 'XfTree Expose',
+      rows: [
+        { name: 'expandAll', desc: '展开全部节点', type: '() => void' },
+        { name: 'collapseAll', desc: '收起全部节点', type: '() => void' },
+        { name: 'getAllKeys', desc: '取得全部节点的 key', type: '() => Array<string | number>' },
+        {
+          name: 'findNode',
+          desc: '按 key 查找节点数据',
+          type: '(key: string | number) => XfTreeNodeData | undefined',
+        },
       ],
     },
     {
@@ -2452,7 +2589,14 @@ export const apis: Record<string, ApiSection[]> = {
       rows: [
         { name: 'key', desc: '唯一标识', type: 'string | number' },
         { name: 'label', desc: '节点文字', type: 'string' },
-        { name: 'disabled', desc: '禁用节点：不可选中，展开仍可用', type: 'boolean' },
+        { name: 'disabled', desc: '禁用节点：不可选中、不可勾选，展开仍可用', type: 'boolean' },
+        { name: 'disableCheckbox', desc: '仅禁用该节点的复选框', type: 'boolean' },
+        { name: 'icon', desc: '节点图标名，showIcon 为 true 时显示', type: 'string' },
+        {
+          name: 'isLeaf',
+          desc: '是否叶子节点。未提供 children 时据此决定是否显示展开箭头',
+          type: 'boolean',
+        },
         { name: 'children', desc: '子节点', type: 'XfTreeNodeData[]' },
       ],
     },

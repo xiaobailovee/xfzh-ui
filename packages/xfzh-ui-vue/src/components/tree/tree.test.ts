@@ -35,7 +35,9 @@ function rows() {
 }
 
 function rowByLabel(label: string) {
-  const row = rows().find((item) => item.querySelector('.xf-tree__label')?.textContent?.trim() === label)
+  const row = rows().find(
+    (item) => item.querySelector('.xf-tree__label')?.textContent?.trim() === label,
+  )
   if (!row) throw new Error(`node not found: ${label}`)
   return row
 }
@@ -119,9 +121,7 @@ describe('XfTree', () => {
       {
         key: 'root',
         label: '根',
-        children: [
-          { key: 'mid', label: '中层', children: [{ key: 'leaf', label: '叶子' }] },
-        ],
+        children: [{ key: 'mid', label: '中层', children: [{ key: 'leaf', label: '叶子' }] }],
       },
     ]
     mount(XfTree, { props: { data: deep, defaultExpandAll: true }, attachTo: document.body })

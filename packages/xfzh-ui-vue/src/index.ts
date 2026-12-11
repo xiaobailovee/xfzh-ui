@@ -377,7 +377,15 @@ export type {
   XfDescriptionsProps,
 } from './components/descriptions/descriptions'
 export type { XfListItemProps, XfListProps } from './components/list'
-export type { XfTreeNodeData, XfTreeNodeKey, XfTreeNodeOption, XfTreeProps } from './components/tree'
+export type {
+  XfTreeDropInfo,
+  XfTreeDropPosition,
+  XfTreeExpose,
+  XfTreeNodeData,
+  XfTreeNodeKey,
+  XfTreeNodeOption,
+  XfTreeProps,
+} from './components/tree'
 export type { XfSkeletonProps } from './components/skeleton'
 export type { XfCarouselArrow, XfCarouselEffect, XfCarouselIndicatorShape, XfCarouselProps } from './components/carousel'
 export type { XfEmptyProps } from './components/empty'

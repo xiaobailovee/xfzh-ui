@@ -1,18 +1,40 @@
+@use '@xfzh/theme/mixins' as *;
+
 .xf-tree {
   box-sizing: border-box;
   padding: 4px 0;
   border-radius: var(--xf-radius-m);
   font-size: var(--xf-font-size-m);
   color: var(--xf-color-text);
+
+  &.is-block-node &__row {
+    // Whole row is the hit target; this is the default and matches Ant Design.
+  }
+
+  &__virtual {
+    overflow: auto;
+    contain: strict;
+  }
+
+  &__virtual-inner {
+    position: relative;
+  }
+}
+
+.xf-tree__node {
+  &.is-dragging > .xf-tree__row {
+    opacity: 0.45;
+  }
 }
 
 .xf-tree__row {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 6px;
   box-sizing: border-box;
+  min-height: 32px;
   padding-right: 8px;
-  height: 32px;
   line-height: 1.5;
   cursor: pointer;
   user-select: none;
@@ -35,6 +57,33 @@
       background: transparent;
     }
   }
+
+  /* Drop indicator: a line for reordering, a full outline for nesting inside. */
+  &[data-drop-position='before']::before,
+  &[data-drop-position='after']::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    left: 0;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--xf-color-primary);
+    pointer-events: none;
+  }
+
+  &[data-drop-position='before']::before {
+    top: 0;
+  }
+
+  &[data-drop-position='after']::after {
+    bottom: 0;
+  }
+
+  &[data-drop-position='inside'] {
+    outline: 1px solid var(--xf-color-primary);
+    outline-offset: -1px;
+    background: color-mix(in srgb, var(--xf-color-primary) 8%, transparent);
+  }
 }
 
 .xf-tree__indent {
@@ -42,22 +91,24 @@
 }
 
 .xf-tree__arrow {
-  appearance: none;
+  @include xf-reset-button;
+
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
   width: 20px;
   height: 20px;
-  padding: 0;
-  border: 0;
   border-radius: var(--xf-radius-s);
-  background: transparent;
   color: var(--xf-color-text-tertiary);
   cursor: pointer;
   transition:
     transform var(--xf-duration-normal) var(--xf-easing),
     color var(--xf-duration-fast) var(--xf-easing);
+
+  &:hover {
+    color: var(--xf-color-text-secondary);
+  }
 
   &.is-open {
     transform: rotate(90deg);
@@ -66,6 +117,71 @@
   &.is-leaf {
     visibility: hidden;
   }
+
+  &.is-loading {
+    transform: none;
+  }
+}
+
+.xf-tree__spinner {
+  animation: xf-tree-spin 0.8s linear infinite;
+}
+
+@keyframes xf-tree-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Checkbox: a small square rendered inline so it works without the form control. */
+.xf-tree__checkbox {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--xf-color-border-strong);
+  border-radius: 3px;
+  background: var(--xf-color-bg-elevated);
+  cursor: pointer;
+  transition:
+    background-color var(--xf-duration-fast) var(--xf-easing),
+    border-color var(--xf-duration-fast) var(--xf-easing);
+
+  &:hover {
+    border-color: var(--xf-color-primary);
+  }
+
+  &.is-checked,
+  &.is-indeterminate {
+    border-color: var(--xf-color-primary);
+    background: var(--xf-color-primary);
+    color: var(--xf-color-text-inverse);
+  }
+
+  &[aria-disabled='true'] {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  &:focus-visible {
+    @include xf-focus-ring;
+  }
+}
+
+.xf-tree__checkbox-dash {
+  display: block;
+  width: 8px;
+  height: 2px;
+  border-radius: 1px;
+  background: currentcolor;
+}
+
+.xf-tree__icon {
+  flex-shrink: 0;
+  color: var(--xf-color-text-secondary);
 }
 
 .xf-tree__label {
@@ -90,9 +206,44 @@
   overflow: hidden;
 }
 
+/*
+ * Connection lines.
+ *
+ * A vertical line is drawn on each child group, plus a short elbow per row. Using
+ * pseudo-elements keeps it independent of indentation depth.
+ */
+.xf-tree.is-show-line {
+  .xf-tree__group-inner {
+    position: relative;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 19px;
+      border-left: 1px solid var(--xf-color-border);
+    }
+  }
+
+  .xf-tree__row::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 19px;
+    width: 12px;
+    border-top: 1px solid var(--xf-color-border);
+    pointer-events: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .xf-tree__group,
   .xf-tree__arrow {
     transition: none;
+  }
+
+  .xf-tree__spinner {
+    animation: none;
   }
 }
