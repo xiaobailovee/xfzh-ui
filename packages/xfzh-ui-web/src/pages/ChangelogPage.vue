@@ -23,7 +23,7 @@ async function onTabChange() {
           <xf-timeline-item time="2026-12-10">
             <template #title>
               <span class="doc-changelog__ver" data-doc-toc data-toc-title="1.0.1">1.0.1</span>
-              <span class="doc-changelog__kind">问题修复</span>
+              <xf-tag type="warning" size="sm" round>问题修复</xf-tag>
             </template>
             <ul>
               <li>修复按需自动导入的解析器注入了不存在的主题包，导致构建报错的问题</li>
@@ -32,7 +32,7 @@ async function onTabChange() {
           <xf-timeline-item time="2026-12-10" hollow>
             <template #title>
               <span class="doc-changelog__ver" data-doc-toc data-toc-title="1.0.0">1.0.0</span>
-              <span class="doc-changelog__kind">正式发布</span>
+              <xf-tag type="success" size="sm" round>正式发布</xf-tag>
             </template>
             <ul>
               <li>组件库发布至 npm，包名为 <code>@xfzh/ui</code></li>
@@ -48,7 +48,7 @@ async function onTabChange() {
           <xf-timeline-item time="2026-10-09">
             <template #title>
               <span class="doc-changelog__ver" data-doc-toc data-toc-title="0.4.2">0.4.2</span>
-              <span class="doc-changelog__kind">日常更新</span>
+              <xf-tag size="sm" round>日常更新</xf-tag>
             </template>
             <ul>
               <li>新增二维码组件</li>
@@ -61,7 +61,7 @@ async function onTabChange() {
           <xf-timeline-item time="2026-10-03" hollow>
             <template #title>
               <span class="doc-changelog__ver" data-doc-toc data-toc-title="0.4.1">0.4.1</span>
-              <span class="doc-changelog__kind">日常更新</span>
+              <xf-tag size="sm" round>日常更新</xf-tag>
             </template>
             <ul>
               <li>新增二维码组件</li>
@@ -73,7 +73,7 @@ async function onTabChange() {
           <xf-timeline-item time="2026-10-03">
             <template #title>
               <span class="doc-changelog__ver" data-doc-toc data-toc-title="0.4.0">0.4.0</span>
-              <span class="doc-changelog__kind">阶段更新</span>
+              <xf-tag type="primary" size="sm" round>阶段更新</xf-tag>
             </template>
             <ul>
               <li>新增步骤条组件</li>
@@ -87,7 +87,7 @@ async function onTabChange() {
           <xf-timeline-item time="2026-10-03" hollow>
             <template #title>
               <span class="doc-changelog__ver" data-doc-toc data-toc-title="0.3.14">0.3.14</span>
-              <span class="doc-changelog__kind">日常更新</span>
+              <xf-tag size="sm" round>日常更新</xf-tag>
             </template>
             <ul>
               <li>新增统计数值组件</li>
@@ -99,7 +99,7 @@ async function onTabChange() {
           <xf-timeline-item time="2026-10-03" hollow>
             <template #title>
               <span class="doc-changelog__ver" data-doc-toc data-toc-title="0.3.13">0.3.13</span>
-              <span class="doc-changelog__kind">日常更新</span>
+              <xf-tag size="sm" round>日常更新</xf-tag>
             </template>
             <ul>
               <li>新增弹性布局组件</li>
@@ -111,7 +111,7 @@ async function onTabChange() {
           <xf-timeline-item time="2026-09-30" hollow>
             <template #title>
               <span class="doc-changelog__ver" data-doc-toc data-toc-title="0.3.12">0.3.12</span>
-              <span class="doc-changelog__kind">日常更新</span>
+              <xf-tag size="sm" round>日常更新</xf-tag>
             </template>
             <ul>
               <li>新增进度条组件</li>
@@ -123,7 +123,7 @@ async function onTabChange() {
           <xf-timeline-item time="2026-09-30" hollow>
             <template #title>
               <span class="doc-changelog__ver" data-doc-toc data-toc-title="0.3.11">0.3.11</span>
-              <span class="doc-changelog__kind">日常更新</span>
+              <xf-tag size="sm" round>日常更新</xf-tag>
             </template>
             <ul>
               <li>新增列表组件</li>
@@ -135,7 +135,7 @@ async function onTabChange() {
           <xf-timeline-item time="2026-09-30" hollow>
             <template #title>
               <span class="doc-changelog__ver" data-doc-toc data-toc-title="0.3.10">0.3.10</span>
-              <span class="doc-changelog__kind">日常更新</span>
+              <xf-tag size="sm" round>日常更新</xf-tag>
             </template>
             <ul>
               <li>新增抽屉组件</li>
@@ -145,7 +145,7 @@ async function onTabChange() {
           <xf-timeline-item time="2026-09-24" hollow>
             <template #title>
               <span class="doc-changelog__ver" data-doc-toc data-toc-title="0.3.9">0.3.9</span>
-              <span class="doc-changelog__kind">日常更新</span>
+              <xf-tag size="sm" round>日常更新</xf-tag>
             </template>
             <ul>
               <li>新增空状态组件</li>
@@ -157,7 +157,7 @@ async function onTabChange() {
           <xf-timeline-item time="2026-09-24" hollow>
             <template #title>
               <span class="doc-changelog__ver" data-doc-toc data-toc-title="0.3.8">0.3.8</span>
-              <span class="doc-changelog__kind">日常更新</span>
+              <xf-tag size="sm" round>日常更新</xf-tag>
             </template>
             <ul>
               <li>Badge：角标可拖动，拉离原位后松手即已读，拖动时有黏性拉伸与回弹</li>
@@ -166,7 +166,7 @@ async function onTabChange() {
           <xf-timeline-item time="2026-09-24" hollow>
             <template #title>
               <span class="doc-changelog__ver" data-doc-toc data-toc-title="0.3.7">0.3.7</span>
-              <span class="doc-changelog__kind">日常更新</span>
+              <xf-tag size="sm" round>日常更新</xf-tag>
             </template>
             <ul>
               <li>新增标签组件</li>
@@ -177,7 +177,7 @@ async function onTabChange() {
           <xf-timeline-item time="2026-09-24" hollow>
             <template #title>
               <span class="doc-changelog__ver" data-doc-toc data-toc-title="0.3.6">0.3.6</span>
-              <span class="doc-changelog__kind">日常更新</span>
+              <xf-tag size="sm" round>日常更新</xf-tag>
             </template>
             <ul>
               <li>新增头像组件</li>
@@ -187,7 +187,7 @@ async function onTabChange() {
           <xf-timeline-item time="2026-09-24" hollow>
             <template #title>
               <span class="doc-changelog__ver" data-doc-toc data-toc-title="0.3.5">0.3.5</span>
-              <span class="doc-changelog__kind">日常更新</span>
+              <xf-tag size="sm" round>日常更新</xf-tag>
             </template>
             <ul>
               <li>Calendar：日期居中。保留上一年、上一月、下一月、下一年，也可点顶部年月直接选择，点面板外关闭。离开今天后可返回。选中、当天和外观可配置</li>
@@ -196,7 +196,7 @@ async function onTabChange() {
           <xf-timeline-item time="2026-09-24" hollow>
             <template #title>
               <span class="doc-changelog__ver" data-doc-toc data-toc-title="0.3.4">0.3.4</span>
-              <span class="doc-changelog__kind">日常更新</span>
+              <xf-tag size="sm" round>日常更新</xf-tag>
             </template>
             <ul>
               <li>Calendar：可按导入的日期标注休假和调休，组件不会请求外网</li>
@@ -205,7 +205,7 @@ async function onTabChange() {
           <xf-timeline-item time="2026-09-24" hollow>
             <template #title>
               <span class="doc-changelog__ver" data-doc-toc data-toc-title="0.3.3">0.3.3</span>
-              <span class="doc-changelog__kind">日常更新</span>
+              <xf-tag size="sm" round>日常更新</xf-tag>
             </template>
             <ul>
               <li>Calendar：可在日期下标出二十四节气、传统节日、法定节日与纪念日</li>
@@ -214,7 +214,7 @@ async function onTabChange() {
           <xf-timeline-item time="2026-09-24" hollow>
             <template #title>
               <span class="doc-changelog__ver" data-doc-toc data-toc-title="0.3.2">0.3.2</span>
-              <span class="doc-changelog__kind">日常更新</span>
+              <xf-tag size="sm" round>日常更新</xf-tag>
             </template>
             <ul>
               <li>Calendar：按月或按年展示日期，可自定义单元格并限制可选范围</li>
@@ -223,7 +223,7 @@ async function onTabChange() {
           <xf-timeline-item time="2026-09-24" hollow>
             <template #title>
               <span class="doc-changelog__ver" data-doc-toc data-toc-title="0.3.1">0.3.1</span>
-              <span class="doc-changelog__kind">日常更新</span>
+              <xf-tag size="sm" round>日常更新</xf-tag>
             </template>
             <ul>
               <li>DatePicker：选择日期、周、月、季度、年或范围，可带时间与快捷项</li>
@@ -233,7 +233,7 @@ async function onTabChange() {
           <xf-timeline-item time="2026-09-24">
             <template #title>
               <span class="doc-changelog__ver" data-doc-toc data-toc-title="0.3.0">0.3.0</span>
-              <span class="doc-changelog__kind">阶段更新</span>
+              <xf-tag type="primary" size="sm" round>阶段更新</xf-tag>
             </template>
             <ul>
               <li>Form：对齐、栅格与行内布局，校验规则、动态项、反馈与提交。星号位置、标签后缀、状态图标和行内错误可配置</li>
@@ -259,7 +259,7 @@ async function onTabChange() {
           <xf-timeline-item time="2026-09-23" hollow>
             <template #title>
               <span class="doc-changelog__ver" data-doc-toc data-toc-title="0.2.1">0.2.1</span>
-              <span class="doc-changelog__kind">日常更新</span>
+              <xf-tag size="sm" round>日常更新</xf-tag>
             </template>
             <ul>
               <li>Modal：在当前页面上打开内容层。底部按钮可按确定、取消或 actions 配置，也可整段替换；支持遮罩、键盘、滚动锁定、拖拽、全屏与关闭前回调</li>
@@ -268,7 +268,7 @@ async function onTabChange() {
           <xf-timeline-item time="2026-09-22">
             <template #title>
               <span class="doc-changelog__ver" data-doc-toc data-toc-title="0.2.0">0.2.0</span>
-              <span class="doc-changelog__kind">阶段更新</span>
+              <xf-tag type="primary" size="sm" round>阶段更新</xf-tag>
             </template>
             <ul>
               <li>Grid：24 栏 Row / Col，支持间距、对齐、偏移、响应式断点、嵌套、Flex 填充、排序推移与自定义栏数</li>
@@ -282,7 +282,7 @@ async function onTabChange() {
           <xf-timeline-item time="2026-09-21" hollow>
             <template #title>
               <span class="doc-changelog__ver" data-doc-toc data-toc-title="0.1.2">0.1.2</span>
-              <span class="doc-changelog__kind">日常更新</span>
+              <xf-tag size="sm" round>日常更新</xf-tag>
             </template>
             <ul>
               <li>Switch：布尔切换，支持尺寸、禁用、加载与自定义开/关颜色</li>
@@ -293,7 +293,7 @@ async function onTabChange() {
           <xf-timeline-item time="2026-09-15" hollow>
             <template #title>
               <span class="doc-changelog__ver" data-doc-toc data-toc-title="0.1.1">0.1.1</span>
-              <span class="doc-changelog__kind">日常更新</span>
+              <xf-tag size="sm" round>日常更新</xf-tag>
             </template>
             <ul>
               <li>ThemeToggle：亮暗切换，支持圆形扩散、四向与四角对角擦除、栅格、风车、双开门、菱形、矩形、十字展开、百叶窗、扇形、四角扩散、旋涡与淡入。文档站右上角使用点击处扩散</li>
@@ -302,7 +302,7 @@ async function onTabChange() {
           <xf-timeline-item time="2026-09-15">
             <template #title>
               <span class="doc-changelog__ver" data-doc-toc data-toc-title="0.1.0">0.1.0</span>
-              <span class="doc-changelog__kind">阶段更新</span>
+              <xf-tag type="primary" size="sm" round>阶段更新</xf-tag>
             </template>
             <ul>
               <li>Table：排序、筛选、固定表头与列、展开行、树形、虚拟滚动、合计、分页、表头分组与单元格合并。工具栏、列设置、刷新与全屏为增量能力</li>
@@ -314,7 +314,7 @@ async function onTabChange() {
           <xf-timeline-item time="2026-09-15" hollow>
             <template #title>
               <span class="doc-changelog__ver" data-doc-toc data-toc-title="0.0.2">0.0.2</span>
-              <span class="doc-changelog__kind">日常更新</span>
+              <xf-tag size="sm" round>日常更新</xf-tag>
             </template>
             <ul>
               <li>BackTop：滚动超过设定高度后显示，点击返回顶部</li>
@@ -325,7 +325,7 @@ async function onTabChange() {
           <xf-timeline-item time="2026-09-15">
             <template #title>
               <span class="doc-changelog__ver" data-doc-toc data-toc-title="0.0.1">0.0.1</span>
-              <span class="doc-changelog__kind">初始版本</span>
+              <xf-tag type="info" size="sm" round>初始版本</xf-tag>
             </template>
             <ul>
               <li>初始化 pnpm monorepo：theme、icons、vue、web</li>
@@ -347,10 +347,15 @@ async function onTabChange() {
   letter-spacing: 0.02em;
 }
 
-.doc-changelog__kind {
-  margin-left: 8px;
-  color: var(--xf-color-text-tertiary);
-  font-size: var(--xf-font-size-s);
+/* Keep the version and its status tag on one baseline. */
+.doc-changelog :deep(.xf-timeline__title) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.doc-changelog :deep(.xf-tag) {
   font-weight: 400;
 }
 

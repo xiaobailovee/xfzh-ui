@@ -1008,7 +1008,7 @@ export const apis: Record<string, ApiSection[]> = {
       title: 'XfTimelineItem Slots',
       rows: [
         { name: 'default', desc: '正文', type: 'slot' },
-        { name: 'title', desc: '标题，优先于 title 属性', type: 'slot' },
+        { name: 'title', desc: '标题，优先于 title 属性。可放入 XfTag 显示状态', type: 'slot' },
         { name: 'time', desc: '时间，优先于 time 属性', type: 'slot' },
         { name: 'dot', desc: '自定义节点', type: 'slot' }
 ],

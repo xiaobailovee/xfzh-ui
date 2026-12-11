@@ -394,6 +394,8 @@ import TimelineSize from './examples/timeline/Size.vue'
 import timelineSizeSrc from './examples/timeline/Size.vue?raw'
 import TimelineSlot from './examples/timeline/Slot.vue'
 import timelineSlotSrc from './examples/timeline/Slot.vue?raw'
+import TimelineStatus from './examples/timeline/Status.vue'
+import timelineStatusSrc from './examples/timeline/Status.vue?raw'
 
 export interface DemoEntry {
   title: string
@@ -578,6 +580,7 @@ export const demos: Record<string, DemoEntry[]> = {
     { title: '尾节点', component: TimelinePending, source: timelinePendingSrc },
     { title: '不同尺寸', component: TimelineSize, source: timelineSizeSrc },
     { title: '插槽', component: TimelineSlot, source: timelineSlotSrc },
+    { title: '状态标签', component: TimelineStatus, source: timelineStatusSrc },
   ],
   message: [
     { title: '基础用法', component: MessageBasic, source: messageBasicSrc },
