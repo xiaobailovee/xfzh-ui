@@ -11,3 +11,6 @@ coverage
 !.vscode/extensions.json
 .zcode
 packages/xfzh-ui-web/src/public/playground-vendor/
+
+# 本地发版手册，不入库
+PUBLISHING.md

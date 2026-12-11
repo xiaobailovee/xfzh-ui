@@ -2,9 +2,9 @@
   <article class="doc-prose">
     <h1>暗色模式</h1>
     <p>
-      组件库内置亮色与暗色两套变量。切换主题时只需改变
+      组件库内置亮色与暗色两套变量。切换主题时只需修改
       <code>data-theme</code>
-      或
+      属性或
       <code>ConfigProvider</code>
       的
       <code>theme</code>，组件颜色会随 CSS 变量更新。

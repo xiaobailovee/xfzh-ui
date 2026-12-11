@@ -1,9 +1,20 @@
 import { mount } from '@vue/test-utils'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
 import XfInputNumber from './InputNumber.vue'
 
-const mountNumber = (props: Record<string, unknown> = {}) =>
-  mount(XfInputNumber, { props })
+// Pressing a step button starts a hold timer that outlives the assertion and would
+// fire against a torn-down jsdom. Track the wrappers so each test unmounts them.
+const mounted: ReturnType<typeof mount>[] = []
+
+const mountNumber = (props: Record<string, unknown> = {}) => {
+  const wrapper = mount(XfInputNumber, { props })
+  mounted.push(wrapper)
+  return wrapper
+}
+
+afterEach(() => {
+  mounted.splice(0).forEach((wrapper) => wrapper.unmount())
+})
 
 const inner = (wrapper: ReturnType<typeof mountNumber>) =>
   wrapper.get('.xf-input-number__inner').element as HTMLInputElement

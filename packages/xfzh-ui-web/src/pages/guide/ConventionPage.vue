@@ -6,11 +6,11 @@ import LocaleBasic from '../../examples/locale/Basic.vue'
   <article class="doc-prose">
     <h1>国际化</h1>
     <p>
-      组件内置中文与英文文案，默认使用中文。通过
+      组件的内置文案提供中文与英文两种语言，默认使用中文。通过
       <code>ConfigProvider</code>
       的
       <code>locale</code>
-      切换语言。语言包不是独立组件。
+      属性切换。语言包以对象形式导出，不是独立组件。
     </p>
     <h2>切换语言</h2>
     <p>
@@ -18,7 +18,7 @@ import LocaleBasic from '../../examples/locale/Basic.vue'
       可传入
       <code>zhCN</code>、<code>en</code>
       ，或
-      <code>'zh-CN'</code>、<code>'en'</code>。未设置时使用中文。
+      <code>'zh-CN'</code>、<code>'en'</code>。未指定时使用中文。
     </p>
     <div class="doc-guide-demo">
       <LocaleBasic />

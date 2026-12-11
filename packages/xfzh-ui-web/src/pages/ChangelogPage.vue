@@ -2,13 +2,24 @@
   <article class="doc-prose doc-changelog">
     <h1>更新日志</h1>
     <xf-timeline>
-      <xf-timeline-item time="2026-10-09">
+      <xf-timeline-item time="2026-12-10">
         <template #title>
-          <span class="doc-changelog__ver" data-doc-toc data-toc-title="1.0.0">1.0.0</span>
-          <span class="doc-changelog__kind">阶段更新</span>
+          <span class="doc-changelog__ver" data-doc-toc data-toc-title="1.0.1">1.0.1</span>
+          <span class="doc-changelog__kind">问题修复</span>
         </template>
         <ul>
-          <li>包版本调整为 1.0.0，组件库发布入口改为 dist</li>
+          <li>修复按需自动导入的解析器注入了不存在的主题包，导致构建报错的问题</li>
+        </ul>
+      </xf-timeline-item>
+      <xf-timeline-item time="2026-12-10" hollow>
+        <template #title>
+          <span class="doc-changelog__ver" data-doc-toc data-toc-title="1.0.0">1.0.0</span>
+          <span class="doc-changelog__kind">正式发布</span>
+        </template>
+        <ul>
+          <li>组件库发布至 npm，包名为 <code>@xfzh/ui</code></li>
+          <li>图标与设计变量内联至主包，安装单个包即可使用</li>
+          <li>导出入口调整为 <code>dist</code></li>
         </ul>
       </xf-timeline-item>
       <xf-timeline-item time="2026-10-09" hollow>
@@ -219,7 +230,7 @@
           <li>Mentions：输入触发符后从列表中插入提及</li>
           <li>Button、Switch、Slider 接入表单的禁用与尺寸</li>
           <li>Modal：主体可放入表单或表格</li>
-          <li>下拉子项之间增加间距，避免选项贴在一起</li>
+          <li>下拉子项之间增加间距，避免选项紧贴</li>
         </ul>
       </xf-timeline-item>
       <xf-timeline-item time="2026-09-23" hollow>
@@ -253,7 +264,7 @@
         <ul>
           <li>Switch：布尔切换，支持尺寸、禁用、加载与自定义开/关颜色</li>
           <li>Slider：在数值区间内拖选，支持步进、间断点、范围、竖向、刻度、提示格式化与尺寸</li>
-          <li>文档示例按可配效果分块展示。已能并排看全的变体不再加开关；连续数值用滑块调节；颜色提供预设与色盘。API 补齐事件与插槽</li>
+          <li>文档示例按可配置项分块展示；连续数值使用滑块调节，颜色提供预设色板与取色器；API 表格补齐事件与插槽</li>
         </ul>
       </xf-timeline-item>
       <xf-timeline-item time="2026-09-15" hollow>

@@ -1321,7 +1321,7 @@ export const apis: Record<string, ApiSection[]> = {
         { name: 'options.mode', desc: '过渡模式，同 transition', type: 'XfThemeTransition', default: "'fade'" },
         { name: 'options.duration', desc: '时长，毫秒', type: 'number', default: '2000' },
         { name: 'options.origin', desc: '扩散原点，视口坐标。circle-click 使用点击位置', type: '{ x: number; y: number }' },
-        { name: 'options.update', desc: '切换时同步更新的回调，会等它完成后再拍新快照', type: '() => void | Promise<void>' }
+        { name: 'options.update', desc: '切换时同步更新的回调，等待其完成后重新生成快照', type: '() => void | Promise<void>' }
 ],
     }
 ],

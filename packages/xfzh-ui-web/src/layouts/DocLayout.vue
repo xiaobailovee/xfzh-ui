@@ -158,6 +158,10 @@ const inGuide = computed(() => route.path.startsWith('/guide') || route.path.sta
         </router-view>
         <footer class="doc-foot">
           <p>溪浮札痕 UI · XF</p>
+          <p>
+            开源协议：MIT ·
+            <a href="https://github.com/xiaobailovee/xfzh-ui" target="_blank" rel="noreferrer">GitHub</a>
+          </p>
           <p>联系方式：<a href="mailto:2876848328@qq.com">2876848328@qq.com</a></p>
           <p>文档站示例图片来源于网络，如涉及侵权请及时联系删除。</p>
           <p>线性图标整理自开源图标路径，仅作组件演示使用。</p>

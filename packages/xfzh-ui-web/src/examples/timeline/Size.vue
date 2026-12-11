@@ -4,8 +4,8 @@ import type { XfSize } from '@xfzh/ui'
 import type { XfTimelineItemData } from '@xfzh/ui'
 
 const items: XfTimelineItemData[] = [
-  { time: '09-15', title: '起笔', content: '第一稿。' },
-  { time: '09-23', title: '刊出', content: '可以对外看了。', icon: 'check' },
+  { time: '09-15', title: '立项', content: '完成首版内容。' },
+  { time: '09-23', title: '发布', content: '通过校验并上线。', icon: 'check' },
 ]
 
 const sizes: { size: XfSize; label: string }[] = [

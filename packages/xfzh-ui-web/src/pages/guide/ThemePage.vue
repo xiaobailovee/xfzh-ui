@@ -2,8 +2,8 @@
   <article class="doc-prose">
     <h1>定制主题</h1>
     <p>
-      颜色、圆角、间距、阴影与动效均定义为 <code>--xf-*</code> CSS 变量，随
-      <code>@xfzh/ui/style.css</code> 一起发布。组件样式只消费这些变量，不写死色值。
+      颜色、圆角、间距、阴影与动效均以 <code>--xf-*</code> CSS 变量定义，随
+      <code>@xfzh/ui/style.css</code> 一同发布。组件样式仅使用这些变量，不包含硬编码色值。
     </p>
     <h2>引入变量</h2>
     <p>完整引入或按需导入时，引入一次组件样式即可，主题变量已包含在该文件中：</p>
@@ -27,7 +27,8 @@
       统一设置，详见
       <router-link to="/guide/dark">暗色模式</router-link>
       与
-      <router-link to="/components/config-provider">全局配置</router-link>。
+      <router-link to="/components/config-provider">全局配置</router-link>
+      页面。
     </p>
   </article>
 </template>

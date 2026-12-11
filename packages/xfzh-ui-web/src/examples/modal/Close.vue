@@ -10,8 +10,8 @@ const preset = ref<Preset>('any')
 const view = computed(() => {
   if (preset.value === 'still') {
     return {
-      title: '遮罩和键盘不关闭',
-      text: '点击遮罩或按 Esc 都不会关闭，请使用关闭按钮。',
+      title: '遮罩与键盘均不关闭',
+      text: '点击遮罩或按 Esc 均不会关闭，请使用关闭按钮。',
       maskClosable: false,
       keyboard: false,
       footer: false,
@@ -21,8 +21,8 @@ const view = computed(() => {
   }
   if (preset.value === 'button') {
     return {
-      title: '只从底部关闭',
-      text: '没有关闭按钮，遮罩和键盘也不会关闭。',
+      title: '仅通过底部按钮关闭',
+      text: '无关闭按钮，遮罩与键盘均不触发关闭。',
       maskClosable: false,
       keyboard: false,
       footer: true,
@@ -32,8 +32,8 @@ const view = computed(() => {
   }
   if (preset.value === 'bare') {
     return {
-      title: '没有遮罩',
-      text: '背后的页面仍可操作。此弹窗只能从关闭按钮或底部按钮关掉。',
+      title: '无遮罩',
+      text: '弹窗后方的页面仍可操作。此弹窗仅可通过关闭按钮或底部按钮关闭。',
       maskClosable: false,
       keyboard: true,
       footer: true,
@@ -42,8 +42,8 @@ const view = computed(() => {
     }
   }
   return {
-    title: '默认可关闭',
-    text: '关闭按钮、点击遮罩和 Esc 都可以关闭。',
+    title: '默认关闭行为',
+    text: '关闭按钮、点击遮罩与 Esc 均可关闭。',
     maskClosable: true,
     keyboard: true,
     footer: false,

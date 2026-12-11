@@ -60,12 +60,12 @@ const manual = highlightCode(
 <template>
   <article class="doc-prose">
     <h1>快速开始</h1>
-    <p>完成安装后，可按完整引入、按需自动导入或手动按需引入三种方式使用。</p>
+    <p>安装完成后，可通过完整引入、按需自动导入或手动引入三种方式使用组件。</p>
 
     <h2>完整引入</h2>
-    <p>在入口文件中注册组件库并引入一次样式文件（主题变量已包含在内）：</p>
+    <p>在入口文件中注册组件库，并引入一次样式文件（主题变量包含在同一文件中）：</p>
     <pre><code v-html="full" /></pre>
-    <p>注册后即可在模板中使用全部组件，例如 <code>&lt;xf-button type="primary"&gt;主要按钮&lt;/xf-button&gt;</code>。</p>
+    <p>注册完成后即可在模板中使用全部组件，例如 <code>&lt;xf-button type="primary"&gt;主要按钮&lt;/xf-button&gt;</code>。</p>
 
     <h2>按需自动导入</h2>
     <p>
@@ -73,22 +73,22 @@ const manual = highlightCode(
       <code>unplugin-vue-components</code>
       与
       <code>unplugin-auto-import</code>，并接入
-      <code>XfzhVueResolver</code>。模板中的组件与脚本中的
+      <code>XfzhVueResolver</code>。模板中的组件以及脚本中的
       <code>message</code>、<code>notification</code>、<code>confirm</code>
-      会按使用注入，无需再调用
+      会按实际使用情况自动引入，无需调用
       <code>app.use(XfzhUI)</code>。
     </p>
     <pre><code>pnpm add -D unplugin-vue-components unplugin-auto-import</code></pre>
     <pre><code v-html="plugin" /></pre>
     <pre><code v-html="usage" /></pre>
     <p>
-      默认会同时注入组件样式与主题变量（两者在同一个文件里）。若只自动导入组件、样式自行控制，请传入
+      解析器默认为每个组件注入组件样式与主题变量。若需自行控制样式引入时机，可传入
       <code>XfzhVueResolver({ importStyle: false })</code>。
     </p>
 
-    <h2>手动按需引入</h2>
-    <p>也可以只引入需要的组件或方法：</p>
+    <h2>手动引入</h2>
+    <p>也可只引入当前页面需要的组件或方法：</p>
     <pre><code v-html="manual" /></pre>
-    <p>默认类名前缀为 <code>xf</code>。样式文件仍需在入口中引入一次。</p>
+    <p>组件类名前缀为 <code>xf</code>。样式文件仍需在入口中引入一次。</p>
   </article>
 </template>

@@ -3,8 +3,8 @@ import { XfCol, XfRow, XfTimeline } from '@xfzh/ui'
 import type { XfTimelineItemData } from '@xfzh/ui'
 
 const items: XfTimelineItemData[] = [
-  { time: '2026-09-15', title: '初稿', content: '先把结构写出来。' },
-  { time: '2026-09-22', title: '定稿', content: '按章节收束。' },
+  { time: '2026-09-15', title: '初稿', content: '确定章节结构与内容范围。' },
+  { time: '2026-09-22', title: '定稿', content: '按章节顺序完成修订。' },
 ]
 </script>
 

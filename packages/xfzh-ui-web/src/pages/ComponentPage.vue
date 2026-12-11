@@ -28,13 +28,13 @@ const around = computed(() => (item.value ? neighbors(item.value.name) : { prev:
     <p class="doc-lead">{{ item.description }}</p>
 
     <p v-if="related.length" class="doc-related">
-      本组件搭配了
+      本组件可与
       <template v-for="(peer, index) in related" :key="peer.name">
         <router-link class="doc-related__link" :to="`/components/${peer.name}`">{{ peer.titleZh }}组件</router-link>
         <template v-if="index < related.length - 2">、</template>
         <template v-else-if="index === related.length - 2"> 与 </template>
       </template>
-      使用，具体详情可点击查看。
+      搭配使用，点击可查看对应文档。
     </p>
 
     <template v-if="item.status === 'done' && currentDemos.length">
@@ -49,8 +49,8 @@ const around = computed(() => (item.value ? neighbors(item.value.name) : { prev:
     </template>
 
     <div v-else class="doc-empty">
-      <p>该组件尚未实现。目录中保留此项，避免出现无效链接。</p>
-      <p>预定标签 <code>&lt;xf-{{ item.name }}&gt;</code>，组件名 <code>Xf{{ item.title }}</code>。</p>
+      <p>该组件尚未实现，目录中保留此项以避免出现无效链接。</p>
+      <p>预定标签为 <code>&lt;xf-{{ item.name }}&gt;</code>，组件名为 <code>Xf{{ item.title }}</code>。</p>
     </div>
 
     <nav class="doc-pager">
