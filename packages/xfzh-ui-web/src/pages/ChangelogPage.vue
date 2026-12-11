@@ -20,7 +20,20 @@ async function onTabChange() {
     <xf-tabs v-model="active" type="line" destroy-on-hide @tab-change="onTabChange">
       <xf-tab-pane name="release" label="正式版本">
         <xf-timeline>
-          <xf-timeline-item time="2026-12-10">
+          <xf-timeline-item time="2026-12-11">
+            <template #title>
+              <span class="doc-changelog__ver" data-doc-toc data-toc-title="1.1.0">1.1.0</span>
+              <xf-tag type="info" size="sm" round>功能更新</xf-tag>
+            </template>
+            <ul>
+              <li>树形控件新增复选框与父子联动、多选、连接线与图标、拖拽排序、异步加载、搜索过滤、虚拟滚动与自定义插槽</li>
+              <li>树形控件新增 <code>checkStrictly</code>、<code>blockNode</code> 等属性，展开与选中状态支持受控</li>
+              <li>修复树形控件再次点击已选节点无法取消选中的问题</li>
+              <li>修复消息提示离场时列表塌陷、留下空白的问题，并优化进出场过渡</li>
+              <li>修复分段控制器滑块重复叠加内边距导致位置偏下的问题</li>
+            </ul>
+          </xf-timeline-item>
+          <xf-timeline-item time="2026-12-10" hollow>
             <template #title>
               <span class="doc-changelog__ver" data-doc-toc data-toc-title="1.0.1">1.0.1</span>
               <xf-tag type="warning" size="sm" round>问题修复</xf-tag>
