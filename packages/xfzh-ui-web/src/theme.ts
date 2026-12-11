@@ -15,7 +15,7 @@ const resolved = computed(() => resolveTheme(theme.value))
 export function useDocTheme() {
   function setTheme(value: XfThemeMode) {
     theme.value = value
-    localStorage.setItem(KEY, value)
+    if (typeof localStorage !== 'undefined') localStorage.setItem(KEY, value)
     applyTheme(value)
   }
 
