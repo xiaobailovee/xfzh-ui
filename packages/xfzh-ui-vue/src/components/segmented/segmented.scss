@@ -30,8 +30,12 @@
 
   &__thumb {
     position: absolute;
-    top: 3px;
-    left: 3px;
+
+    // Position comes entirely from the inline transform, which is measured from
+    // the offsetParent (this element). An offset here would be added on top of
+    // that and double-count the container padding, pushing the thumb down/right.
+    top: 0;
+    left: 0;
     z-index: 0;
     border-radius: inherit;
     background: var(--xf-color-bg-elevated);
