@@ -12,8 +12,13 @@
   }
 
   &__virtual {
+    width: 100%;
     overflow: auto;
-    contain: strict;
+
+    // Not `contain: strict`: that includes size containment, which frees the
+    // element from its contents and collapses the width to 0, since only the
+    // height is set inline.
+    contain: layout paint style;
   }
 
   &__virtual-inner {

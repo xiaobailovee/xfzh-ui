@@ -1,8 +1,13 @@
 import { mount } from '@vue/test-utils'
+import { readFileSync } from 'node:fs'
 import { afterEach, describe, expect, it } from 'vitest'
 import { nextTick } from 'vue'
 import XfTree from './Tree.vue'
 import type { XfTreeNodeData } from './tree'
+
+const treeScss = readFileSync('src/components/tree/tree.scss', 'utf8')
+/** Declarations only — the comments above them mention the banned value. */
+const treeRules = treeScss.replace(/\/\/[^\n]*/g, '').replace(/\/\*[\s\S]*?\*\//g, '')
 
 const DATA: XfTreeNodeData[] = [
   {
@@ -321,5 +326,42 @@ describe('XfTree virtual scrolling', () => {
     const count = rows().length
     expect(count).toBeGreaterThan(0)
     expect(count).toBeLessThan(many.length)
+  })
+
+  it('windows over expanded children as well as the top level', async () => {
+    const nested: XfTreeNodeData[] = Array.from({ length: 30 }, (_, i) => ({
+      key: `p${i}`,
+      label: `父级 ${i}`,
+      children: [
+        { key: `p${i}-a`, label: `子级 ${i}A` },
+        { key: `p${i}-b`, label: `子级 ${i}B` },
+      ],
+    }))
+    const wrapper = mountTree({ data: nested, height: 140, itemHeight: 28, defaultExpandAll: true })
+    await nextTick()
+
+    // 30 parents + 60 children minus the overscan rows around a 5-row viewport.
+    const count = rows().length
+    expect(count).toBeGreaterThan(0)
+    expect(count).toBeLessThan(20)
+
+    // Rows keep their nesting depth so the window can start mid-tree.
+    const labels = rows().map((row) => row.querySelector('.xf-tree__label')?.textContent?.trim())
+    expect(labels).toContain('父级 0')
+    expect(labels).toContain('子级 0A')
+    // Flattened rows are siblings in the window, not nested containers.
+    expect(wrapper.findAll('.xf-tree__row .xf-tree__row')).toHaveLength(0)
+    // Depth is preserved purely through the indent, so a child row is inset.
+    const indent = (label: string) => parseFloat(rowByLabel(label).style.paddingLeft)
+    expect(indent('子级 0A')).toBeGreaterThan(indent('父级 0'))
+  })
+
+  // jsdom has no layout engine, so the width cannot be measured here. Guard the
+  // rule instead: `contain: strict` implies size containment, which detaches the
+  // scroller from its contents and collapses its width to 0 — only the height is
+  // set inline, so the whole list rendered blank.
+  it('does not size-contain the scroll container', () => {
+    expect(treeRules).not.toMatch(/contain:\s*strict/)
+    expect(treeRules).toMatch(/&__virtual\s*\{[^}]*width:\s*100%/)
   })
 })
