@@ -122,7 +122,8 @@ describe('message', () => {
   it('takes an explicit colour', async () => {
     message.open({ content: '染色', color: 'rgb(255, 0, 0)', duration: 0 })
     await ticks()
-    expect(last().getAttribute('style') ?? '').toContain('color')
+    // The colour now lands on the inner box, which is the visible card.
+    expect(last().querySelector('.xf-message__box')?.getAttribute('style') ?? '').toContain('color')
   })
 
   it('mounts again after the host element is gone', async () => {

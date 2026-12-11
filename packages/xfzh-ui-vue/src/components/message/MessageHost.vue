@@ -32,21 +32,21 @@ function iconName(item: XfMessageItem) {
         v-for="item in messages"
         :key="item.id"
         :class="[ns.e('item'), ns.em('item', item.type)]"
-        :style="item.color ? { color: item.color } : undefined"
         role="status"
-
       >
-        <xf-icon :name="iconName(item)" :size="16" />
-        <span :class="ns.e('content')">{{ item.content }}</span>
-        <button
-          v-if="item.closable"
-          type="button"
-          :class="ns.e('close')"
-          aria-label="关闭"
-          @click="emit('close', item.id)"
-        >
-          <xf-icon name="close" :size="12" />
-        </button>
+        <div :class="ns.e('box')" :style="item.color ? { color: item.color } : undefined">
+          <xf-icon :class="ns.e('icon')" :name="iconName(item)" :size="16" />
+          <span :class="ns.e('content')">{{ item.content }}</span>
+          <button
+            v-if="item.closable"
+            type="button"
+            :class="ns.e('close')"
+            aria-label="关闭"
+            @click="emit('close', item.id)"
+          >
+            <xf-icon name="close" :size="12" />
+          </button>
+        </div>
       </div>
     </TransitionGroup>
   </div>

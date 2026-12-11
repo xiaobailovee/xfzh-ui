@@ -1,28 +1,50 @@
 .xf-message {
   position: fixed;
-  top: 24px;
+  top: var(--xf-space-2);
   right: 0;
   left: 0;
   z-index: var(--xf-z-message);
   display: flex;
   justify-content: center;
+  padding: 0 var(--xf-space-4);
   pointer-events: none;
 
   &__list {
-    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: var(--xf-space-2);
+    width: 100%;
+    max-width: min(480px, calc(100vw - 32px));
+
+    // An empty list must not reserve space above the page.
+    &:empty {
+      display: none;
+    }
   }
 
+  /*
+   * The item is a spacing wrapper, not the visible card. Suspending it as the
+   * card means the vertical rhythm has to live in a gap or margin, and either
+   * one keeps reserving space while the item animates out. Owning the spacing in
+   * the wrapper's own padding lets it collapse together with the content.
+   */
   &__item {
-    display: inline-flex;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    padding: var(--xf-space-2) 0 0;
+
+    // Let the box size itself to its text instead of filling the list.
+    max-width: 100%;
+  }
+
+  &__box {
+    display: flex;
     align-items: center;
     gap: var(--xf-space-2);
-    min-width: 220px;
-    max-width: 420px;
-    padding: 10px 14px;
+    box-sizing: border-box;
+    max-width: 100%;
+    padding: 9px 16px;
     border: 1px solid var(--xf-color-border);
     border-radius: var(--xf-radius-m);
     background: var(--xf-color-bg-elevated);
@@ -30,66 +52,111 @@
     box-shadow: var(--xf-shadow-m);
     pointer-events: auto;
     font-size: var(--xf-font-size-m);
+    line-height: 1.5;
   }
 
   &__content {
     flex: 1 1 auto;
     min-width: 0;
-    line-height: 1.5;
+    word-break: break-word;
   }
 
-  &__item--success {
+  // Tint the icon only, leaving the text at its normal colour — colouring the
+  // whole line hurts readability at 14px.
+  &__item--success &__icon {
     color: var(--xf-color-success);
   }
 
-  &__item--warning {
+  &__item--warning &__icon {
     color: var(--xf-color-warning);
   }
 
-  &__item--danger {
+  &__item--danger &__icon {
     color: var(--xf-color-danger);
   }
 
-  &__item--info {
+  &__item--info &__icon {
     color: var(--xf-color-info);
   }
 
   &__close {
     appearance: none;
+    display: inline-flex;
     flex-shrink: 0;
-    margin-left: 4px;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    margin-right: -4px;
+    padding: 0;
     border: 0;
+    border-radius: var(--xf-radius-s);
     background: none;
     color: var(--xf-color-text-tertiary);
     cursor: pointer;
-    padding: 2px;
+    transition:
+      color var(--xf-duration-fast) var(--xf-easing),
+      background-color var(--xf-duration-fast) var(--xf-easing);
 
     &:hover {
+      background: var(--xf-color-bg-muted);
       color: var(--xf-color-text-secondary);
     }
   }
 }
 
-.xf-message-enter-active,
-.xf-message-leave-active,
-.xf-message-move {
+/*
+ * Motion.
+ *
+ * Mirrors Ant Design's message motion: enter fades in from above, leave collapses
+ * max-height and padding to zero. Crucially the leaving item stays in normal flow
+ * — pulling it out with position: absolute collapses the list to zero height the
+ * instant the leave starts, which is what left a blank strip above the page.
+ *
+ * The wrapper's own padding is animated, so the spacing disappears with the card
+ * rather than staying reserved until the element is finally removed.
+ */
+.xf-message-enter-active {
   transition:
-    opacity var(--xf-duration-slow) var(--xf-easing),
-    transform var(--xf-duration-slow) var(--xf-easing);
+    opacity var(--xf-duration-normal) var(--xf-easing),
+    transform var(--xf-duration-normal) var(--xf-easing);
 }
 
 .xf-message-leave-active {
-  position: absolute;
-  left: 50%;
-  translate: -50% 0;
+  overflow: hidden;
+  max-height: 160px;
+  transition:
+    opacity var(--xf-duration-fast) var(--xf-easing),
+    transform var(--xf-duration-fast) var(--xf-easing),
+    max-height var(--xf-duration-fast) var(--xf-easing),
+    padding-top var(--xf-duration-fast) var(--xf-easing);
+}
+
+.xf-message-move {
+  transition: transform var(--xf-duration-normal) var(--xf-easing);
 }
 
 .xf-message-enter-from {
   opacity: 0;
-  transform: translateY(-16px) scale(0.96);
+  transform: translateY(-12px) scale(0.98);
 }
 
 .xf-message-leave-to {
+  max-height: 0;
+  padding-top: 0;
   opacity: 0;
-  transform: translateY(-8px) scale(0.96);
+  transform: translateY(-6px) scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xf-message-enter-active,
+  .xf-message-leave-active,
+  .xf-message-move {
+    transition-duration: 1ms;
+  }
+
+  .xf-message-enter-from,
+  .xf-message-leave-to {
+    transform: none;
+  }
 }
