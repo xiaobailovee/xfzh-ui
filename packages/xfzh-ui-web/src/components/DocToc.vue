@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import { activeTocId, collectDocToc, scrollToAnchor, type DocTocItem } from '../outline'
+import { activeTocId, collectDocToc, docTocVersion, scrollToAnchor, type DocTocItem } from '../outline'
 
 const route = useRoute()
 const items = ref<DocTocItem[]>([])
@@ -45,6 +45,12 @@ watch(
     nextTick(collect)
   },
 )
+
+// Panels that swap content without a navigation (e.g. changelog tabs) bump this.
+watch(docTocVersion, () => {
+  pinned = false
+  nextTick(collect)
+})
 
 onMounted(() => {
   nextTick(collect)

@@ -1,7 +1,19 @@
+import { ref } from 'vue'
+
 export interface DocTocItem {
   id: string
   title: string
   level: 2 | 3
+}
+
+/**
+ * Bumped by pages whose section list changes without a route change, such as a
+ * changelog that swaps tab panels. DocToc watches this to re-collect headings.
+ */
+export const docTocVersion = ref(0)
+
+export function refreshDocToc() {
+  docTocVersion.value += 1
 }
 
 export function tocId(raw: string) {
