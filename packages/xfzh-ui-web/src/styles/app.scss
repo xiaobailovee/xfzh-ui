@@ -1340,6 +1340,16 @@ a {
   border-radius: var(--xf-radius-m);
 }
 
+// ApiTable wraps its table in .doc-api__wrap (border + radius), so the generic
+// prose table frame and margin must not re-apply inside it.
+.doc-prose .doc-api table {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  border-collapse: collapse;
+  overflow: visible;
+}
+
 .doc-api table {
   width: 100%;
   border-collapse: collapse;
