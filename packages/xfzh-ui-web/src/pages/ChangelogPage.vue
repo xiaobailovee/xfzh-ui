@@ -20,7 +20,18 @@ async function onTabChange() {
     <xf-tabs v-model="active" type="line" destroy-on-hide @tab-change="onTabChange">
       <xf-tab-pane name="release" label="正式版本">
         <xf-timeline>
-          <xf-timeline-item time="2026-12-11">
+          <xf-timeline-item time="2026-12-16">
+            <template #title>
+              <span class="doc-changelog__ver" data-doc-toc data-toc-title="1.1.1">1.1.1</span>
+              <xf-tag type="info" size="sm" round>功能更新</xf-tag>
+            </template>
+            <ul>
+              <li>新增瀑布流组件 <code>XfMasonry</code>，支持响应式列数、间距与卡片自适应高度</li>
+              <li>新增悬浮按钮 <code>XfFloatButton</code> 与悬浮按钮组 <code>XfFloatButtonGroup</code>，支持徽标、提示气泡与展开收起</li>
+              <li>修复徽标组件在无内容时显示空红点的问题</li>
+            </ul>
+          </xf-timeline-item>
+          <xf-timeline-item time="2026-12-11" hollow>
             <template #title>
               <span class="doc-changelog__ver" data-doc-toc data-toc-title="1.1.0">1.1.0</span>
               <xf-tag type="info" size="sm" round>功能更新</xf-tag>
