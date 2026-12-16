@@ -1,0 +1,22 @@
+@use '@xfzh/theme/mixins' as *;
+
+.xf-masonry {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+
+  &__item {
+    position: absolute;
+    box-sizing: border-box;
+    transition:
+      top var(--xf-duration-slow) var(--xf-easing),
+      left var(--xf-duration-slow) var(--xf-easing),
+      width var(--xf-duration-slow) var(--xf-easing);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xf-masonry__item {
+    transition: none;
+  }
+}

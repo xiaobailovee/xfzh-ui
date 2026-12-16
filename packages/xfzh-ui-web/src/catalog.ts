@@ -61,6 +61,7 @@ export const catalog: CatalogItem[] = [
   item('dropdown', 'Dropdown', '下拉菜单', '导航', '点击、悬停或右键展开的操作列表，支持图标、危险项、分割与分组'),
   item('anchor', 'Anchor', '锚点', '导航', '页内滚动定位，指示条跟随当前章节，可固定在滚动容器边缘'),
   item('backtop', 'BackTop', '回到顶部', '导航', '滚动超过设定高度后显示，点击返回顶部'),
+  item('float-button', 'FloatButton', '悬浮按钮', '导航', '固定在视口角落的快捷按钮，支持图标、文字说明、角标与展开按钮组'),
 
   item('form', 'Form', '表单', '数据录入', '对齐、栅格与行内布局，校验规则、动态项、反馈与提交'),
   item('input', 'Input', '输入框', '数据录入', '单行文本，支持清空、密码、字数与前后缀', 'field'),
@@ -105,6 +106,7 @@ export const catalog: CatalogItem[] = [
   item('watermark', 'Watermark', '水印', '数据展示', '在内容上叠印文字或图片，可配角度、间距、字体色与不透明度'),
   item('segmented', 'Segmented', '分段控制器', '数据展示', '在少量选项间切换，支持图标、禁用、尺寸、撑满与圆角直角'),
   item('descriptions', 'Descriptions', '描述列表', '数据展示', '字段名与字段值的对齐展示，支持边框、垂直、栏数、冒号与对齐'),
+  item('masonry', 'Masonry', '瀑布流', '数据展示', '等高不一的卡片按最短列自动排布，支持响应式列数、间距与固定列'),
 
   item('alert', 'Alert', '警告', '反馈', '静态的状态提示条'),
   item('modal', 'Modal', '弹窗', '反馈', '在当前页面上打开的内容层，主体可放入表单或表格，底部按钮按需配置', 'layer'),

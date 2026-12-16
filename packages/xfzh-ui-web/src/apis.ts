@@ -1206,6 +1206,61 @@ export const apis: Record<string, ApiSection[]> = {
       ],
     },
   ],
+  masonry: [
+    {
+      title: 'Props',
+      rows: [
+        {
+          name: 'columns',
+          desc: '列数，固定数字或按断点配置的对象，如 { xs: 1, md: 2, lg: 4 }',
+          type: 'number | Partial<Record<XfBreakpoint, number>>',
+          default: '3',
+        },
+        {
+          name: 'gutter',
+          desc: '子项间距。数值同时作用于横纵；[横向, 纵向] 分别指定；均可按断点配置',
+          type: 'number | Partial<Record<XfBreakpoint, number>> | [XfMasonryGap, XfMasonryGap]',
+          default: '0',
+        },
+        { name: 'items', desc: '数据项。与 itemRender 或默认插槽配合使用', type: 'XfMasonryItem[]' },
+        { name: 'itemRender', desc: '子项渲染函数，参数为 { ...item, index, column }', type: '(item) => unknown' },
+        { name: 'fresh', desc: '持续监听子项尺寸变化，默认只在数据与列数变化时重排', type: 'boolean', default: 'false' },
+      ],
+    },
+    {
+      title: 'Events',
+      rows: [
+        {
+          name: 'layout-change',
+          desc: '子项列分配变化时触发，返回每项的 key 与所在列',
+          type: '(info: Array<{ key: string | number; column: number }>) => void',
+        },
+      ],
+    },
+    {
+      title: 'Slots',
+      rows: [
+        { name: 'default', desc: '子项内容。带 items 时作用域参数为 { item, index, column }；不带 items 时每个直接子节点作为一项', type: 'slot' },
+      ],
+    },
+    {
+      title: 'Expose',
+      rows: [
+        { name: 'measure', desc: '重新测量子项高度并重排', type: '() => void' },
+        { name: 'getElement', desc: '获取根元素', type: '() => HTMLElement | null' },
+      ],
+    },
+    {
+      title: 'XfMasonryItem',
+      rows: [
+        { name: 'key', desc: '唯一标识，未提供时按顺序下标', type: 'string | number' },
+        { name: 'data', desc: '自定义数据，原样传给 itemRender 与插槽', type: 'unknown' },
+        { name: 'children', desc: '直接把内容挂到子项上，优先于 itemRender 与默认插槽', type: 'unknown' },
+        { name: 'column', desc: '固定放入某一列（从 0 开始）', type: 'number' },
+        { name: 'height', desc: '指定高度（像素），首帧测量前可用它避免抖动', type: 'number' },
+      ],
+    },
+  ],
   tooltip: [
     {
       title: 'Props',
@@ -1370,6 +1425,72 @@ export const apis: Record<string, ApiSection[]> = {
       rows: [{ name: 'default', desc: '自定义按钮内容', type: 'slot' }],
     }
 ],
+  'float-button': [
+    {
+      title: 'XfFloatButton Props',
+      rows: [
+        { name: 'type', desc: '按钮类型', type: "'default' | 'primary'", default: "'default'" },
+        { name: 'shape', desc: '外形。方形可放下文字说明', type: "'circle' | 'square'", default: "'circle'" },
+        { name: 'icon', desc: '图标名，也可用 #icon 插槽', type: 'string' },
+        { name: 'description', desc: '图标下方的文字说明', type: 'string' },
+        { name: 'tooltip', desc: '悬停时显示的文字提示', type: 'string' },
+        { name: 'href', desc: '作为链接渲染时的地址', type: 'string' },
+        { name: 'target', desc: '链接的 target', type: 'string' },
+        { name: 'badge', desc: '角标配置，透传给 Badge', type: 'XfFloatButtonBadge' },
+        { name: 'disabled', desc: '禁用', type: 'boolean', default: 'false' },
+        { name: 'right', desc: '距离视口右边缘的距离，单位 px', type: 'number', default: '24' },
+        { name: 'bottom', desc: '距离视口底边缘的距离，单位 px', type: 'number', default: '24' },
+        { name: 'inline', desc: '随文档流排列而非固定定位', type: 'boolean', default: 'false' },
+      ],
+    },
+    {
+      title: 'XfFloatButton Events & Slots',
+      rows: [
+        { name: 'click', desc: '点击时触发', type: '(event: MouseEvent) => void' },
+        { name: 'icon', desc: '替换图标', type: 'slot' },
+        { name: 'description', desc: '替换文字说明', type: 'slot' },
+        { name: 'tooltip', desc: '替换提示内容', type: 'slot' },
+      ],
+    },
+    {
+      title: 'XfFloatButtonGroup Props',
+      rows: [
+        { name: 'open', desc: '展开状态，支持 v-model:open', type: 'boolean' },
+        { name: 'trigger', desc: '触发方式。不传时为静态堆叠，不显示展开按钮', type: "'click' | 'hover'" },
+        { name: 'shape', desc: '子按钮外形', type: "'circle' | 'square'", default: "'circle'" },
+        { name: 'type', desc: '展开按钮类型', type: "'default' | 'primary'", default: "'default'" },
+        { name: 'icon', desc: '收起时展开按钮的图标名', type: 'string', default: "'menu'" },
+        { name: 'closeIcon', desc: '展开时展开按钮的图标名', type: 'string', default: "'close'" },
+        { name: 'tooltip', desc: '展开按钮的悬停提示', type: 'string' },
+        { name: 'description', desc: '展开按钮下方的文字说明', type: 'string' },
+        { name: 'placement', desc: '子按钮展开方向', type: "'top' | 'bottom'", default: "'top'" },
+        { name: 'right', desc: '距离视口右边缘的距离，单位 px', type: 'number', default: '24' },
+        { name: 'bottom', desc: '距离视口底边缘的距离，单位 px', type: 'number', default: '24' },
+        { name: 'inline', desc: '随文档流排列而非固定定位', type: 'boolean', default: 'false' },
+      ],
+    },
+    {
+      title: 'XfFloatButtonGroup Events & Slots',
+      rows: [
+        { name: 'update:open', desc: '展开状态变化', type: '(open: boolean) => void' },
+        { name: 'open-change', desc: '展开状态变化', type: '(open: boolean) => void' },
+        { name: 'default', desc: '组内的 XfFloatButton 列表', type: 'slot' },
+        { name: 'closeIcon', desc: '自定义展开时的关闭图标', type: 'slot' },
+        { name: 'icon', desc: '自定义收起时的图标', type: 'slot' },
+      ],
+    },
+    {
+      title: 'XfFloatButtonBadge',
+      rows: [
+        { name: 'value', desc: '角标数值', type: 'number | string' },
+        { name: 'max', desc: '超过时显示 max+', type: 'number' },
+        { name: 'dot', desc: '显示红点', type: 'boolean' },
+        { name: 'hidden', desc: '隐藏角标', type: 'boolean' },
+        { name: 'type', desc: '角标颜色', type: "'primary' | 'success' | 'warning' | 'danger' | 'info'" },
+        { name: 'offset', desc: '角标偏移 [x, y]', type: '[number, number]' },
+      ],
+    },
+  ],
   table: [
     {
       title: 'Props',

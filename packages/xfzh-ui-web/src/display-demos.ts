@@ -171,6 +171,26 @@ import DescriptionsColon from './examples/descriptions/Colon.vue'
 import descriptionsColonSrc from './examples/descriptions/Colon.vue?raw'
 import DescriptionsAlign from './examples/descriptions/Align.vue'
 import descriptionsAlignSrc from './examples/descriptions/Align.vue?raw'
+import MasonryBasic from './examples/masonry/Basic.vue'
+import masonryBasicSrc from './examples/masonry/Basic.vue?raw'
+import MasonryResponsive from './examples/masonry/Responsive.vue'
+import masonryResponsiveSrc from './examples/masonry/Responsive.vue?raw'
+import MasonryCards from './examples/masonry/Cards.vue'
+import masonryCardsSrc from './examples/masonry/Cards.vue?raw'
+import MasonryGutter from './examples/masonry/Gutter.vue'
+import masonryGutterSrc from './examples/masonry/Gutter.vue?raw'
+import FloatButtonBasic from './examples/float-button/Basic.vue'
+import floatButtonBasicSrc from './examples/float-button/Basic.vue?raw'
+import FloatButtonTypes from './examples/float-button/Types.vue'
+import floatButtonTypesSrc from './examples/float-button/Types.vue?raw'
+import FloatButtonBadgeTooltip from './examples/float-button/BadgeTooltip.vue'
+import floatButtonBadgeTooltipSrc from './examples/float-button/BadgeTooltip.vue?raw'
+import FloatButtonGroup from './examples/float-button/Group.vue'
+import floatButtonGroupSrc from './examples/float-button/Group.vue?raw'
+import FloatButtonHover from './examples/float-button/Hover.vue'
+import floatButtonHoverSrc from './examples/float-button/Hover.vue?raw'
+import FloatButtonControlled from './examples/float-button/Controlled.vue'
+import floatButtonControlledSrc from './examples/float-button/Controlled.vue?raw'
 import DrawerBasic from './examples/drawer/Basic.vue'
 import drawerBasicSrc from './examples/drawer/Basic.vue?raw'
 import DrawerPlacement from './examples/drawer/Placement.vue'
@@ -354,5 +374,19 @@ export const displayDemos: Record<string, DemoEntry[]> = {
     { title: '栏数', component: DescriptionsColumn, source: descriptionsColumnSrc },
     { title: '不显示冒号', component: DescriptionsColon, source: descriptionsColonSrc },
     { title: '对齐', component: DescriptionsAlign, source: descriptionsAlignSrc },
+  ],
+  masonry: [
+    { title: '基础用法', component: MasonryBasic, source: masonryBasicSrc },
+    { title: '响应式列数', component: MasonryResponsive, source: masonryResponsiveSrc },
+    { title: '卡片流', component: MasonryCards, source: masonryCardsSrc },
+    { title: '间距', component: MasonryGutter, source: masonryGutterSrc },
+  ],
+  'float-button': [
+    { title: '基础用法', component: FloatButtonBasic, source: floatButtonBasicSrc },
+    { title: '类型与形状', component: FloatButtonTypes, source: floatButtonTypesSrc },
+    { title: '角标与提示', component: FloatButtonBadgeTooltip, source: floatButtonBadgeTooltipSrc },
+    { title: '展开按钮组', component: FloatButtonGroup, source: floatButtonGroupSrc },
+    { title: '悬停与方形', component: FloatButtonHover, source: floatButtonHoverSrc },
+    { title: '受控展开', component: FloatButtonControlled, source: floatButtonControlledSrc },
   ],
 }

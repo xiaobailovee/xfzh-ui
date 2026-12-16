@@ -1,0 +1,200 @@
+@use '@xfzh/theme/mixins' as *;
+
+$xf-float-button-size: 44px;
+$xf-float-button-body-size: 40px;
+
+.xf-float-button {
+  @include xf-reset-button;
+
+  position: relative;
+  z-index: var(--xf-z-sticky);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: $xf-float-button-size;
+  height: $xf-float-button-size;
+  text-decoration: none;
+  border: 1px solid var(--xf-color-border);
+  border-radius: var(--xf-radius-full);
+  background: var(--xf-color-bg-elevated);
+  color: var(--xf-color-text);
+  box-shadow: var(--xf-shadow-m);
+  transition:
+    background-color var(--xf-duration-fast) var(--xf-easing),
+    border-color var(--xf-duration-fast) var(--xf-easing),
+    color var(--xf-duration-fast) var(--xf-easing),
+    box-shadow var(--xf-duration-fast) var(--xf-easing);
+
+  &.is-fixed {
+    position: fixed;
+    z-index: var(--xf-z-sticky);
+  }
+
+  &:focus-visible {
+    @include xf-focus-ring;
+  }
+
+  &--default:hover:not(.is-disabled) {
+    border-color: var(--xf-color-primary);
+    background: var(--xf-color-primary-soft);
+    color: var(--xf-color-primary);
+  }
+
+  &--primary {
+    border-color: var(--xf-color-primary);
+    background: var(--xf-color-primary);
+    color: var(--xf-color-text-inverse);
+
+    &:hover:not(.is-disabled) {
+      border-color: var(--xf-color-primary-hover);
+      background: var(--xf-color-primary-hover);
+      color: var(--xf-color-text-inverse);
+    }
+  }
+
+  &.is-disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  &--square {
+    width: auto;
+    height: auto;
+    min-width: $xf-float-button-size;
+    min-height: $xf-float-button-size;
+    border-radius: var(--xf-radius-m);
+  }
+
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+  }
+
+  &__body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: $xf-float-button-body-size;
+    height: $xf-float-button-body-size;
+    border-radius: inherit;
+    transition: background-color var(--xf-duration-fast) var(--xf-easing);
+  }
+
+  &--square &__body {
+    width: auto;
+    height: auto;
+    min-width: $xf-float-button-body-size;
+    min-height: $xf-float-button-body-size;
+    padding: var(--xf-space-2) var(--xf-space-3);
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    line-height: 1;
+  }
+
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__description {
+    font-size: var(--xf-font-size-xs);
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  &__tooltip {
+    position: fixed;
+    z-index: var(--xf-z-tooltip);
+    max-width: 240px;
+    padding: 6px 10px;
+    border-radius: var(--xf-radius-s);
+    background: var(--xf-color-bg-inverse);
+    color: var(--xf-color-text-inverse);
+    font-size: var(--xf-font-size-s);
+    line-height: 1.5;
+    box-shadow: var(--xf-shadow-m);
+    pointer-events: none;
+    animation: xf-float-button-tip-in var(--xf-duration-fast) var(--xf-easing);
+  }
+}
+
+@keyframes xf-float-button-tip-in {
+  from {
+    opacity: 0;
+    transform: translateX(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.xf-float-button-group {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: var(--xf-z-sticky);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--xf-space-2);
+
+  &.is-inline {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    display: inline-flex;
+  }
+
+  &.is-placement-bottom {
+    flex-direction: column-reverse;
+  }
+
+  &__wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--xf-space-2);
+  }
+
+  &.is-placement-bottom &__wrap {
+    flex-direction: column-reverse;
+  }
+
+  &__wrap-enter-active,
+  &__wrap-leave-active {
+    transition:
+      opacity var(--xf-duration-normal) var(--xf-easing),
+      transform var(--xf-duration-normal) var(--xf-easing);
+  }
+
+  &__wrap-enter-from,
+  &__wrap-leave-to {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  &.is-placement-bottom &__wrap-enter-from,
+  &.is-placement-bottom &__wrap-leave-to {
+    transform: translateY(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xf-float-button-group__wrap-enter-active,
+  .xf-float-button-group__wrap-leave-active {
+    transition: none;
+  }
+}

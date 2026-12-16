@@ -12,7 +12,7 @@ const componentCount = catalog.length
     <p class="doc-kicker">@xfzh/ui</p>
     <h1>溪浮札痕 UI</h1>
     <p class="doc-lead">
-      一套基于 Vue 3 与 TypeScript 的桌面端组件库，提供 77 个开箱即用的组件与完整的设计变量体系。
+      一套基于 Vue 3 与 TypeScript 的桌面端组件库，提供 79 个开箱即用的组件与完整的设计变量体系。
     </p>
     <xf-space>
       <xf-button type="primary" size="lg" @click="router.push('/guide/install')">开始使用</xf-button>

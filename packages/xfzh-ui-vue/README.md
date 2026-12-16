@@ -1,6 +1,6 @@
 # @xfzh/ui
 
-一套基于 Vue 3 与 TypeScript 的桌面端组件库，包含 77 个组件，提供亮色与暗色两套主题。
+一套基于 Vue 3 与 TypeScript 的桌面端组件库，包含 79 个组件，提供亮色与暗色两套主题。
 
 - 文档：https://ui.xfzh.top
 - 更新日志：https://ui.xfzh.top/changelog

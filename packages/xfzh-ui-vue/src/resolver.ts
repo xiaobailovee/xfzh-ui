@@ -117,6 +117,9 @@ const COMPONENTS: Record<string, { dir: string; name: string }> = {
   XfCollapseItem: { dir: 'collapse', name: 'XfCollapseItem' },
   XfPopover: { dir: 'popover', name: 'XfPopover' },
   XfPopconfirm: { dir: 'popconfirm', name: 'XfPopconfirm' },
+  XfMasonry: { dir: 'masonry', name: 'XfMasonry' },
+  XfFloatButton: { dir: 'float-button', name: 'XfFloatButton' },
+  XfFloatButtonGroup: { dir: 'float-button', name: 'XfFloatButtonGroup' },
 }
 
 const APIS: Record<string, { dir: string; name: string; as?: string }> = {

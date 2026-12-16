@@ -34,7 +34,9 @@ const content = computed(() => {
 })
 
 const wrapped = computed(() => Boolean(slots.default))
-const hasSup = computed(() => !props.hidden && (wrapped.value || props.dot || Boolean(content.value)))
+// Only show the sup when there is something to show: a wrapped child on its own
+// must not render an empty dot. The wrapper div still renders for positioning.
+const hasSup = computed(() => !props.hidden && (props.dot || Boolean(content.value)))
 const supStyle = computed(() => {
   const [x = 0, y = 0] = props.offset ?? []
   if (!x && !y) return undefined

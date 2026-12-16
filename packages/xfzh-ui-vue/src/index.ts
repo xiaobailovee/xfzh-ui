@@ -37,6 +37,7 @@ import { XfSegmented } from './components/segmented'
 import { XfDescriptions, XfDescriptionsItem } from './components/descriptions'
 import { XfList, XfListItem } from './components/list'
 import { XfTree } from './components/tree'
+import { XfMasonry } from './components/masonry'
 import { XfSkeleton } from './components/skeleton'
 import { XfCarousel, XfCarouselItem } from './components/carousel'
 import { XfEmpty } from './components/empty'
@@ -70,6 +71,7 @@ import { XfSpin } from './components/spin'
 import { XfTour } from './components/tour'
 import { XfTooltip } from './components/tooltip'
 import { XfBackTop } from './components/back-top'
+import { XfFloatButton, XfFloatButtonGroup } from './components/float-button'
 import { XfThemeToggle } from './components/theme-toggle'
 import { XfPagination } from './components/pagination'
 import { XfTable } from './components/table'
@@ -177,6 +179,7 @@ const components = [
   XfList,
   XfListItem,
   XfTree,
+  XfMasonry,
   XfSkeleton,
   XfCarousel,
   XfCarouselItem,
@@ -185,6 +188,8 @@ const components = [
   XfCollapseItem,
   XfPopover,
   XfPopconfirm,
+  XfFloatButton,
+  XfFloatButtonGroup,
 ]
 
 export const XfzhUI: Plugin = {
@@ -294,6 +299,7 @@ export {
   XfList,
   XfListItem,
   XfTree,
+  XfMasonry,
   XfSkeleton,
   XfCarousel,
   XfCarouselItem,
@@ -302,6 +308,8 @@ export {
   XfCollapseItem,
   XfPopover,
   XfPopconfirm,
+  XfFloatButton,
+  XfFloatButtonGroup,
   parseHolidays,
   message,
   XfMessage,
@@ -386,12 +394,29 @@ export type {
   XfTreeNodeOption,
   XfTreeProps,
 } from './components/tree'
+export type {
+  XfMasonryColumns,
+  XfMasonryGap,
+  XfMasonryGutter,
+  XfMasonryItem,
+  XfMasonryProps,
+} from './components/masonry'
 export type { XfSkeletonProps } from './components/skeleton'
 export type { XfCarouselArrow, XfCarouselEffect, XfCarouselIndicatorShape, XfCarouselProps } from './components/carousel'
 export type { XfEmptyProps } from './components/empty'
 export type { XfCollapseItemProps, XfCollapseName, XfCollapseProps } from './components/collapse'
 export type { XfPopoverProps, XfPopoverTrigger } from './components/popover'
 export type { XfPopconfirmProps } from './components/popconfirm'
+export type {
+  XfFloatButtonBadge,
+  XfFloatButtonGroupPlacement,
+  XfFloatButtonGroupProps,
+  XfFloatButtonGroupShape,
+  XfFloatButtonGroupTrigger,
+  XfFloatButtonProps,
+  XfFloatButtonShape,
+  XfFloatButtonType,
+} from './components/float-button'
 export type {
   XfBreakpoint,
   XfColProps,
