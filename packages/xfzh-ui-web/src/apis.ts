@@ -2019,7 +2019,7 @@ export const apis: Record<string, ApiSection[]> = {
         { name: 'size', desc: '尺寸', type: "'sm' | 'md' | 'lg'" },
         { name: 'color', desc: '选中颜色', type: 'string' },
         { name: 'voidColor', desc: '未选颜色', type: 'string' },
-        { name: 'texts', desc: '各分值文案', type: 'string[]' },
+        { name: 'texts', desc: '各分值对应的文案，按分值从低到高排列', type: 'string[]', default: "['极差', '失望', '一般', '满意', '惊喜']" },
         { name: 'showText', desc: '显示文案', type: 'boolean', default: 'false' },
       ],
     },

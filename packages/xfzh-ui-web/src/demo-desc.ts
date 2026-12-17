@@ -240,7 +240,7 @@ export const demoDescriptions: Record<string, string> = {
   'upload/图片列表': "设置 list-type 为 picture 并限定只接受图片类型，上传后以图片缩略列表形式展示已选文件。",
   'rate/基础用法': "点击星星进行评分，通过 v-model 获取分值，同时展示禁用的只读评分样式。",
   'rate/半星与数量': "开启 allow-half 支持半星评分，并可用 count 调整星星总数，拖动滑块可实时改变星星数量。",
-  'rate/文案与颜色': "开启 show-text 在星星旁显示当前评分文字，并通过 color 自定义星星的选中颜色。",
+  'rate/文案与颜色': "开启 show-text 显示当前分值文案，通过 texts 自定义每一级的文字，并用 color 设置星星的选中颜色。",
   'color-picker/基础用法': "最简颜色选择器，点击色块展开面板选择颜色，选中结果以十六进制值双向绑定并实时更新。",
   'color-picker/透明度与禁用': "设置 show-alpha 支持选择带透明度的颜色并输出带透明通道的值，同时展示了一个禁用状态的灰色色块。",
   'cascader/基础用法': "最基础的级联选择器，通过 options 传入多级树形数据，逐级选择后 v-model 得到路径值，并开启 clearable 支持一键清空。",
