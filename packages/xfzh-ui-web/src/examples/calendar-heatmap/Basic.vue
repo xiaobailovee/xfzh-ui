@@ -13,5 +13,5 @@ for (let i = 0; i < 180; i++) {
 </script>
 
 <template>
-  <xf-calendar-heatmap :data="data" end="2026-12-17" :weeks="26" tooltip-unit="次" />
+  <xf-calendar-heatmap :data="data" end="2026-12-17" :weeks="26" :legend-labels="['少', '多']" tooltip-unit="次" />
 </template>
