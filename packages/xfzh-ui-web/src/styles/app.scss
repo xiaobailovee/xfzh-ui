@@ -537,6 +537,17 @@ a {
   }
 }
 
+.doc-usage {
+  ul {
+    margin: 0;
+    padding-left: 1.3em;
+  }
+
+  li {
+    line-height: 1.8;
+  }
+}
+
 .doc-pager {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -705,8 +716,9 @@ a {
 
 .doc-demo__head {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
+  gap: 12px;
   padding: 10px 14px;
   border-bottom: 1px solid var(--xf-color-border);
 
@@ -717,9 +729,23 @@ a {
   }
 }
 
+.doc-demo__heading {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.doc-demo__desc {
+  margin: 4px 0 0;
+  color: var(--xf-color-text-secondary);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
 .doc-demo__actions {
   display: flex;
+  flex: none;
   gap: 8px;
+  white-space: nowrap;
 
   button,
   a {

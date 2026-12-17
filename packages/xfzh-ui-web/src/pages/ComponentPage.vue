@@ -4,6 +4,8 @@ import { useRoute } from 'vue-router'
 import { findComponent, neighbors } from '../catalog'
 import { relatedItems } from '../relations'
 import { demos, notes } from '../demos'
+import { demoDescriptions } from '../demo-desc'
+import { componentUsage } from '../usage'
 import { apis } from '../apis'
 import DemoBlock from '../components/DemoBlock.vue'
 import ApiTable from '../components/ApiTable.vue'
@@ -11,7 +13,9 @@ import ApiTable from '../components/ApiTable.vue'
 const route = useRoute()
 const item = computed(() => findComponent(String(route.params.name)))
 const currentDemos = computed(() => (item.value ? demos[item.value.name] ?? [] : []))
+const demoDesc = (title: string) => (item.value ? demoDescriptions[`${item.value.name}/${title}`] : undefined)
 const currentNotes = computed(() => (item.value ? notes[item.value.name] : undefined))
+const currentUsage = computed(() => (item.value ? componentUsage[item.value.name] ?? [] : []))
 const currentApis = computed(() => (item.value ? apis[item.value.name] ?? [] : []))
 const related = computed(() => (item.value ? relatedItems(item.value.name) : []))
 const around = computed(() => (item.value ? neighbors(item.value.name) : { prev: undefined, next: undefined }))
@@ -33,7 +37,20 @@ const around = computed(() => (item.value ? neighbors(item.value.name) : { prev:
       搭配使用，点击可查看对应文档。
     </p>
 
-    <DemoBlock v-for="demo in currentDemos" :key="demo.title" :title="demo.title" :source="demo.source">
+    <section v-if="currentUsage.length" class="doc-usage">
+      <h2>何时使用</h2>
+      <ul>
+        <li v-for="line in currentUsage" :key="line">{{ line }}</li>
+      </ul>
+    </section>
+
+    <DemoBlock
+      v-for="demo in currentDemos"
+      :key="demo.title"
+      :title="demo.title"
+      :source="demo.source"
+      :desc="demoDesc(demo.title)"
+    >
       <component :is="demo.component" />
     </DemoBlock>
 

@@ -9,6 +9,7 @@ import { playgroundHref } from '../playground'
 const props = defineProps<{
   title: string
   source: string
+  desc?: string
 }>()
 
 const route = useRoute()
@@ -36,7 +37,10 @@ async function copy() {
     data-toc-level="2"
   >
     <header class="doc-demo__head">
-      <h3>{{ title }}</h3>
+      <div class="doc-demo__heading">
+        <h3>{{ title }}</h3>
+        <p v-if="desc" class="doc-demo__desc">{{ desc }}</p>
+      </div>
       <div class="doc-demo__actions">
         <a class="doc-demo__play" :href="playground" target="_blank" rel="noreferrer" title="在 Playground 中打开" aria-label="在 Playground 中打开">
           <xf-icon name="flask" :size="14" />
