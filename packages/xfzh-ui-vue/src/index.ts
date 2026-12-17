@@ -75,6 +75,12 @@ import { XfBackTop } from './components/back-top'
 import { XfCalendarHeatmap } from './components/calendar-heatmap'
 import { XfJsonViewer } from './components/json-viewer'
 import { XfDiffViewer } from './components/diff-viewer'
+import { XfSortableList } from './components/sortable-list'
+import { XfVirtualList } from './components/virtual-list'
+import { XfImageCropper } from './components/image-cropper'
+import { XfKeyValueEditor } from './components/key-value-editor'
+import { XfPageHeader } from './components/page-header'
+import { XfInfiniteScroll } from './components/infinite-scroll'
 import { XfFloatButton, XfFloatButtonGroup } from './components/float-button'
 import { XfCodeBlock } from './components/code-block'
 import { XfMarkdownViewer } from './components/markdown-viewer'
@@ -210,7 +216,14 @@ const components = [
 
   XfCalendarHeatmap,
   XfJsonViewer,
-  XfDiffViewer,  XfProTable,
+  XfDiffViewer,
+  XfProTable,
+  XfSortableList,
+  XfVirtualList,
+  XfImageCropper,
+  XfKeyValueEditor,
+  XfPageHeader,
+  XfInfiniteScroll,
 ]
 
 export const XfzhUI: Plugin = {
@@ -341,7 +354,14 @@ export {
 
   XfCalendarHeatmap,
   XfJsonViewer,
-  XfDiffViewer,  XfProTable,
+  XfDiffViewer,
+  XfProTable,
+  XfSortableList,
+  XfVirtualList,
+  XfImageCropper,
+  XfKeyValueEditor,
+  XfPageHeader,
+  XfInfiniteScroll,
   parseHolidays,
   message,
   XfMessage,
@@ -465,6 +485,18 @@ export type { XfProTableParams, XfProTableProps, XfProTableResult } from './comp
 export type { XfCalendarHeatmapProps, XfHeatmapCell, XfHeatmapData, XfHeatmapDay, XfHeatmapWeek } from './components/calendar-heatmap'
 export type { XfJsonTreeState, XfJsonViewerProps } from './components/json-viewer'
 export type { XfDiffChunk, XfDiffMode, XfDiffRow, XfDiffSegment, XfDiffViewerProps } from './components/diff-viewer'
+export type { XfSortableItem, XfSortableKey, XfSortableListProps } from './components/sortable-list'
+export type { XfVirtualListProps } from './components/virtual-list'
+export type {
+  XfCropPoint,
+  XfImageCropResult,
+  XfImageCropperFormat,
+  XfImageCropperProps,
+  XfImageCropperShape,
+} from './components/image-cropper'
+export type { XfKeyValueEditorProps, XfKeyValueItem, XfKeyValueRow } from './components/key-value-editor'
+export type { XfPageHeaderBreadcrumb, XfPageHeaderProps } from './components/page-header'
+export type { XfInfiniteScrollProps } from './components/infinite-scroll'
 export type {
   XfBreakpoint,
   XfColProps,

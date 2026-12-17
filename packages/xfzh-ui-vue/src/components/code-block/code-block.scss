@@ -128,11 +128,11 @@
     content: ' ';
   }
 
-  &--wrap &__lines {
+  &.is-wrap &__lines {
     min-width: 0;
   }
 
-  &--wrap &__code {
+  &.is-wrap &__code {
     white-space: pre-wrap;
     overflow-wrap: anywhere;
   }

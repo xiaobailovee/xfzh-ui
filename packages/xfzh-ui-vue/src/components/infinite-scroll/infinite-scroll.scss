@@ -1,0 +1,74 @@
+@use '@xfzh/theme/mixins' as *;
+
+.xf-infinite-scroll {
+  position: relative;
+  box-sizing: border-box;
+  min-width: 0;
+  overflow-y: auto;
+  color: var(--xf-color-text);
+  font-family: var(--xf-font-sans);
+
+  &.is-external {
+    overflow: visible;
+  }
+
+  &__status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 0;
+    font-size: var(--xf-font-size-xs);
+  }
+
+  &__text {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--xf-color-text-tertiary);
+    font-size: var(--xf-font-size-xs);
+    line-height: 1.5;
+  }
+
+  &__text.is-loading {
+    color: var(--xf-color-text-secondary);
+  }
+
+  &__text.is-finished {
+    width: 100%;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  &__line {
+    flex: 1;
+    max-width: 90px;
+    height: 1px;
+    background: var(--xf-color-border);
+  }
+
+  &__retry {
+    @include xf-reset-button;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: var(--xf-radius-full);
+    color: var(--xf-color-danger);
+    font-size: var(--xf-font-size-xs);
+    transition: background var(--xf-duration-fast) var(--xf-easing);
+
+    &:hover {
+      background: var(--xf-color-danger-soft);
+    }
+
+    &:focus-visible {
+      @include xf-focus-ring;
+    }
+  }
+
+  &__retry-action {
+    color: var(--xf-color-primary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+}

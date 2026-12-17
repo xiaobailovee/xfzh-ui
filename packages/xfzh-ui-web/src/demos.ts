@@ -4,6 +4,7 @@ import { dateDemos } from './date-demos'
 import { displayDemos } from './display-demos'
 import { tier1Demos } from './tier1-demos'
 import { tier2Demos, tier2ExtraDemos } from './tier2-demos'
+import { tier3Demos } from './tier3-demos'
 import { layoutDemos } from './layout-demos'
 import ButtonBasic from './examples/button/Basic.vue'
 import buttonBasicSrc from './examples/button/Basic.vue?raw'
@@ -416,6 +417,7 @@ export const demos: Record<string, DemoEntry[]> = {
   ...layoutDemos,
   ...tier1Demos,
   ...tier2Demos,
+  ...tier3Demos,
   button: [
     { title: '基础用法', component: ButtonBasic, source: buttonBasicSrc },
     { title: '不同类型', component: ButtonTypes, source: buttonTypesSrc },

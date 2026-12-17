@@ -7,7 +7,7 @@ import { findComponent } from './catalog'
 const SITE = 'https://ui.xfzh.top'
 const DEFAULT_TITLE = '溪浮札痕 UI · Vue 3 组件库'
 const DEFAULT_DESC =
-  '溪浮札痕 UI（@xfzh/ui）是一套基于 Vue 3 与 TypeScript 的桌面端组件库，提供 79 个开箱即用的组件、亮色与暗色双主题，以及完整的设计变量体系。'
+  '溪浮札痕 UI（@xfzh/ui）是一套基于 Vue 3 与 TypeScript 的桌面端组件库，提供 94 个开箱即用的组件、亮色与暗色双主题，以及完整的设计变量体系。'
 
 interface PageMeta {
   title: string

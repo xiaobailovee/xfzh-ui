@@ -85,7 +85,14 @@
 
 @use '../components/calendar-heatmap/calendar-heatmap';
 @use '../components/json-viewer/json-viewer';
-@use '../components/diff-viewer/diff-viewer';@use '../components/pro-table/pro-table';
+@use '../components/diff-viewer/diff-viewer';
+@use '../components/sortable-list/sortable-list';
+@use '../components/virtual-list/virtual-list';
+@use '../components/image-cropper/image-cropper';
+@use '../components/key-value-editor/key-value-editor';
+@use '../components/page-header/page-header';
+@use '../components/infinite-scroll/infinite-scroll';
+@use '../components/pro-table/pro-table';
 
 .xf-config-provider {
   display: contents;

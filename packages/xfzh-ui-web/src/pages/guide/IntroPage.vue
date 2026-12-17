@@ -2,7 +2,7 @@
   <article class="doc-prose">
     <h1>介绍</h1>
     <p>
-      溪浮札痕 UI（<code>@xfzh/ui</code>）是一套基于 Vue 3 与 TypeScript 的桌面端组件库，提供通用、布局、导航、数据录入、数据展示与反馈等 79 个组件。
+      溪浮札痕 UI（<code>@xfzh/ui</code>）是一套基于 Vue 3 与 TypeScript 的桌面端组件库，提供通用、布局、导航、数据录入、数据展示与反馈等 94 个组件。
       设计变量与图标资源已包含在主包中，安装一个包即可完成接入。
     </p>
 

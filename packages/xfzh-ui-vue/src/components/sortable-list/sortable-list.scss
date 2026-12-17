@@ -1,0 +1,148 @@
+@use '@xfzh/theme/mixins' as *;
+
+.xf-sortable-list {
+  min-width: 0;
+  color: var(--xf-color-text);
+  font-family: var(--xf-font-sans);
+  font-size: var(--xf-font-size-m);
+
+  &__empty {
+    padding: 18px;
+    border: 1px dashed var(--xf-color-border);
+    border-radius: var(--xf-radius-m);
+    color: var(--xf-color-text-tertiary);
+    font-size: var(--xf-font-size-s);
+    text-align: center;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &.is-horizontal &__list {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-sizing: border-box;
+    min-width: 0;
+    padding: 8px 10px;
+    border: 1px solid var(--xf-color-border);
+    border-radius: var(--xf-radius-s);
+    background: var(--xf-color-bg-elevated);
+    transition:
+      border-color var(--xf-duration-fast) var(--xf-easing),
+      box-shadow var(--xf-duration-fast) var(--xf-easing),
+      opacity var(--xf-duration-fast) var(--xf-easing);
+
+    &:hover {
+      border-color: var(--xf-color-border-strong);
+    }
+
+    &:focus-visible {
+      @include xf-focus-ring;
+    }
+
+    &.is-dragging {
+      opacity: 0.45;
+      border-style: dashed;
+    }
+
+    &.is-over {
+      border-color: var(--xf-color-primary);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--xf-color-primary) 22%, transparent);
+    }
+
+    &.is-disabled {
+      background: var(--xf-color-bg-muted);
+      color: var(--xf-color-text-tertiary);
+    }
+  }
+
+  &.is-horizontal &__item {
+    flex: 0 0 auto;
+  }
+
+  &__handle {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: var(--xf-radius-s);
+    color: var(--xf-color-text-tertiary);
+    cursor: grab;
+
+    &:hover {
+      background: var(--xf-color-bg-muted);
+      color: var(--xf-color-text-secondary);
+    }
+
+    &:active {
+      cursor: grabbing;
+    }
+  }
+
+  &__item.is-disabled &__handle {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  &__content {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+  }
+
+  &__label {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__actions {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 2px;
+  }
+
+  &__action {
+    @include xf-reset-button;
+    display: inline-grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: var(--xf-radius-s);
+    color: var(--xf-color-text-tertiary);
+    transition:
+      background var(--xf-duration-fast) var(--xf-easing),
+      color var(--xf-duration-fast) var(--xf-easing);
+
+    &:hover:not(:disabled) {
+      background: var(--xf-color-bg-muted);
+      color: var(--xf-color-text);
+    }
+
+    &:focus-visible {
+      @include xf-focus-ring;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.35;
+    }
+  }
+}

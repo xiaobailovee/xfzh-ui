@@ -131,6 +131,12 @@ const COMPONENTS: Record<string, { dir: string; name: string }> = {
   XfCalendarHeatmap: { dir: 'calendar-heatmap', name: 'XfCalendarHeatmap' },
   XfJsonViewer: { dir: 'json-viewer', name: 'XfJsonViewer' },
   XfDiffViewer: { dir: 'diff-viewer', name: 'XfDiffViewer' },
+  XfSortableList: { dir: 'sortable-list', name: 'XfSortableList' },
+  XfVirtualList: { dir: 'virtual-list', name: 'XfVirtualList' },
+  XfImageCropper: { dir: 'image-cropper', name: 'XfImageCropper' },
+  XfKeyValueEditor: { dir: 'key-value-editor', name: 'XfKeyValueEditor' },
+  XfPageHeader: { dir: 'page-header', name: 'XfPageHeader' },
+  XfInfiniteScroll: { dir: 'infinite-scroll', name: 'XfInfiniteScroll' },
 }
 
 const APIS: Record<string, { dir: string; name: string; as?: string }> = {

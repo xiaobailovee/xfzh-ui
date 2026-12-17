@@ -243,17 +243,17 @@
     white-space: pre;
   }
 
-  &--wrap &__row {
+  &.is-wrap &__row {
     white-space: pre-wrap;
     padding-top: 1px;
     padding-bottom: 1px;
   }
 
-  &--wrap &__rows {
+  &.is-wrap &__rows {
     position: static;
   }
 
-  &--wrap &__text {
+  &.is-wrap &__text {
     white-space: pre-wrap;
     overflow-wrap: anywhere;
   }

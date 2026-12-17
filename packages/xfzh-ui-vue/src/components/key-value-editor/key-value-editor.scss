@@ -1,0 +1,125 @@
+@use '@xfzh/theme/mixins' as *;
+@use '../../styles/control' as *;
+
+.xf-key-value-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  color: var(--xf-color-text);
+  font-family: var(--xf-font-sans);
+  font-size: var(--xf-font-size-s);
+
+  &__rows {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  &__row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  &__input {
+    @include xf-shell;
+    @include xf-field;
+    flex: 1;
+    min-width: 0;
+    height: var(--xf-control-height-md);
+    padding: 0 10px;
+    font-size: var(--xf-font-size-s);
+
+    &.is-error {
+      border-color: var(--xf-color-danger);
+    }
+
+    &:disabled {
+      background: var(--xf-color-bg-muted);
+    }
+  }
+
+  &__input--key {
+    flex: 0.9;
+  }
+
+  &__input--value {
+    flex: 1.4;
+  }
+
+  &__sep {
+    flex: none;
+    color: var(--xf-color-text-tertiary);
+    font-family: var(--xf-font-mono);
+  }
+
+  &__remove {
+    @include xf-reset-button;
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: var(--xf-radius-s);
+    color: var(--xf-color-text-tertiary);
+    transition:
+      background var(--xf-duration-fast) var(--xf-easing),
+      color var(--xf-duration-fast) var(--xf-easing);
+
+    &:hover:not(:disabled) {
+      background: var(--xf-color-danger-soft);
+      color: var(--xf-color-danger);
+    }
+
+    &:focus-visible {
+      @include xf-focus-ring;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.4;
+    }
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__add {
+    @include xf-reset-button;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: var(--xf-control-height-sm, 28px);
+    padding: 0 10px;
+    border: 1px dashed var(--xf-color-border-strong);
+    border-radius: var(--xf-radius-s);
+    color: var(--xf-color-primary);
+    font-size: var(--xf-font-size-xs);
+    transition:
+      background var(--xf-duration-fast) var(--xf-easing),
+      border-color var(--xf-duration-fast) var(--xf-easing);
+
+    &:hover {
+      border-color: var(--xf-color-primary);
+      background: var(--xf-color-primary-soft);
+    }
+
+    &:focus-visible {
+      @include xf-focus-ring;
+    }
+  }
+
+  &__empty {
+    padding: 14px;
+    border: 1px dashed var(--xf-color-border);
+    border-radius: var(--xf-radius-s);
+    color: var(--xf-color-text-tertiary);
+    font-size: var(--xf-font-size-xs);
+    text-align: center;
+  }
+}

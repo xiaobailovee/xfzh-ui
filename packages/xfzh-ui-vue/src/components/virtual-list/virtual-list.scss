@@ -1,0 +1,41 @@
+@use '@xfzh/theme/mixins' as *;
+
+.xf-virtual-list {
+  position: relative;
+  box-sizing: border-box;
+  min-width: 0;
+  overflow-y: auto;
+  color: var(--xf-color-text);
+  font-family: var(--xf-font-sans);
+  font-size: var(--xf-font-size-m);
+
+  &__spacer {
+    position: relative;
+    width: 100%;
+  }
+
+  &__window {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    will-change: transform;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    padding: 0 12px;
+    overflow: hidden;
+  }
+
+  &__empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: var(--xf-color-text-tertiary);
+    font-size: var(--xf-font-size-s);
+  }
+}

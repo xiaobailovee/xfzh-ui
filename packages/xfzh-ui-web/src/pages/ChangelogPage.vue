@@ -20,7 +20,22 @@ async function onTabChange() {
     <xf-tabs v-model="active" type="line" destroy-on-hide @tab-change="onTabChange">
       <xf-tab-pane name="release" label="正式版本">
         <xf-timeline>
-          <xf-timeline-item time="2026-12-16">
+          <xf-timeline-item time="2026-12-17">
+            <template #title>
+              <span class="doc-changelog__ver" data-doc-toc data-toc-title="1.2.0">1.2.0</span>
+              <xf-tag type="info" size="sm" round>功能更新</xf-tag>
+            </template>
+            <ul>
+              <li>新增 <code>XfCodeBlock</code> 代码块、<code>XfMarkdownViewer</code> Markdown 渲染、<code>XfLogViewer</code> 日志查看</li>
+              <li>新增 <code>XfChat</code>、<code>XfChatMessage</code>、<code>XfChatInput</code> 对话组件，支持流式光标与停止生成</li>
+              <li>新增 <code>XfQueryFilter</code> 查询筛选与 <code>XfProTable</code> 高级表格，整合筛选、请求与分页</li>
+              <li>新增 <code>XfCalendarHeatmap</code> 日历热力图、<code>XfJsonViewer</code> JSON 查看器、<code>XfDiffViewer</code> 差异对比</li>
+              <li>新增 <code>XfSortableList</code> 拖拽排序、<code>XfVirtualList</code> 虚拟列表、<code>XfImageCropper</code> 图片裁剪</li>
+              <li>新增 <code>XfKeyValueEditor</code> 键值对编辑、<code>XfPageHeader</code> 页头、<code>XfInfiniteScroll</code> 滚动加载</li>
+              <li>统计数值组件新增 <code>trend</code> 与 <code>trendText</code> 趋势展示</li>
+            </ul>
+          </xf-timeline-item>
+          <xf-timeline-item time="2026-12-16" hollow>
             <template #title>
               <span class="doc-changelog__ver" data-doc-toc data-toc-title="1.1.1">1.1.1</span>
               <xf-tag type="info" size="sm" round>功能更新</xf-tag>

@@ -50,6 +50,7 @@ export const catalog: CatalogItem[] = [
   item('flex', 'Flex', '弹性布局', '布局', '快捷 Flex 容器，支持方向、对齐、间距、换行、占比与行内排列', 'layout'),
   item('splitter', 'Splitter', '分割面板', '布局', '可拖拽调整的分栏，支持横向、纵向、最小最大尺寸、折叠与延迟拖拽'),
   item('affix', 'Affix', '固钉', '布局', '将元素钉在滚动容器顶部或底部，可指定目标与偏移'),
+  item('page-header', 'PageHeader', '页头', '布局', '页面标题、面包屑、描述、标签与操作区的整合页头，可搭配标签页与底部工具栏'),
   item('scrollbar', 'Scrollbar', '滚动条', '布局', '自定义滚动条容器，支持悬停显示、常显、尺寸、主题与原生滚动条'),
 
   item('menu', 'Menu', '菜单', '导航', '侧栏或顶部导航，支持子菜单、折叠、手风琴与数据驱动', 'chrome'),
@@ -84,6 +85,7 @@ export const catalog: CatalogItem[] = [
   item('auto-complete', 'AutoComplete', '自动完成', '数据录入', '输入时给出可筛选的建议', 'field'),
   item('transfer', 'Transfer', '穿梭框', '数据录入', '在两栏之间移动条目，支持搜索'),
   item('mentions', 'Mentions', '提及', '数据录入', '输入触发符后从列表中插入提及'),
+  item('key-value-editor', 'KeyValueEditor', '键值对编辑', '数据录入', '成对编辑键与值，支持增删、上限、重复键提示与禁用行'),
   item('query-filter', 'QueryFilter', '查询筛选', '数据录入', '把常用筛选项整合成可折叠表单，支持输入、选择、日期、数字与自定义字段，查询与重置一步到位'),
 
   item('table', 'Table', '表格', '数据展示', '结构化数据展示，含排序、筛选、固定列、展开与虚拟滚动'),
@@ -115,6 +117,10 @@ export const catalog: CatalogItem[] = [
   item('chat', 'Chat', '对话', '数据展示', 'AI 对话消息列表与输入框，支持流式光标、错误重试、Markdown 渲染与停止生成'),
   item('calendar-heatmap', 'CalendarHeatmap', '日历热力图', '数据展示', '按周排列的活跃度热力网格，支持分级、色阶、周起始日、悬浮提示与图例'),
   item('json-viewer', 'JsonViewer', 'JSON 查看器', '数据展示', '可折叠的 JSON 树，支持路径复制、全部展开收起、字符串截断与字符串解析'),
+  item('sortable-list', 'SortableList', '拖拽排序列表', '数据展示', '可拖拽或键盘排序的列表，支持横向、禁用项、手柄限制与键盘方向键调整'),
+  item('virtual-list', 'VirtualList', '虚拟列表', '数据展示', '固定行高的大数据列表，只渲染可视区域，支持自定义行内容与滚动到指定项'),
+  item('image-cropper', 'ImageCropper', '图片裁剪', '数据展示', '上传或预览图片后裁剪，支持比例、圆形、缩放拖动、导出 Blob 与自定义输出尺寸'),
+  item('infinite-scroll', 'InfiniteScroll', '滚动加载', '数据展示', '滚动到接近底部时触发加载更多，支持加载中、加载完成与失败重试状态'),
   item('diff-viewer', 'DiffViewer', '差异对比', '数据展示', '并排行级与词级差异对比，支持语法着色、上下文折叠、差异统计与仅显示差异'),
 
   item('alert', 'Alert', '警告', '反馈', '静态的状态提示条'),

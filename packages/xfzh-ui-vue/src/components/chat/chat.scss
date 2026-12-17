@@ -255,7 +255,7 @@
     white-space: normal;
   }
 
-  &--error &__bubble {
+  &.is-error &__bubble {
     border-color: color-mix(in srgb, var(--xf-color-danger) 45%, transparent);
   }
 }

@@ -3183,4 +3183,170 @@ export const apis: Record<string, ApiSection[]> = {
       ],
     },
   ],
+  'sortable-list': [
+    {
+      title: 'Props',
+      rows: [
+        { name: 'modelValue', desc: '数据项列表，支持 v-model', type: 'XfSortableItem[]', default: '[]' },
+        { name: 'horizontal', desc: '横向排列', type: 'boolean', default: 'false' },
+        { name: 'handleOnly', desc: '只允许拖拽手柄开始拖动', type: 'boolean', default: 'true' },
+        { name: 'disabled', desc: '禁用全部拖拽', type: 'boolean', default: 'false' },
+        { name: 'keyboardStep', desc: '方向键每次移动的步数', type: 'number', default: '1' },
+        { name: 'emptyText', desc: '空状态文案', type: 'string', default: "'暂无项目'" },
+      ],
+    },
+    {
+      title: 'XfSortableItem',
+      rows: [
+        { name: 'key', desc: '唯一标识，未提供时用索引', type: 'string | number' },
+        { name: 'label', desc: '展示文字，或通过默认插槽自定义内容', type: 'string' },
+        { name: 'disabled', desc: '禁用该项拖拽', type: 'boolean', default: 'false' },
+        { name: 'data', desc: '自定义数据，原样传给插槽', type: 'unknown' },
+      ],
+    },
+    {
+      title: 'Events & Slots',
+      rows: [
+        { name: 'update:modelValue', desc: '顺序变化后的新列表', type: '(value: XfSortableItem[]) => void' },
+        { name: 'change', desc: '顺序变化，附带 { from, to }', type: '(value, detail) => void' },
+        { name: 'move', desc: '单项移动，附带 { from, to, item }', type: '(detail) => void' },
+        { name: 'default', desc: '自定义项内容，参数 { item, index, dragging }', type: 'slot' },
+        { name: 'empty', desc: '空状态内容', type: 'slot' },
+      ],
+    },
+  ],
+  'virtual-list': [
+    {
+      title: 'Props',
+      rows: [
+        { name: 'items', desc: '全部数据', type: 'unknown[]', default: '[]' },
+        { name: 'itemHeight', desc: '固定行高（像素）', type: 'number', default: '40' },
+        { name: 'height', desc: '可视高度', type: 'number | string', default: '320' },
+        { name: 'overscan', desc: '预渲染的缓冲行数', type: 'number', default: '5' },
+        { name: 'itemKey', desc: '取唯一键，默认使用索引', type: '(item, index) => string | number' },
+        { name: 'emptyText', desc: '空状态文案', type: 'string', default: "'暂无数据'" },
+      ],
+    },
+    {
+      title: 'Events, Slots & Expose',
+      rows: [
+        { name: 'scroll', desc: '滚动，附带 { scrollTop, index }', type: '(payload) => void' },
+        { name: 'default', desc: '自定义行内容，参数 { item, index, keyValue }', type: 'slot' },
+        { name: 'scrollToIndex', desc: '滚动到指定项（Expose），可指定对齐方式', type: '(index, align?) => void' },
+        { name: 'scrollToTop', desc: '回到顶部（Expose）', type: '() => void' },
+      ],
+    },
+  ],
+  'image-cropper': [
+    {
+      title: 'Props',
+      rows: [
+        { name: 'src', desc: '图片地址，同源或支持 CORS 才能导出', type: 'string', default: "''" },
+        { name: 'aspectRatio', desc: '裁剪框宽高比', type: 'number', default: '1' },
+        { name: 'shape', desc: '裁剪框形状', type: "'rect' | 'round'", default: "'rect'" },
+        { name: 'width', desc: '容器宽度', type: 'number | string', default: '360' },
+        { name: 'height', desc: '容器高度', type: 'number | string', default: '240' },
+        { name: 'outputWidth', desc: '输出图片宽度，不传按裁剪区域宽度', type: 'number' },
+        { name: 'outputHeight', desc: '输出图片高度，不传按比例缩放', type: 'number' },
+        { name: 'format', desc: '输出格式', type: "'png' | 'jpeg' | 'webp'", default: "'png'" },
+        { name: 'quality', desc: '输出质量（0-1），jpeg / webp 有效', type: 'number', default: '0.92' },
+        { name: 'minZoom', desc: '最小缩放倍数', type: 'number', default: '1' },
+        { name: 'maxZoom', desc: '最大缩放倍数', type: 'number', default: '3' },
+        { name: 'disabled', desc: '禁用交互', type: 'boolean', default: 'false' },
+        { name: 'uploadText', desc: '上传按钮文案，传空字符串隐藏', type: 'string', default: "'选择图片'" },
+        { name: 'accept', desc: '文件选择器接受类型', type: 'string', default: "'image/*'" },
+        { name: 'cropRatio', desc: '裁剪框占容器短边的比例（0.2-0.98）', type: 'number', default: '0.72' },
+      ],
+    },
+    {
+      title: 'Events, Slots & Expose',
+      rows: [
+        { name: 'change', desc: '缩放、位移或裁剪区域变化', type: '(payload: { zoom, offsetX, offsetY, source }) => void' },
+        { name: 'ready', desc: '图片加载完成，返回自然宽高', type: '(payload: { width, height }) => void' },
+        { name: 'error', desc: '图片加载或读取失败', type: '(message: string) => void' },
+        { name: 'crop', desc: '裁剪并导出（Expose），返回 Promise<XfImageCropResult | null>', type: '() => Promise<XfImageCropResult | null>' },
+        { name: 'reset / setZoom', desc: '重置变换 / 设置缩放（Expose）', type: '() => void | (zoom: number) => void' },
+        { name: 'footer', desc: '自定义底部操作区，参数 { crop, zoom, source }', type: 'slot' },
+      ],
+    },
+  ],
+  'key-value-editor': [
+    {
+      title: 'Props',
+      rows: [
+        { name: 'modelValue', desc: '键值对列表，支持 v-model', type: 'XfKeyValueItem[]', default: '[]' },
+        { name: 'keyPlaceholder', desc: '键输入占位', type: 'string', default: "'键'" },
+        { name: 'valuePlaceholder', desc: '值输入占位', type: 'string', default: "'值'" },
+        { name: 'disabled', desc: '禁用全部编辑', type: 'boolean', default: 'false' },
+        { name: 'addable', desc: '允许添加新行', type: 'boolean', default: 'true' },
+        { name: 'removable', desc: '允许删除行', type: 'boolean', default: 'true' },
+        { name: 'addText', desc: '添加按钮文案', type: 'string', default: "'添加一项'" },
+        { name: 'max', desc: '最多行数，0 不限制', type: 'number', default: '0' },
+        { name: 'uniqueKeys', desc: '检查重复键并标红', type: 'boolean', default: 'true' },
+        { name: 'emptyText', desc: '空状态文案', type: 'string', default: "'暂无键值对'" },
+      ],
+    },
+    {
+      title: 'Events & Slots',
+      rows: [
+        { name: 'update:modelValue', desc: '键值对变化', type: '(value: XfKeyValueItem[]) => void' },
+        { name: 'change', desc: '键值对变化', type: '(value: XfKeyValueItem[]) => void' },
+        { name: 'add / remove', desc: '添加一行 / 删除某一行', type: '() => void | (index: number) => void' },
+        { name: 'actions', desc: '底部附加操作，参数 { items }', type: 'slot' },
+        { name: 'empty', desc: '空状态内容', type: 'slot' },
+      ],
+    },
+  ],
+  'page-header': [
+    {
+      title: 'Props',
+      rows: [
+        { name: 'title', desc: '页面标题', type: 'string', default: "''" },
+        { name: 'subtitle', desc: '副标题 / 描述', type: 'string' },
+        { name: 'breadcrumbs', desc: '面包屑路径', type: 'XfPageHeaderBreadcrumb[]', default: '[]' },
+        { name: 'back', desc: '返回按钮；传字符串时点击直接跳转', type: 'boolean | string', default: 'false' },
+        { name: 'icon', desc: '标题前的图标名', type: 'string' },
+        { name: 'tag', desc: '标题右侧标签文字', type: 'string' },
+        { name: 'tagType', desc: '标签语义色', type: "'default' | 'primary' | 'success' | 'warning' | 'danger' | 'info'", default: "'default'" },
+        { name: 'bordered', desc: '显示边框与底色', type: 'boolean', default: 'true' },
+        { name: 'sticky', desc: '固定在滚动容器顶部', type: 'boolean', default: 'false' },
+        { name: 'size', desc: '标题字号', type: "'sm' | 'md' | 'lg'", default: "'md'" },
+        { name: 'footer', desc: '显示底部分割线槽位', type: 'boolean', default: 'false' },
+      ],
+    },
+    {
+      title: 'Events & Slots',
+      rows: [
+        { name: 'back', desc: '点击返回按钮', type: '(event: MouseEvent) => void' },
+        { name: 'crumb-click', desc: '点击带链接的面包屑', type: '(crumb, index) => void' },
+        { name: 'extra / default', desc: '右侧操作区', type: 'slot' },
+        { name: 'tabs / extraRow / icon', desc: '标题下方标签页 / 附加行 / 标题图标', type: 'slot' },
+      ],
+    },
+  ],
+  'infinite-scroll': [
+    {
+      title: 'Props',
+      rows: [
+        { name: 'loading', desc: '正在加载，底部显示加载中并阻止重复触发', type: 'boolean', default: 'false' },
+        { name: 'finished', desc: '已加载全部，显示结束文案', type: 'boolean', default: 'false' },
+        { name: 'threshold', desc: '距离底部多少像素触发加载', type: 'number', default: '80' },
+        { name: 'error', desc: '加载失败提示，显示后点击可重试', type: 'string' },
+        { name: 'height', desc: '滚动容器高度，默认 100%', type: 'number | string' },
+        { name: 'loadingText', desc: '加载中文案', type: 'string', default: "'加载中…'" },
+        { name: 'finishedText', desc: '加载完成文案', type: 'string', default: "'没有更多了'" },
+        { name: 'errorText', desc: '错误文案', type: 'string', default: "'加载失败，点击重试'" },
+        { name: 'target', desc: '自定义滚动容器选择器或元素，不传监听自身', type: 'string | HTMLElement' },
+      ],
+    },
+    {
+      title: 'Events & Slots',
+      rows: [
+        { name: 'load-more', desc: '接近底部，需要加载下一页', type: '() => void' },
+        { name: 'retry', desc: '点击错误重试', type: '() => void' },
+        { name: 'default', desc: '列表内容', type: 'slot' },
+        { name: 'status', desc: '自定义底部状态，参数 { loading, finished, error }', type: 'slot' },
+      ],
+    },
+  ],
 }
