@@ -10,6 +10,10 @@ export interface XfStatisticProps {
   decimalSeparator?: string
   valueStyle?: Record<string, string>
   loading?: boolean
+  /** 趋势方向，显示箭头与语义色 */
+  trend?: 'up' | 'down' | 'flat'
+  /** 趋势附加文案，如 “较上周” */
+  trendText?: string
 }
 
 export interface XfCountdownProps {

@@ -113,6 +113,9 @@ export const catalog: CatalogItem[] = [
   item('markdown-viewer', 'MarkdownViewer', 'Markdown 渲染', '数据展示', '将 Markdown 文本渲染为富内容，支持标题、列表、表格、引用、任务列表与代码块'),
   item('log-viewer', 'LogViewer', '日志查看', '数据展示', '终端风格日志面板，支持级别过滤、关键字搜索、自动跟随、换行与虚拟滚动'),
   item('chat', 'Chat', '对话', '数据展示', 'AI 对话消息列表与输入框，支持流式光标、错误重试、Markdown 渲染与停止生成'),
+  item('calendar-heatmap', 'CalendarHeatmap', '日历热力图', '数据展示', '按周排列的活跃度热力网格，支持分级、色阶、周起始日、悬浮提示与图例'),
+  item('json-viewer', 'JsonViewer', 'JSON 查看器', '数据展示', '可折叠的 JSON 树，支持路径复制、全部展开收起、字符串截断与字符串解析'),
+  item('diff-viewer', 'DiffViewer', '差异对比', '数据展示', '并排行级与词级差异对比，支持语法着色、上下文折叠、差异统计与仅显示差异'),
 
   item('alert', 'Alert', '警告', '反馈', '静态的状态提示条'),
   item('modal', 'Modal', '弹窗', '反馈', '在当前页面上打开的内容层，主体可放入表单或表格，底部按钮按需配置', 'layer'),

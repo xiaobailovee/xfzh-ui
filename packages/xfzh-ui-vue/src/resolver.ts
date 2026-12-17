@@ -128,6 +128,9 @@ const COMPONENTS: Record<string, { dir: string; name: string }> = {
   XfChatInput: { dir: 'chat', name: 'XfChatInput' },
   XfQueryFilter: { dir: 'query-filter', name: 'XfQueryFilter' },
   XfProTable: { dir: 'pro-table', name: 'XfProTable' },
+  XfCalendarHeatmap: { dir: 'calendar-heatmap', name: 'XfCalendarHeatmap' },
+  XfJsonViewer: { dir: 'json-viewer', name: 'XfJsonViewer' },
+  XfDiffViewer: { dir: 'diff-viewer', name: 'XfDiffViewer' },
 }
 
 const APIS: Record<string, { dir: string; name: string; as?: string }> = {

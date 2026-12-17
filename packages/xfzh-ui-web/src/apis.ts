@@ -1026,7 +1026,9 @@ export const apis: Record<string, ApiSection[]> = {
         { name: 'groupSeparator', desc: '千分位分隔符。空字符串关闭分组', type: 'string', default: "','" },
         { name: 'decimalSeparator', desc: '小数点', type: 'string', default: "'.'" },
         { name: 'valueStyle', desc: '数值样式', type: 'CSSProperties' },
-        { name: 'loading', desc: '加载占位', type: 'boolean', default: 'false' }
+        { name: 'loading', desc: '加载占位', type: 'boolean', default: 'false' },
+        { name: 'trend', desc: '趋势方向，显示箭头与语义色', type: "'up' | 'down' | 'flat'" },
+        { name: 'trendText', desc: '趋势附加文案', type: 'string' }
       ],
     },
     {
@@ -1034,7 +1036,8 @@ export const apis: Record<string, ApiSection[]> = {
       rows: [
         { name: 'title', desc: '标题', type: 'slot' },
         { name: 'prefix', desc: '数值前缀', type: 'slot' },
-        { name: 'suffix', desc: '数值后缀', type: 'slot' }
+        { name: 'suffix', desc: '数值后缀', type: 'slot' },
+        { name: 'trend', desc: '趋势区域', type: 'slot' }
       ],
     },
     {
@@ -3098,6 +3101,85 @@ export const apis: Record<string, ApiSection[]> = {
         { name: 'error', desc: '请求失败', type: '(error: unknown) => void' },
         { name: 'reload', desc: '手动重新请求（Expose）', type: '() => Promise<void>' },
         { name: 'search / reset', desc: '以指定条件触发查询或重置（Expose）', type: '(value) => void' },
+      ],
+    },
+  ],
+  'calendar-heatmap': [
+    {
+      title: 'Props',
+      rows: [
+        { name: 'data', desc: '数据：[{ date, value }] 或 { date: value }', type: 'XfHeatmapData', default: '[]' },
+        { name: 'end', desc: '结束日期，默认今天', type: 'string | Date' },
+        { name: 'weeks', desc: '显示周数', type: 'number', default: '26' },
+        { name: 'cellSize', desc: '格子边长', type: 'number', default: '12' },
+        { name: 'gap', desc: '格子间距', type: 'number', default: '3' },
+        { name: 'levels', desc: '分级阈值，默认按最大值四等分', type: 'number[]' },
+        { name: 'colors', desc: '色阶，从浅到深 5 档', type: 'string[]' },
+        { name: 'weekStart', desc: '周起始日：0 周日，1 周一', type: '0 | 1', default: '1' },
+        { name: 'showWeekdays', desc: '显示星期标签', type: 'boolean', default: 'true' },
+        { name: 'showMonths', desc: '显示月份标签', type: 'boolean', default: 'true' },
+        { name: 'showLegend', desc: '显示图例', type: 'boolean', default: 'true' },
+        { name: 'legendLabels', desc: '图例两端文案', type: '[string, string]', default: "['少', '多']" },
+        { name: 'tooltipUnit', desc: '悬浮提示与图例的单位', type: 'string' },
+        { name: 'radius', desc: '格子圆角', type: 'number', default: '3' },
+      ],
+    },
+    {
+      title: 'Events & Slots',
+      rows: [
+        { name: 'select', desc: '点击某天', type: '(payload: { date: string; value: number }) => void' },
+        { name: 'legend', desc: '自定义图例，参数 { thresholds, activeDays, totalValue }', type: 'slot' },
+      ],
+    },
+  ],
+  'json-viewer': [
+    {
+      title: 'Props',
+      rows: [
+        { name: 'data', desc: '要展示的 JSON 值或 JSON 字符串', type: 'unknown' },
+        { name: 'rootName', desc: '根节点名称', type: 'string', default: "'root'" },
+        { name: 'defaultExpandDepth', desc: '默认展开层级，0 只显示第一层', type: 'number', default: '2' },
+        { name: 'copyable', desc: '显示复制按钮', type: 'boolean', default: 'true' },
+        { name: 'showCount', desc: '显示对象或数组的子项数量', type: 'boolean', default: 'true' },
+        { name: 'maxStringLength', desc: '字符串最大显示长度，超出加省略号', type: 'number' },
+        { name: 'defaultCollapsed', desc: '初始折叠全部', type: 'boolean', default: 'false' },
+        { name: 'showToolbar', desc: '显示顶部工具栏', type: 'boolean', default: 'true' },
+        { name: 'emptyText', desc: '空数据占位文案', type: 'string', default: "'暂无数据'" },
+      ],
+    },
+    {
+      title: 'Events & Expose',
+      rows: [
+        { name: 'copy', desc: '复制某个节点，参数 { path, value }', type: '(payload) => void' },
+        { name: 'expandAll / collapseAll', desc: '全部展开 / 收起（Expose）', type: '() => void' },
+        { name: 'copyAll', desc: '复制全部内容（Expose）', type: '() => void' },
+      ],
+    },
+  ],
+  'diff-viewer': [
+    {
+      title: 'Props',
+      rows: [
+        { name: 'oldText', desc: '旧内容', type: 'string', default: "''" },
+        { name: 'newText', desc: '新内容', type: 'string', default: "''" },
+        { name: 'mode', desc: '对比粒度', type: "'line' | 'word'", default: "'line'" },
+        { name: 'inlineDiff', desc: '行级对比时在修改行内再高亮词级差异', type: 'boolean', default: 'true' },
+        { name: 'language', desc: '语言标识，按行对比时启用语法着色', type: 'string' },
+        { name: 'context', desc: '上下文行数，0 表示全部显示', type: 'number', default: '3' },
+        { name: 'onlyChanges', desc: '只显示差异行', type: 'boolean', default: 'false' },
+        { name: 'showLineNumbers', desc: '显示新旧行号', type: 'boolean', default: 'true' },
+        { name: 'title', desc: '标题', type: 'string' },
+        { name: 'maxHeight', desc: '最大高度', type: 'number | string' },
+        { name: 'labels', desc: '未传 title 时展示的新旧标签', type: '[string, string]', default: "['变更前', '变更后']" },
+        { name: 'ignoreWhitespace', desc: '忽略首尾与多余空白差异', type: 'boolean', default: 'false' },
+        { name: 'ignoreCase', desc: '忽略大小写差异', type: 'boolean', default: 'false' },
+      ],
+    },
+    {
+      title: 'Events & Slots',
+      rows: [
+        { name: 'toggle-gap', desc: '展开一段折叠的上下文', type: '(from: number, to: number) => void' },
+        { name: 'header / actions', desc: '自定义头部标题 / 头部右侧操作', type: 'slot' },
       ],
     },
   ],

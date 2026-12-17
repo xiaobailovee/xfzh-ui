@@ -82,7 +82,10 @@
 @use '../components/log-viewer/log-viewer';
 @use '../components/chat/chat';
 @use '../components/query-filter/query-filter';
-@use '../components/pro-table/pro-table';
+
+@use '../components/calendar-heatmap/calendar-heatmap';
+@use '../components/json-viewer/json-viewer';
+@use '../components/diff-viewer/diff-viewer';@use '../components/pro-table/pro-table';
 
 .xf-config-provider {
   display: contents;

@@ -39,6 +39,30 @@
     font-weight: 500;
   }
 
+  &__trend {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    align-self: center;
+    margin-left: 4px;
+    font-size: var(--xf-font-size-xs);
+    font-weight: 600;
+    color: var(--xf-color-text-secondary);
+    white-space: nowrap;
+  }
+
+  &__trend--up {
+    color: var(--xf-color-success);
+  }
+
+  &__trend--down {
+    color: var(--xf-color-danger);
+  }
+
+  &__trend--flat {
+    color: var(--xf-color-text-secondary);
+  }
+
   &--countdown &__value {
     font-family: var(--xf-font-mono);
     font-size: var(--xf-font-size-2xl);

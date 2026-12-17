@@ -1,0 +1,220 @@
+@use '@xfzh/theme/mixins' as *;
+
+.xf-json-viewer {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--xf-color-border);
+  border-radius: var(--xf-radius-m);
+  background: var(--xf-color-bg-elevated);
+  color: var(--xf-color-text);
+  font-family: var(--xf-font-mono);
+  font-size: var(--xf-font-size-s);
+
+  &__toolbar {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 6px 8px 6px 12px;
+    border-bottom: 1px solid var(--xf-color-border);
+    background: var(--xf-color-bg-muted);
+    font-family: var(--xf-font-sans);
+  }
+
+  &__title {
+    color: var(--xf-color-text-secondary);
+    font-size: var(--xf-font-size-xs);
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  &__tool {
+    @include xf-reset-button;
+    display: inline-grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: var(--xf-radius-s);
+    color: var(--xf-color-text-secondary);
+    transition:
+      background var(--xf-duration-fast) var(--xf-easing),
+      color var(--xf-duration-fast) var(--xf-easing);
+
+    &:hover {
+      background: var(--xf-color-bg-elevated);
+      color: var(--xf-color-text);
+    }
+
+    &:focus-visible {
+      @include xf-focus-ring;
+    }
+
+    &.is-copied {
+      color: var(--xf-color-success);
+    }
+  }
+
+  &__body {
+    min-width: 0;
+    overflow: auto;
+    padding: 10px 8px 10px 4px;
+    line-height: 1.7;
+  }
+
+  &__empty {
+    padding: 14px;
+    color: var(--xf-color-text-tertiary);
+    font-family: var(--xf-font-sans);
+    font-size: var(--xf-font-size-s);
+    text-align: center;
+  }
+}
+
+.xf-json-node {
+  min-width: 0;
+
+  &__row {
+    display: flex;
+    align-items: flex-start;
+    gap: 2px;
+    min-width: 0;
+    padding: 1px 4px 1px 0;
+    border-radius: 4px;
+    cursor: default;
+
+    &:hover {
+      background: color-mix(in srgb, var(--xf-color-text) 4%, transparent);
+    }
+  }
+
+  &__row:hover > &__copy,
+  &__row:focus-within > &__copy {
+    opacity: 1;
+  }
+
+  &__toggle {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 16px;
+    height: 22px;
+    color: var(--xf-color-text-tertiary);
+    cursor: pointer;
+
+    &.is-placeholder {
+      cursor: default;
+      visibility: hidden;
+    }
+  }
+
+  &__key {
+    flex: none;
+    color: var(--xf-color-info);
+    white-space: pre;
+  }
+
+  &__root-key {
+    color: var(--xf-color-primary);
+    font-weight: 600;
+  }
+
+  &__quote {
+    color: var(--xf-color-text-tertiary);
+  }
+
+  &__colon {
+    margin: 0 4px 0 1px;
+    color: var(--xf-color-text-tertiary);
+  }
+
+  &__bracket,
+  &__comma {
+    color: var(--xf-color-text-secondary);
+  }
+
+  &__fold {
+    margin: 0 3px;
+    padding: 0 5px;
+    border-radius: 4px;
+    background: var(--xf-color-bg-muted);
+    color: var(--xf-color-text-secondary);
+    font-size: 11px;
+  }
+
+  &__value {
+    min-width: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+
+    &.is-string {
+      color: var(--xf-color-success);
+    }
+
+    &.is-number {
+      color: var(--xf-color-warning);
+    }
+
+    &.is-boolean {
+      color: var(--xf-color-primary);
+    }
+
+    &.is-null,
+    &.is-undefined {
+      color: var(--xf-color-text-tertiary);
+      font-style: italic;
+    }
+  }
+
+  &__trim {
+    color: var(--xf-color-text-tertiary);
+    font-size: 11px;
+  }
+
+  &__copy {
+    @include xf-reset-button;
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    margin-left: 6px;
+    border-radius: 4px;
+    color: var(--xf-color-text-tertiary);
+    opacity: 0;
+    transition:
+      opacity var(--xf-duration-fast) var(--xf-easing),
+      color var(--xf-duration-fast) var(--xf-easing);
+
+    &:hover {
+      color: var(--xf-color-text);
+    }
+
+    &.is-copied {
+      color: var(--xf-color-success);
+      opacity: 1;
+    }
+  }
+
+  &__children {
+    margin-left: 12px;
+    padding-left: 8px;
+    border-left: 1px solid var(--xf-color-border);
+  }
+
+  &__closing {
+    padding-left: 0;
+    color: var(--xf-color-text-secondary);
+  }
+}

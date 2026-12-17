@@ -44,4 +44,12 @@ describe('XfCountdown', () => {
     expect(wrapper.find('.xf-statistic__value').text()).toBe('00')
     vi.useRealTimers()
   })
+
+  it('renders trend direction and text', () => {
+    const wrapper = mount(XfStatistic, { props: { title: '访问', value: 10, trend: 'up', trendText: '+12%' } })
+    expect(wrapper.find('.xf-statistic__trend').exists()).toBe(true)
+    expect(wrapper.find('.xf-statistic__trend--up').exists()).toBe(true)
+    expect(wrapper.find('.xf-statistic__trend').text()).toContain('+12%')
+    expect(wrapper.find('.xf-statistic__trend .xf-icon').exists()).toBe(true)
+  })
 })

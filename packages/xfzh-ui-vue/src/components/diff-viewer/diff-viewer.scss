@@ -1,0 +1,215 @@
+@use '@xfzh/theme/mixins' as *;
+
+.xf-diff-viewer {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--xf-color-border);
+  border-radius: var(--xf-radius-m);
+  background: var(--xf-color-bg-elevated);
+  color: var(--xf-color-text);
+  font-family: var(--xf-font-mono);
+  font-size: var(--xf-font-size-s);
+
+  &__header {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 7px 10px 7px 14px;
+    border-bottom: 1px solid var(--xf-color-border);
+    background: var(--xf-color-bg-muted);
+    font-family: var(--xf-font-sans);
+  }
+
+  &__title {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--xf-color-text-secondary);
+    font-size: var(--xf-font-size-xs);
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__labels {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  &__label {
+    color: var(--xf-color-text-secondary);
+  }
+
+  &__stats {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--xf-font-size-xs);
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__stat {
+    padding: 1px 6px;
+    border-radius: var(--xf-radius-s);
+    font-weight: 600;
+  }
+
+  &__stat--add {
+    background: var(--xf-color-success-soft);
+    color: var(--xf-color-success);
+  }
+
+  &__stat--del {
+    background: var(--xf-color-danger-soft);
+    color: var(--xf-color-danger);
+  }
+
+  &__body {
+    min-width: 0;
+    overflow: auto;
+  }
+
+  &__rows {
+    min-width: max-content;
+    padding: 6px 0;
+    line-height: 1.65;
+  }
+
+  &__row {
+    display: flex;
+    align-items: stretch;
+    min-height: 22px;
+
+    &:hover {
+      filter: brightness(0.985);
+    }
+  }
+
+  &__row--add {
+    background: color-mix(in srgb, var(--xf-color-success) 11%, transparent);
+  }
+
+  &__row--remove {
+    background: color-mix(in srgb, var(--xf-color-danger) 11%, transparent);
+  }
+
+  &__row--equal {
+    background: transparent;
+  }
+
+  &__row--gap {
+    background: var(--xf-color-bg-muted);
+  }
+
+  &__no {
+    flex: none;
+    width: 46px;
+    padding-right: 10px;
+    color: var(--xf-color-text-tertiary);
+    text-align: right;
+    user-select: none;
+    font-variant-numeric: tabular-nums;
+    border-right: 1px solid color-mix(in srgb, var(--xf-color-border) 70%, transparent);
+  }
+
+  &__mark {
+    flex: none;
+    width: 24px;
+    color: var(--xf-color-text-secondary);
+    text-align: center;
+    user-select: none;
+  }
+
+  &__row--add &__mark {
+    color: var(--xf-color-success);
+  }
+
+  &__row--remove &__mark {
+    color: var(--xf-color-danger);
+  }
+
+  &__code {
+    padding-right: 16px;
+    white-space: pre;
+  }
+
+  &__code .xf-diff-viewer__seg--add {
+    background: color-mix(in srgb, var(--xf-color-success) 28%, transparent);
+    border-radius: 2px;
+  }
+
+  &__code .xf-diff-viewer__seg--remove {
+    background: color-mix(in srgb, var(--xf-color-danger) 28%, transparent);
+    border-radius: 2px;
+  }
+
+  &__gap-cell {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    padding: 2px 12px;
+    font-family: var(--xf-font-sans);
+  }
+
+  &__gap-btn {
+    @include xf-reset-button;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 10px;
+    border-radius: var(--xf-radius-full);
+    background: var(--xf-color-bg-elevated);
+    border: 1px solid var(--xf-color-border);
+    color: var(--xf-color-text-secondary);
+    font-size: var(--xf-font-size-xs);
+    transition:
+      color var(--xf-duration-fast) var(--xf-easing),
+      border-color var(--xf-duration-fast) var(--xf-easing);
+
+    &:hover {
+      color: var(--xf-color-text);
+      border-color: var(--xf-color-border-strong);
+    }
+
+    &:focus-visible {
+      @include xf-focus-ring;
+    }
+  }
+
+  &__tok--keyword {
+    color: var(--xf-color-primary);
+  }
+
+  &__tok--string {
+    color: var(--xf-color-success);
+  }
+
+  &__tok--number {
+    color: var(--xf-color-warning);
+  }
+
+  &__tok--comment {
+    color: var(--xf-color-text-tertiary);
+    font-style: italic;
+  }
+
+  &__tok--tag {
+    color: var(--xf-color-mark);
+  }
+
+  &__tok--attr,
+  &__tok--property {
+    color: var(--xf-color-accent);
+  }
+
+  &__tok--function {
+    color: var(--xf-color-info);
+  }
+}

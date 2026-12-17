@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useNamespace } from '../../composables/useNamespace'
+import XfIcon from '../icon/Icon.vue'
 import {
   easeOutCubic,
   formatStatisticValue,
@@ -14,6 +15,8 @@ const props = withDefaults(defineProps<XfStatisticProps>(), {
   groupSeparator: ',',
   decimalSeparator: '.',
   loading: false,
+  trend: undefined,
+  trendText: undefined,
 })
 
 const ns = useNamespace('statistic')
@@ -67,6 +70,11 @@ const text = computed(() =>
 )
 
 const classes = computed(() => [ns.b(), ns.is('loading', props.loading)])
+const trendIcon = computed(() => {
+  if (props.trend === 'up') return 'trending-up'
+  if (props.trend === 'down') return 'trending-down'
+  return undefined
+})
 </script>
 
 <template>
@@ -81,6 +89,12 @@ const classes = computed(() => [ns.b(), ns.is('loading', props.loading)])
       <span :class="ns.e('value')" :style="valueStyle">{{ loading ? '—' : text }}</span>
       <span v-if="suffix || $slots.suffix" :class="ns.e('suffix')">
         <slot name="suffix">{{ suffix }}</slot>
+      </span>
+      <span v-if="trend || $slots.trend" :class="[ns.e('trend'), trend ? ns.em('trend', trend) : undefined]">
+        <slot name="trend">
+          <xf-icon v-if="trendIcon" :name="trendIcon" :size="15" />
+          <span v-if="trendText">{{ trendText }}</span>
+        </slot>
       </span>
     </div>
   </div>

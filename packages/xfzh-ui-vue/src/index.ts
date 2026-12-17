@@ -71,6 +71,10 @@ import { XfSpin } from './components/spin'
 import { XfTour } from './components/tour'
 import { XfTooltip } from './components/tooltip'
 import { XfBackTop } from './components/back-top'
+
+import { XfCalendarHeatmap } from './components/calendar-heatmap'
+import { XfJsonViewer } from './components/json-viewer'
+import { XfDiffViewer } from './components/diff-viewer'
 import { XfFloatButton, XfFloatButtonGroup } from './components/float-button'
 import { XfCodeBlock } from './components/code-block'
 import { XfMarkdownViewer } from './components/markdown-viewer'
@@ -203,7 +207,10 @@ const components = [
   XfChatMessage,
   XfChatInput,
   XfQueryFilter,
-  XfProTable,
+
+  XfCalendarHeatmap,
+  XfJsonViewer,
+  XfDiffViewer,  XfProTable,
 ]
 
 export const XfzhUI: Plugin = {
@@ -331,7 +338,10 @@ export {
   XfChatMessage,
   XfChatInput,
   XfQueryFilter,
-  XfProTable,
+
+  XfCalendarHeatmap,
+  XfJsonViewer,
+  XfDiffViewer,  XfProTable,
   parseHolidays,
   message,
   XfMessage,
@@ -452,6 +462,9 @@ export type {
 } from './components/chat'
 export type { XfQueryField, XfQueryFieldOption, XfQueryFieldType, XfQueryFilterProps } from './components/query-filter'
 export type { XfProTableParams, XfProTableProps, XfProTableResult } from './components/pro-table/pro-table'
+export type { XfCalendarHeatmapProps, XfHeatmapCell, XfHeatmapData, XfHeatmapDay, XfHeatmapWeek } from './components/calendar-heatmap'
+export type { XfJsonTreeState, XfJsonViewerProps } from './components/json-viewer'
+export type { XfDiffChunk, XfDiffMode, XfDiffRow, XfDiffSegment, XfDiffViewerProps } from './components/diff-viewer'
 export type {
   XfBreakpoint,
   XfColProps,

@@ -1,0 +1,144 @@
+@use '@xfzh/theme/mixins' as *;
+
+.xf-calendar-heatmap {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 100%;
+  color: var(--xf-color-text);
+  font-family: var(--xf-font-sans);
+
+  &__body {
+    position: relative;
+    display: flex;
+    gap: 4px;
+    max-width: 100%;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+
+  &__weekdays {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: 3px;
+    padding-top: 18px;
+    color: var(--xf-color-text-tertiary);
+    font-size: 10px;
+    text-align: right;
+  }
+
+  &__weekday {
+    padding-right: 2px;
+    width: 14px;
+    box-sizing: content-box;
+  }
+
+  &__weeks-wrap {
+    min-width: 0;
+  }
+
+  &__months {
+    display: flex;
+    height: 16px;
+    margin-bottom: 2px;
+    overflow: hidden;
+    color: var(--xf-color-text-secondary);
+    font-size: 10px;
+    line-height: 16px;
+    white-space: nowrap;
+  }
+
+  &__month {
+    flex: none;
+    overflow: visible;
+    text-align: left;
+  }
+
+  &__grid {
+    display: flex;
+    align-items: flex-start;
+    width: max-content;
+  }
+
+  &__week {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__cell,
+  &__cell-empty {
+    display: block;
+    flex: none;
+    box-sizing: border-box;
+    padding: 0;
+    border: 0;
+    outline: none;
+    transition:
+      transform var(--xf-duration-fast) var(--xf-easing),
+      outline-color var(--xf-duration-fast) var(--xf-easing);
+  }
+
+  &__cell {
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+      position: relative;
+      z-index: 1;
+      transform: scale(1.18);
+      outline: 2px solid var(--xf-color-primary);
+      outline-offset: 1px;
+    }
+  }
+
+  &__cell-empty {
+    background: transparent;
+  }
+
+  &__tooltip {
+    position: absolute;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    padding: 5px 8px;
+    border-radius: var(--xf-radius-s);
+    background: var(--xf-color-bg-inverse);
+    color: var(--xf-color-text-inverse);
+    font-size: 11px;
+    line-height: 1.4;
+    white-space: nowrap;
+    pointer-events: none;
+    transform: translate(-50%, calc(-100% - 6px));
+    box-shadow: var(--xf-shadow-m);
+
+    strong {
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    span {
+      opacity: 0.78;
+    }
+  }
+
+  &__legend {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+    color: var(--xf-color-text-tertiary);
+    font-size: 11px;
+  }
+
+  &__legend-text {
+    margin: 0 2px;
+  }
+
+  &__legend-cell {
+    display: inline-block;
+    box-sizing: border-box;
+  }
+}

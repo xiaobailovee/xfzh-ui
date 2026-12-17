@@ -1,4 +1,5 @@
 import type { DemoEntry } from './demos'
+import { tier2ExtraDemos } from './tier2-demos'
 import AvatarBasic from './examples/avatar/Basic.vue'
 import avatarBasicSrc from './examples/avatar/Basic.vue?raw'
 import AvatarTypes from './examples/avatar/Types.vue'
@@ -351,6 +352,7 @@ export const displayDemos: Record<string, DemoEntry[]> = {
     { title: '精度', component: StatisticPrecision, source: statisticPrecisionSrc },
     { title: '加载', component: StatisticLoading, source: statisticLoadingSrc },
     { title: '倒计时', component: StatisticCountdown, source: statisticCountdownSrc },
+    ...tier2ExtraDemos.statistic,
   ],
   watermark: [
     { title: '基础用法', component: WatermarkBasic, source: watermarkBasicSrc },
