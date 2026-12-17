@@ -16,7 +16,7 @@ export interface XfSortableListProps {
   modelValue?: XfSortableItem[]
   /** 横向排列 */
   horizontal?: boolean
-  /** 是否只在拖拽手柄上开始拖动，默认 true */
+  /** 是否只在拖拽手柄上开始拖动，默认 false（整个条目都可拖动） */
   handleOnly?: boolean
   /** 禁用全部拖拽 */
   disabled?: boolean
@@ -55,4 +55,29 @@ export function reorder(list: number[], from: number, insertBefore: number): num
   target = Math.max(0, Math.min(next.length, target))
   next.splice(target, 0, moved)
   return next
+}
+
+export interface XfSortableAxisRange {
+  /** 当前项在排列方向上的起点（垂直取 top，横向取 left） */
+  start: number
+  /** 当前项在排列方向上的终点（垂直取 bottom，横向取 right） */
+  end: number
+}
+
+/** 根据指针在排列方向上的位置实时计算目标索引 */
+export function getDropIndex(ranges: XfSortableAxisRange[], current: number, pointer: number): number {
+  let target = current
+  for (let i = 0; i < ranges.length; i++) {
+    if (i === current) continue
+    const mid = (ranges[i].start + ranges[i].end) / 2
+    if (i < current) {
+      if (pointer < mid) {
+        target = i
+        break
+      }
+    } else if (pointer > mid) {
+      target = i
+    }
+  }
+  return target
 }

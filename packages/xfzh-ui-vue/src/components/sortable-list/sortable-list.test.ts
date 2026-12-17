@@ -1,7 +1,7 @@
 import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import XfSortableList from './SortableList.vue'
-import { itemKeyOf, moveItem, moveItemByKey, reorder } from './sortable-list'
+import { getDropIndex, itemKeyOf, moveItem, moveItemByKey, reorder } from './sortable-list'
 
 describe('sortable-list helpers', () => {
   it('moves an item within a list', () => {
@@ -22,6 +22,20 @@ describe('sortable-list helpers', () => {
     expect(itemKeyOf({}, 3)).toBe(3)
     expect(itemKeyOf({ key: 'x' }, 0)).toBe('x')
   })
+
+  it('computes live drop index from axis ranges', () => {
+    const ranges = [
+      { start: 0, end: 40 },
+      { start: 46, end: 86 },
+      { start: 92, end: 132 },
+      { start: 138, end: 178 },
+    ]
+    expect(getDropIndex(ranges, 0, 20)).toBe(0)
+    expect(getDropIndex(ranges, 0, 120)).toBe(2)
+    expect(getDropIndex(ranges, 3, 10)).toBe(0)
+    expect(getDropIndex(ranges, 3, 60)).toBe(1)
+    expect(getDropIndex(ranges, 1, 160)).toBe(3)
+  })
 })
 
 describe('XfSortableList', () => {
@@ -29,6 +43,7 @@ describe('XfSortableList', () => {
 
   it('renders items and empty state', () => {
     const wrapper = mount(XfSortableList, { props: { modelValue: items } })
+    expect(wrapper.find('.xf-sortable-list').classes()).not.toContain('is-handle-only')
     expect(wrapper.findAll('.xf-sortable-list__item').length).toBe(3)
     expect(wrapper.text()).toContain('A')
     const empty = mount(XfSortableList, { props: { modelValue: [] } })

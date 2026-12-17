@@ -3189,7 +3189,7 @@ export const apis: Record<string, ApiSection[]> = {
       rows: [
         { name: 'modelValue', desc: '数据项列表，支持 v-model', type: 'XfSortableItem[]', default: '[]' },
         { name: 'horizontal', desc: '横向排列', type: 'boolean', default: 'false' },
-        { name: 'handleOnly', desc: '只允许拖拽手柄开始拖动', type: 'boolean', default: 'true' },
+        { name: 'handleOnly', desc: '只允许按住左侧手柄开始拖动，关闭后整个条目都可拖动', type: 'boolean', default: 'false' },
         { name: 'disabled', desc: '禁用全部拖拽', type: 'boolean', default: 'false' },
         { name: 'keyboardStep', desc: '方向键每次移动的步数', type: 'number', default: '1' },
         { name: 'emptyText', desc: '空状态文案', type: 'string', default: "'暂无项目'" },

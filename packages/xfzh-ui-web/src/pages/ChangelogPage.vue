@@ -36,6 +36,7 @@ async function onTabChange() {
               <li>代码块与 Markdown 语言标识统一为小写并按语言区分彩色角标</li>
               <li>日志查看器支持以对象数组传入日志，直接指定每条日志的时间与级别</li>
               <li>组件文档为每个示例补充用途说明，并新增「何时使用」场景指南</li>
+              <li>拖拽排序列表优化拖拽体验：整卡浮起跟随、实时重排与过渡动画，光标改为移动标识</li>
             </ul>
           </xf-timeline-item>
           <xf-timeline-item time="2026-12-16" hollow>
