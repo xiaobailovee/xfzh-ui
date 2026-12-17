@@ -23,7 +23,7 @@ async function onTabChange() {
           <xf-timeline-item time="2026-12-17">
             <template #title>
               <span class="doc-changelog__ver" data-doc-toc data-toc-title="1.2.0">1.2.0</span>
-              <xf-tag type="info" size="sm" round>功能更新</xf-tag>
+              <xf-tag type="success" size="sm" round>新增组件</xf-tag>
             </template>
             <ul>
               <li>新增 <code>XfCodeBlock</code> 代码块、<code>XfMarkdownViewer</code> Markdown 渲染、<code>XfLogViewer</code> 日志查看</li>
@@ -42,7 +42,7 @@ async function onTabChange() {
           <xf-timeline-item time="2026-12-16" hollow>
             <template #title>
               <span class="doc-changelog__ver" data-doc-toc data-toc-title="1.1.1">1.1.1</span>
-              <xf-tag type="info" size="sm" round>功能更新</xf-tag>
+              <xf-tag type="success" size="sm" round>新增组件</xf-tag>
             </template>
             <ul>
               <li>新增瀑布流组件 <code>XfMasonry</code>，支持响应式列数、间距与卡片自适应高度</li>
