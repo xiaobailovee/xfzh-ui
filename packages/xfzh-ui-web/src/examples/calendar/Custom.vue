@@ -17,7 +17,7 @@ function stamp(date: Date) {
 </script>
 
 <template>
-  <xf-space direction="vertical" style="width: 100%">
+  <xf-space direction="vertical" style="width: 100%" class="calendar-demo">
     <xf-calendar v-model="day" value-format="YYYY-MM-DD">
       <template #date-cell="{ date }">
         <span v-if="notes[stamp(date)]">{{ notes[stamp(date)] }}</span>
@@ -26,3 +26,10 @@ function stamp(date: Date) {
     <span>{{ day }}</span>
   </xf-space>
 </template>
+
+<style scoped>
+.calendar-demo {
+  width: 100%;
+  max-width: 420px;
+}
+</style>

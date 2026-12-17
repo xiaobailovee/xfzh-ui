@@ -34,7 +34,7 @@ async function onFile(event: Event) {
 </script>
 
 <template>
-  <xf-space direction="vertical" :size="16" style="width: 100%">
+  <xf-space direction="vertical" :size="16" style="width: 100%" class="calendar-demo">
     <span>下列日期只用来说明文件格式，并不是已经公布的放假安排。rest 标休假，work 标调休上班。导入本地 JSON 后按文件标注，组件不会请求外网。</span>
     <pre class="calendar-holiday__sample">{{ sample }}</pre>
     <xf-space>
@@ -58,5 +58,12 @@ async function onFile(event: Event) {
   white-space: pre;
   background: var(--xf-color-bg-muted);
   border-radius: var(--xf-radius-s);
+}
+</style>
+
+<style scoped>
+.calendar-demo {
+  width: 100%;
+  max-width: 420px;
 }
 </style>

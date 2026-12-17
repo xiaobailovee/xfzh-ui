@@ -12,7 +12,7 @@ function disableWeekend(date: Date) {
 </script>
 
 <template>
-  <xf-space direction="vertical" :size="24" style="width: 100%">
+  <xf-space direction="vertical" :size="24" style="width: 100%" class="calendar-demo">
     <xf-space direction="vertical" style="width: 100%">
       <span>周末不可选</span>
       <xf-calendar v-model="weekend" value-format="YYYY-MM-DD" :disabled-date="disableWeekend" />
@@ -25,3 +25,10 @@ function disableWeekend(date: Date) {
     </xf-space>
   </xf-space>
 </template>
+
+<style scoped>
+.calendar-demo {
+  width: 100%;
+  max-width: 420px;
+}
+</style>

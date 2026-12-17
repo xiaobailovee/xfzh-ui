@@ -7,7 +7,7 @@ const monday = ref('')
 </script>
 
 <template>
-  <xf-space direction="vertical" :size="24" style="width: 100%">
+  <xf-space direction="vertical" :size="24" style="width: 100%" class="calendar-demo">
     <xf-space direction="vertical" style="width: 100%">
       <span>一周从周日开始。周日为标记色，并单独指定底色、悬停色和日期文字色</span>
       <xf-calendar
@@ -26,3 +26,10 @@ const monday = ref('')
     </xf-space>
   </xf-space>
 </template>
+
+<style scoped>
+.calendar-demo {
+  width: 100%;
+  max-width: 420px;
+}
+</style>

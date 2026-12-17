@@ -11,7 +11,7 @@ const custom = ref(stamp)
 </script>
 
 <template>
-  <xf-space direction="vertical" :size="24" style="width: 100%">
+  <xf-space direction="vertical" :size="24" style="width: 100%" class="calendar-demo">
     <xf-space direction="vertical" style="width: 100%">
       <span>圆形。选中为实心圆，当天为描边圆</span>
       <xf-calendar v-model="circle" value-format="YYYY-MM-DD" :selected-style="{ shape: 'circle' }" :today-style="{ shape: 'circle' }" />
@@ -31,3 +31,10 @@ const custom = ref(stamp)
     </xf-space>
   </xf-space>
 </template>
+
+<style scoped>
+.calendar-demo {
+  width: 100%;
+  max-width: 420px;
+}
+</style>

@@ -214,8 +214,8 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-height: 88px;
-    padding: 6px 4px;
+    min-height: 56px;
+    padding: 4px;
     color: var(--xf-calendar-text, var(--xf-color-text));
     border-radius: var(--xf-radius-s);
 
@@ -315,7 +315,7 @@
     align-items: center;
     justify-content: center;
     gap: 4px;
-    min-height: 72px;
+    min-height: 56px;
     border-radius: var(--xf-radius-s);
 
     &:hover:not(:disabled, .is-selected) {
