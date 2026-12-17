@@ -4,9 +4,9 @@ import { XfKeyValueEditor } from '@xfzh/ui'
 import type { XfKeyValueItem } from '@xfzh/ui'
 
 const items = ref<XfKeyValueItem[]>([
-  { key: 'HOST', value: '127.0.0.1' },
-  { key: 'PORT', value: '3001', disabled: true },
-  { key: 'HOST', value: '0.0.0.0' },
+  { key: 'TITLE', value: '项目名称' },
+  { key: 'LOCALE', value: 'zh-CN', disabled: true },
+  { key: 'TITLE', value: '重复的键名' },
 ])
 </script>
 

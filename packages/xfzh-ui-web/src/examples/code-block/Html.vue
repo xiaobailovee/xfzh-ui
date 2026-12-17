@@ -12,7 +12,7 @@ const css = `.app {
 }`
 const json = `{
   "name": "@xfzh/ui",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "private": false,
   "keywords": ["vue", "components"]
 }`

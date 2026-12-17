@@ -5,7 +5,7 @@ import { renderMarkdown, sanitizeUrl, slugifyHeading } from './markdown'
 
 describe('markdown helpers', () => {
   it('sanitizes dangerous urls', () => {
-    expect(sanitizeUrl('https://xfzh.top')).toBe('https://xfzh.top')
+    expect(sanitizeUrl('https://example.com')).toBe('https://example.com')
     expect(sanitizeUrl('mailto:a@b.c')).toBe('mailto:a@b.c')
     expect(sanitizeUrl('#section')).toBe('#section')
     expect(sanitizeUrl('/guide')).toBe('/guide')
@@ -53,12 +53,12 @@ describe('markdown helpers', () => {
   })
 
   it('renders inline emphasis, links and code', () => {
-    const html = renderMarkdown('**bold** *italic* ~~del~~ `code` [link](https://xfzh.top) [bad](javascript:alert(1))')
+    const html = renderMarkdown('**bold** *italic* ~~del~~ `code` [link](https://example.com) [bad](javascript:alert(1))')
     expect(html).toContain('<strong>bold</strong>')
     expect(html).toContain('<em>italic</em>')
     expect(html).toContain('<del>del</del>')
     expect(html).toContain('<code>code</code>')
-    expect(html).toContain('href="https://xfzh.top"')
+    expect(html).toContain('href="https://example.com"')
     expect(html).not.toContain('javascript:')
   })
 

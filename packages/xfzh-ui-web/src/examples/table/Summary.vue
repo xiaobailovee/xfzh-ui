@@ -7,7 +7,7 @@ const columns: XfTableColumn[] = [
   { key: 'amount', title: '金额', align: 'right', headerAlign: 'right' },
 ]
 
-const names = ['设计外包', '服务器', '软件许可', '差旅', '办公用品']
+const names = ['设计外包', '设备采购', '软件许可', '差旅', '办公用品']
 
 const data: XfTableRow[] = Array.from({ length: 25 }, (_, index) => ({
   id: index + 1,

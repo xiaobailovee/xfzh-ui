@@ -4,12 +4,12 @@ import { XfButton, XfPageHeader } from '@xfzh/ui'
 
 <template>
   <xf-page-header
-    title="服务管理"
-    subtitle="查看当前主机上的服务状态，并在需要时重启或停止服务。"
-    :breadcrumbs="[{ label: '首页', to: '#' }, { label: '运维', to: '#' }, { label: '服务管理' }]"
-    tag="8 个服务"
+    title="项目管理"
+    subtitle="查看并管理当前项目的成员与任务进度。"
+    :breadcrumbs="[{ label: '首页', to: '#' }, { label: '工作台', to: '#' }, { label: '项目管理' }]"
+    tag="8 个项目"
     tag-type="success"
-    icon="server"
+    icon="folder"
   >
     <template #extra>
       <xf-button size="sm">导出</xf-button>

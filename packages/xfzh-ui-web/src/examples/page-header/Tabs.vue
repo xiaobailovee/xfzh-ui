@@ -6,11 +6,11 @@ const active = ref('overview')
 </script>
 
 <template>
-  <xf-page-header title="证书管理" back :breadcrumbs="[{ label: '运维', to: '#' }, { label: '证书管理' }]" size="sm">
+  <xf-page-header title="商品管理" back :breadcrumbs="[{ label: '工作台', to: '#' }, { label: '商品管理' }]" size="sm">
     <template #tabs>
       <xf-tabs v-model="active" type="line">
-        <xf-tab-pane name="overview" label="证书列表" />
-        <xf-tab-pane name="history" label="续签历史" />
+        <xf-tab-pane name="overview" label="商品列表" />
+        <xf-tab-pane name="history" label="操作记录" />
       </xf-tabs>
     </template>
   </xf-page-header>

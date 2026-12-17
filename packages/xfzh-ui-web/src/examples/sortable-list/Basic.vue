@@ -5,10 +5,10 @@ import type { XfSortableItem } from '@xfzh/ui'
 
 const items = ref<XfSortableItem[]>([
   { key: 'home', label: '首页' },
-  { key: 'services', label: '服务管理' },
-  { key: 'certs', label: '证书管理' },
-  { key: 'audit', label: '审计日志' },
-  { key: 'settings', label: '系统设置' },
+  { key: 'docs', label: '文档中心' },
+  { key: 'examples', label: '示例展示' },
+  { key: 'blog', label: '博客文章' },
+  { key: 'about', label: '关于我们' },
 ])
 </script>
 

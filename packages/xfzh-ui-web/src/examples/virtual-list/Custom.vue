@@ -3,8 +3,8 @@ import { XfVirtualList } from '@xfzh/ui'
 
 const items = Array.from({ length: 500 }, (_, i) => ({
   id: i + 1,
-  name: `服务节点 ${i + 1}`,
-  status: i % 5 === 0 ? '离线' : '在线',
+  name: `任务项 ${i + 1}`,
+  status: i % 5 === 0 ? '已完成' : '进行中',
 }))
 </script>
 
@@ -19,7 +19,7 @@ const items = Array.from({ length: 500 }, (_, i) => ({
     <template #default="{ item }">
       <div class="row">
         <span>{{ item.name }}</span>
-        <span :class="['status', item.status === '在线' ? 'on' : 'off']">{{ item.status }}</span>
+        <span :class="['status', item.status === '进行中' ? 'on' : 'off']">{{ item.status }}</span>
       </div>
     </template>
   </xf-virtual-list>

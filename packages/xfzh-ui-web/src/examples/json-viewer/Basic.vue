@@ -2,15 +2,15 @@
 import { XfJsonViewer } from '@xfzh/ui'
 
 const data = {
-  id: 'xfzh-ops',
-  running: true,
-  port: 3210,
-  tags: ['ops', 'fastify', 'mysql'],
-  nested: { cpu: 12.4, memory: 76.1, disks: [{ mount: '/', used: 47 }] },
-  cert: null,
+  id: 'A-1024',
+  published: true,
+  score: 96,
+  tags: ['vue', 'design', 'frontend'],
+  nested: { width: 120, height: 80, colors: [{ name: 'primary', weight: 1 }] },
+  cover: null,
 }
 </script>
 
 <template>
-  <xf-json-viewer :data="data" root-name="service" :default-expand-depth="2" />
+  <xf-json-viewer :data="data" root-name="item" :default-expand-depth="2" />
 </template>
