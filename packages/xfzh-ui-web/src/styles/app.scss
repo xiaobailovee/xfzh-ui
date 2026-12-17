@@ -643,12 +643,12 @@ a {
     font-size: 20px;
   }
 
-  p,
-  li {
+  p:where(:not(.doc-demo__stage *)),
+  li:where(:not(.doc-demo__stage *)) {
     color: var(--xf-color-text-secondary);
   }
 
-  code {
+  code:where(:not(.doc-demo__stage *)) {
     padding: 0.1em 0.35em;
     border-radius: 4px;
     background: var(--xf-color-bg-muted);
@@ -657,14 +657,14 @@ a {
     color: var(--xf-color-text);
   }
 
-  pre {
+  pre:where(:not(.doc-demo__stage *)) {
     overflow: auto;
     padding: 16px;
     border: 1px solid var(--xf-color-border);
     border-radius: var(--xf-radius-m);
     background: var(--xf-color-bg-elevated);
 
-    code {
+    code:where(:not(.doc-demo__stage *)) {
       padding: 0;
       background: none;
     }
@@ -1373,7 +1373,7 @@ a {
   }
 }
 
-.doc-prose table {
+.doc-prose table:where(:not(.doc-demo__stage *)) {
   width: 100%;
   margin: 16px 0;
   border: 1px solid var(--xf-color-border);
