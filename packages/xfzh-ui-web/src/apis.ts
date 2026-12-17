@@ -2925,7 +2925,7 @@ export const apis: Record<string, ApiSection[]> = {
     {
       title: 'Props',
       rows: [
-        { name: 'logs', desc: '日志内容：字符串、字符串数组或结构化条目', type: 'string | string[] | XfLogEntry[]' },
+        { name: 'logs', desc: '日志内容：字符串、字符串数组或对象数组（{ time?, level?, message }）', type: 'string | string[] | XfLogEntry[]' },
         { name: 'title', desc: '工具栏标题', type: 'string' },
         { name: 'height', desc: '可视高度', type: 'number | string', default: '320' },
         { name: 'showToolbar', desc: '显示工具栏', type: 'boolean', default: 'true' },

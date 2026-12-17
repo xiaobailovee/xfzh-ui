@@ -57,7 +57,7 @@ export const tier1Demos: Record<string, DemoEntry[]> = {
   'log-viewer': [
     { title: '基础用法', component: LogBasic, source: logBasicSrc },
     { title: '实时日志', component: LogLive, source: logLiveSrc },
-    { title: '结构化条目', component: LogStyled, source: logStyledSrc },
+    { title: '结构化日志', component: LogStyled, source: logStyledSrc },
   ],
   chat: [
     { title: '基础用法', component: ChatBasic, source: chatBasicSrc },

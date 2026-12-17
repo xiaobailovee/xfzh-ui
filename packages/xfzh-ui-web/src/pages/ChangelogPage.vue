@@ -34,6 +34,7 @@ async function onTabChange() {
               <li>新增 <code>XfKeyValueEditor</code> 键值对编辑、<code>XfPageHeader</code> 页头、<code>XfInfiniteScroll</code> 滚动加载</li>
               <li>统计数值组件新增 <code>trend</code> 与 <code>trendText</code> 趋势展示</li>
               <li>代码块与 Markdown 语言标识统一为小写并按语言区分彩色角标</li>
+              <li>日志查看器支持以对象数组传入日志，直接指定每条日志的时间与级别</li>
             </ul>
           </xf-timeline-item>
           <xf-timeline-item time="2026-12-16" hollow>

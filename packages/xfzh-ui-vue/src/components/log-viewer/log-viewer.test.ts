@@ -19,6 +19,8 @@ describe('log-viewer helpers', () => {
       { message: 'plain' },
     ])
     expect(lines[0].level).toBe('error')
+    expect(lines[0].raw).toBe('10:00 boom')
+    expect(lines[1].raw).toBe('plain')
     expect(lines[1].level).toBe('other')
   })
 

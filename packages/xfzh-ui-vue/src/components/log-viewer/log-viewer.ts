@@ -101,9 +101,9 @@ export function normalizeLogs(logs: string | string[] | XfLogEntry[] | undefined
   return list.map((item) => {
     if (typeof item === 'string') return parseLogLine(item)
     const message = item.message ?? ''
-    const time = item.time ?? ''
+    const time = (item.time ?? '').trim()
     return {
-      raw: message,
+      raw: time ? `${time} ${message}` : message,
       time,
       level: item.level ? normalizeLogLevel(item.level) : detectLogLevel(message),
       message,
