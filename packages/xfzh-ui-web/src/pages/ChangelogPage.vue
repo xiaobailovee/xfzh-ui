@@ -38,6 +38,7 @@ async function onTabChange() {
               <li>组件文档为每个示例补充用途说明，并新增「何时使用」场景指南</li>
               <li>拖拽排序列表优化拖拽体验：整卡浮起跟随、实时重排与过渡动画，光标改为移动标识</li>
               <li>日历组件调整日期格子高度与文档示例尺寸，更贴近常规日历比例</li>
+              <li>修复评分组件星标填充层与底色层错位导致的重影问题</li>
             </ul>
           </xf-timeline-item>
           <xf-timeline-item time="2026-12-16" hollow>
