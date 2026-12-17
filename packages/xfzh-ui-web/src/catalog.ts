@@ -84,6 +84,7 @@ export const catalog: CatalogItem[] = [
   item('auto-complete', 'AutoComplete', '自动完成', '数据录入', '输入时给出可筛选的建议', 'field'),
   item('transfer', 'Transfer', '穿梭框', '数据录入', '在两栏之间移动条目，支持搜索'),
   item('mentions', 'Mentions', '提及', '数据录入', '输入触发符后从列表中插入提及'),
+  item('query-filter', 'QueryFilter', '查询筛选', '数据录入', '把常用筛选项整合成可折叠表单，支持输入、选择、日期、数字与自定义字段，查询与重置一步到位'),
 
   item('table', 'Table', '表格', '数据展示', '结构化数据展示，含排序、筛选、固定列、展开与虚拟滚动'),
   item('tag', 'Tag', '标签', '数据展示', '标记分类或状态，可关闭、圆角与朴素样式'),
@@ -107,6 +108,11 @@ export const catalog: CatalogItem[] = [
   item('segmented', 'Segmented', '分段控制器', '数据展示', '在少量选项间切换，支持图标、禁用、尺寸、撑满与圆角直角'),
   item('descriptions', 'Descriptions', '描述列表', '数据展示', '字段名与字段值的对齐展示，支持边框、垂直、栏数、冒号与对齐'),
   item('masonry', 'Masonry', '瀑布流', '数据展示', '等高不一的卡片按最短列自动排布，支持响应式列数、间距与固定列'),
+  item('pro-table', 'ProTable', '高级表格', '数据展示', '查询筛选、表格与分页的整合模式，支持服务端请求、自动加载、排序筛选与重置'),
+  item('code-block', 'CodeBlock', '代码块', '数据展示', '带行号与语法着色的代码展示，支持复制、折叠、换行与最大高度限制'),
+  item('markdown-viewer', 'MarkdownViewer', 'Markdown 渲染', '数据展示', '将 Markdown 文本渲染为富内容，支持标题、列表、表格、引用、任务列表与代码块'),
+  item('log-viewer', 'LogViewer', '日志查看', '数据展示', '终端风格日志面板，支持级别过滤、关键字搜索、自动跟随、换行与虚拟滚动'),
+  item('chat', 'Chat', '对话', '数据展示', 'AI 对话消息列表与输入框，支持流式光标、错误重试、Markdown 渲染与停止生成'),
 
   item('alert', 'Alert', '警告', '反馈', '静态的状态提示条'),
   item('modal', 'Modal', '弹窗', '反馈', '在当前页面上打开的内容层，主体可放入表单或表格，底部按钮按需配置', 'layer'),

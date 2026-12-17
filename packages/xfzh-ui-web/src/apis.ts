@@ -2863,4 +2863,242 @@ export const apis: Record<string, ApiSection[]> = {
       ],
     },
   ],
+  'code-block': [
+    {
+      title: 'Props',
+      rows: [
+        { name: 'code', desc: '代码内容', type: 'string', default: "''" },
+        { name: 'language', desc: '语言标识，用于着色与角标', type: 'string', default: "'text'" },
+        { name: 'title', desc: '标题或文件名，显示在代码块顶部', type: 'string' },
+        { name: 'showLineNumbers', desc: '是否显示行号', type: 'boolean', default: 'true' },
+        { name: 'startLine', desc: '起始行号', type: 'number', default: '1' },
+        { name: 'wrap', desc: '长行自动换行', type: 'boolean', default: 'false' },
+        { name: 'maxHeight', desc: '最大高度，超出后滚动', type: 'number | string' },
+        { name: 'copyable', desc: '显示复制按钮', type: 'boolean', default: 'true' },
+        { name: 'collapsible', desc: '超过 collapseLines 行时可折叠', type: 'boolean', default: 'false' },
+        { name: 'defaultCollapsed', desc: '默认折叠', type: 'boolean', default: 'false' },
+        { name: 'collapseLines', desc: '折叠时显示的行数', type: 'number', default: '8' },
+        { name: 'highlight', desc: '启用语法着色', type: 'boolean', default: 'true' },
+      ],
+    },
+    {
+      title: 'Events',
+      rows: [{ name: 'copy', desc: '复制成功', type: '(code: string) => void' }],
+    },
+    {
+      title: 'Slots',
+      rows: [
+        { name: 'header', desc: '自定义头部标题区域', type: 'slot' },
+        { name: 'actions', desc: '头部右侧附加操作，位于复制按钮之前', type: 'slot' },
+      ],
+    },
+    {
+      title: 'Expose',
+      rows: [
+        { name: 'copy', desc: '手动复制代码', type: '() => Promise<void>' },
+        { name: 'toggleCollapse', desc: '切换折叠状态', type: '() => void' },
+      ],
+    },
+  ],
+  'markdown-viewer': [
+    {
+      title: 'Props',
+      rows: [
+        { name: 'source', desc: 'Markdown 源文本', type: 'string', default: "''" },
+        { name: 'breaks', desc: '段落内单个换行渲染为换行', type: 'boolean', default: 'true' },
+        { name: 'highlight', desc: '代码块启用语法着色', type: 'boolean', default: 'true' },
+        { name: 'codeHeader', desc: '代码块显示语言角标与复制按钮', type: 'boolean', default: 'true' },
+      ],
+    },
+    {
+      title: 'Events',
+      rows: [
+        { name: 'copy', desc: '代码块复制成功', type: '(code: string) => void' },
+        { name: 'headingClick', desc: '点击页内锚点链接', type: '(id: string) => void' },
+      ],
+    },
+  ],
+  'log-viewer': [
+    {
+      title: 'Props',
+      rows: [
+        { name: 'logs', desc: '日志内容：字符串、字符串数组或结构化条目', type: 'string | string[] | XfLogEntry[]' },
+        { name: 'title', desc: '工具栏标题', type: 'string' },
+        { name: 'height', desc: '可视高度', type: 'number | string', default: '320' },
+        { name: 'showToolbar', desc: '显示工具栏', type: 'boolean', default: 'true' },
+        { name: 'showLineNumbers', desc: '显示行号', type: 'boolean', default: 'true' },
+        { name: 'wrap', desc: '长行换行，开启后不使用虚拟滚动', type: 'boolean', default: 'false' },
+        { name: 'keyword', desc: '关键字过滤，支持 v-model:keyword', type: 'string' },
+        { name: 'level', desc: '级别过滤，支持 v-model:level', type: "'all' | 'error' | 'warn' | 'info' | 'debug' | 'trace' | 'other'", default: "'all'" },
+        { name: 'autoScroll', desc: '自动跟随最新日志', type: 'boolean', default: 'true' },
+        { name: 'rowHeight', desc: '行高', type: 'number', default: '22' },
+        { name: 'maxLines', desc: '最多渲染的行数', type: 'number', default: '2000' },
+        { name: 'copyable', desc: '显示复制按钮', type: 'boolean', default: 'true' },
+      ],
+    },
+    {
+      title: 'Events',
+      rows: [
+        { name: 'update:keyword', desc: '关键字变化', type: '(value: string) => void' },
+        { name: 'update:level', desc: '级别过滤变化', type: '(value: XfLogLevel | "all") => void' },
+        { name: 'copy', desc: '复制当前筛选后的全部日志', type: '(text: string) => void' },
+      ],
+    },
+    {
+      title: 'Slots',
+      rows: [
+        { name: 'title', desc: '工具栏左侧标题区域', type: 'slot' },
+        { name: 'empty', desc: '无日志或过滤后为空时的占位', type: 'slot' },
+      ],
+    },
+    {
+      title: 'Expose',
+      rows: [
+        { name: 'scrollToBottom', desc: '滚动到最新一行', type: '() => void' },
+        { name: 'scrollerRef', desc: '滚动容器元素', type: 'HTMLElement | null' },
+      ],
+    },
+  ],
+  chat: [
+    {
+      title: 'XfChat Props',
+      rows: [
+        { name: 'messages', desc: '消息列表', type: 'XfChatMessageItem[]', default: '[]' },
+        { name: 'showAvatar', desc: '显示头像', type: 'boolean', default: 'true' },
+        { name: 'markdown', desc: '助手消息按 Markdown 渲染', type: 'boolean', default: 'true' },
+        { name: 'autoScroll', desc: '新消息到来时自动滚动到底部', type: 'boolean', default: 'true' },
+        { name: 'emptyText', desc: '空状态文案', type: 'string', default: "'还没有消息，开始对话吧'" },
+        { name: 'maxWidth', desc: '消息气泡最大宽度', type: 'number | string' },
+      ],
+    },
+    {
+      title: 'XfChat Events & Slots',
+      rows: [
+        { name: 'copy', desc: '复制消息内容', type: '(message: XfChatMessageItem, content: string) => void' },
+        { name: 'retry', desc: '重新生成某条消息', type: '(message: XfChatMessageItem) => void' },
+        { name: 'header / footer', desc: '列表上方 / 下方固定内容', type: 'slot' },
+        { name: 'message', desc: '自定义单条消息渲染，参数 { message, index }', type: 'slot' },
+      ],
+    },
+    {
+      title: 'XfChatMessage Props',
+      rows: [
+        { name: 'role', desc: '消息角色', type: "'user' | 'assistant' | 'system'", default: "'assistant'" },
+        { name: 'content', desc: '消息内容', type: 'string', default: "''" },
+        { name: 'name', desc: '发送者名称', type: 'string' },
+        { name: 'avatar', desc: '头像地址，缺省时显示名称首字', type: 'string' },
+        { name: 'time', desc: '时间，日期或时间戳会格式化为 HH:mm', type: 'string | number | Date' },
+        { name: 'status', desc: '消息状态，streaming 显示光标，error 显示重试', type: "'done' | 'streaming' | 'error'", default: "'done'" },
+        { name: 'error', desc: '错误提示文案', type: 'string' },
+        { name: 'markdown', desc: '助手消息按 Markdown 渲染', type: 'boolean', default: 'true' },
+        { name: 'showAvatar', desc: '显示头像', type: 'boolean', default: 'true' },
+        { name: 'showActions', desc: '显示复制与重试操作', type: 'boolean', default: 'true' },
+      ],
+    },
+    {
+      title: 'XfChatInput Props',
+      rows: [
+        { name: 'modelValue', desc: '输入内容，支持 v-model', type: 'string', default: "''" },
+        { name: 'placeholder', desc: '占位文案', type: 'string' },
+        { name: 'disabled', desc: '禁用输入', type: 'boolean', default: 'false' },
+        { name: 'streaming', desc: '正在生成，显示停止按钮并禁止发送', type: 'boolean', default: 'false' },
+        { name: 'sendOnEnter', desc: 'Enter 发送，Shift + Enter 换行', type: 'boolean', default: 'true' },
+        { name: 'rows', desc: '初始行数', type: 'number', default: '2' },
+        { name: 'maxRows', desc: '自适应最大行数', type: 'number', default: '6' },
+        { name: 'maxLength', desc: '最大字数', type: 'number' },
+        { name: 'showCount', desc: '显示字数统计', type: 'boolean', default: 'false' },
+        { name: 'showAttach', desc: '显示附件按钮', type: 'boolean', default: 'false' },
+        { name: 'showSend', desc: '显示发送按钮', type: 'boolean', default: 'true' },
+        { name: 'clearOnSend', desc: '发送后清空输入框', type: 'boolean', default: 'true' },
+      ],
+    },
+    {
+      title: 'XfChatInput Events & Slots',
+      rows: [
+        { name: 'send', desc: '发送消息，参数为去掉首尾空白后的内容', type: '(value: string) => void' },
+        { name: 'stop', desc: '点击停止生成', type: '() => void' },
+        { name: 'attach', desc: '点击附件按钮', type: '() => void' },
+        { name: 'tools / send / hint', desc: '替换工具栏 / 发送区域 / 底部提示', type: 'slot' },
+      ],
+    },
+  ],
+  'query-filter': [
+    {
+      title: 'Props',
+      rows: [
+        { name: 'modelValue', desc: '查询参数对象，支持 v-model', type: 'Record<string, unknown>' },
+        { name: 'fields', desc: '字段配置', type: 'XfQueryField[]', default: '[]' },
+        { name: 'columns', desc: '每行列数', type: 'number', default: '4' },
+        { name: 'defaultCollapsedRows', desc: '折叠时显示的行数', type: 'number', default: '1' },
+        { name: 'collapsible', desc: '字段较多时可展开收起', type: 'boolean', default: 'true' },
+        { name: 'defaultCollapsed', desc: '默认折叠', type: 'boolean', default: 'false' },
+        { name: 'showReset', desc: '显示重置按钮', type: 'boolean', default: 'true' },
+        { name: 'loading', desc: '加载中，禁用按钮', type: 'boolean', default: 'false' },
+        { name: 'labelWidth', desc: '标签宽度', type: 'number | string' },
+      ],
+    },
+    {
+      title: 'XfQueryField',
+      rows: [
+        { name: 'name', desc: '字段名，对应模型里的键', type: 'string' },
+        { name: 'label', desc: '标签文案', type: 'string' },
+        { name: 'type', desc: '控件类型', type: "'input' | 'select' | 'date' | 'daterange' | 'number' | 'custom'", default: "'input'" },
+        { name: 'placeholder', desc: '占位文案', type: 'string' },
+        { name: 'options', desc: 'select 可选项', type: 'XfQueryFieldOption[]' },
+        { name: 'defaultValue', desc: '默认值，重置时恢复', type: 'unknown' },
+        { name: 'span', desc: '占用的列数', type: 'number', default: '1' },
+        { name: 'alwaysShow', desc: '折叠状态下仍显示', type: 'boolean', default: 'false' },
+        { name: 'valueFormat', desc: '日期格式', type: 'string' },
+        { name: 'filterable', desc: 'select 可搜索', type: 'boolean', default: 'false' },
+        { name: 'multiple', desc: 'select 多选', type: 'boolean', default: 'false' },
+      ],
+    },
+    {
+      title: 'Events & Slots',
+      rows: [
+        { name: 'search', desc: '点击查询或回车，参数已去掉空值', type: '(value: Record<string, unknown>) => void' },
+        { name: 'reset', desc: '点击重置后恢复默认值', type: '(value: Record<string, unknown>) => void' },
+        { name: 'update:modelValue', desc: '查询参数变化', type: '(value: Record<string, unknown>) => void' },
+        { name: 'field-<name>', desc: '自定义某个字段的录入控件，参数 { field, value, setValue }', type: 'slot' },
+        { name: 'actions', desc: '操作区左侧附加内容', type: 'slot' },
+      ],
+    },
+  ],
+  'pro-table': [
+    {
+      title: 'Props',
+      rows: [
+        { name: 'fields', desc: '查询字段配置，透传给 QueryFilter', type: 'XfQueryField[]', default: '[]' },
+        { name: 'columns', desc: '表格列配置', type: 'XfTableColumn[]', default: '[]' },
+        { name: 'request', desc: '服务端数据请求，传入后由组件托管分页、加载与请求时机', type: '(params: XfProTableParams) => Promise<XfProTableResult> | XfProTableResult' },
+        { name: 'data', desc: '静态数据，不传 request 时直接展示', type: 'XfTableRow[]', default: '[]' },
+        { name: 'title', desc: '表格标题', type: 'string' },
+        { name: 'rowKey', desc: '行主键', type: 'string | ((row, index) => string | number)', default: "'id'" },
+        { name: 'defaultPageSize', desc: '初始每页条数', type: 'number', default: '10' },
+        { name: 'searchable', desc: '显示搜索区', type: 'boolean', default: 'true' },
+        { name: 'queryProps', desc: '透传给 QueryFilter 的额外属性', type: 'Record<string, unknown>' },
+        { name: 'tableProps', desc: '透传给 Table 的额外属性', type: 'Record<string, unknown>' },
+        { name: 'transform', desc: '渲染前对请求结果再做一次变换', type: '(data: XfTableRow[]) => XfTableRow[]' },
+      ],
+    },
+    {
+      title: 'XfProTableParams / Result',
+      rows: [
+        { name: 'query', desc: '当前查询条件（已去掉空值）', type: 'Record<string, unknown>' },
+        { name: 'page / pageSize', desc: '当前页码与每页条数', type: 'number' },
+        { name: 'sorter / filters', desc: '表格排序与筛选状态', type: 'XfTableSortState | null' },
+        { name: 'data', desc: '请求返回的数据行', type: 'XfTableRow[]' },
+        { name: 'total', desc: '请求返回的总条数', type: 'number' },
+      ],
+    },
+    {
+      title: 'Events & Expose',
+      rows: [
+        { name: 'search / load / loaded', desc: '发起查询、请求开始、数据返回', type: '(params) => void' },
+        { name: 'error', desc: '请求失败', type: '(error: unknown) => void' },
+        { name: 'reload', desc: '手动重新请求（Expose）', type: '() => Promise<void>' },
+        { name: 'search / reset', desc: '以指定条件触发查询或重置（Expose）', type: '(value) => void' },
+      ],
+    },
+  ],
 }

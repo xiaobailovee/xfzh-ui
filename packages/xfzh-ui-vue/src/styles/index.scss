@@ -77,6 +77,12 @@
 @use '../components/collapse/collapse';
 @use '../components/popover/popover';
 @use '../components/popconfirm/popconfirm';
+@use '../components/code-block/code-block';
+@use '../components/markdown-viewer/markdown-viewer';
+@use '../components/log-viewer/log-viewer';
+@use '../components/chat/chat';
+@use '../components/query-filter/query-filter';
+@use '../components/pro-table/pro-table';
 
 .xf-config-provider {
   display: contents;

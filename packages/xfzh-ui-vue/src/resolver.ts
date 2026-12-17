@@ -120,6 +120,14 @@ const COMPONENTS: Record<string, { dir: string; name: string }> = {
   XfMasonry: { dir: 'masonry', name: 'XfMasonry' },
   XfFloatButton: { dir: 'float-button', name: 'XfFloatButton' },
   XfFloatButtonGroup: { dir: 'float-button', name: 'XfFloatButtonGroup' },
+  XfCodeBlock: { dir: 'code-block', name: 'XfCodeBlock' },
+  XfMarkdownViewer: { dir: 'markdown-viewer', name: 'XfMarkdownViewer' },
+  XfLogViewer: { dir: 'log-viewer', name: 'XfLogViewer' },
+  XfChat: { dir: 'chat', name: 'XfChat' },
+  XfChatMessage: { dir: 'chat', name: 'XfChatMessage' },
+  XfChatInput: { dir: 'chat', name: 'XfChatInput' },
+  XfQueryFilter: { dir: 'query-filter', name: 'XfQueryFilter' },
+  XfProTable: { dir: 'pro-table', name: 'XfProTable' },
 }
 
 const APIS: Record<string, { dir: string; name: string; as?: string }> = {

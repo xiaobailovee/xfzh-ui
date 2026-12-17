@@ -72,6 +72,12 @@ import { XfTour } from './components/tour'
 import { XfTooltip } from './components/tooltip'
 import { XfBackTop } from './components/back-top'
 import { XfFloatButton, XfFloatButtonGroup } from './components/float-button'
+import { XfCodeBlock } from './components/code-block'
+import { XfMarkdownViewer } from './components/markdown-viewer'
+import { XfLogViewer } from './components/log-viewer'
+import { XfChat, XfChatMessage, XfChatInput } from './components/chat'
+import { XfQueryFilter } from './components/query-filter'
+import { XfProTable } from './components/pro-table'
 import { XfThemeToggle } from './components/theme-toggle'
 import { XfPagination } from './components/pagination'
 import { XfTable } from './components/table'
@@ -190,6 +196,14 @@ const components = [
   XfPopconfirm,
   XfFloatButton,
   XfFloatButtonGroup,
+  XfCodeBlock,
+  XfMarkdownViewer,
+  XfLogViewer,
+  XfChat,
+  XfChatMessage,
+  XfChatInput,
+  XfQueryFilter,
+  XfProTable,
 ]
 
 export const XfzhUI: Plugin = {
@@ -310,6 +324,14 @@ export {
   XfPopconfirm,
   XfFloatButton,
   XfFloatButtonGroup,
+  XfCodeBlock,
+  XfMarkdownViewer,
+  XfLogViewer,
+  XfChat,
+  XfChatMessage,
+  XfChatInput,
+  XfQueryFilter,
+  XfProTable,
   parseHolidays,
   message,
   XfMessage,
@@ -417,6 +439,19 @@ export type {
   XfFloatButtonShape,
   XfFloatButtonType,
 } from './components/float-button'
+export type { XfCodeBlockProps, XfCodeLanguage, XfCodeLine, XfCodeToken, XfCodeTokenType } from './components/code-block'
+export type { XfMarkdownOptions, XfMarkdownViewerProps } from './components/markdown-viewer'
+export type { XfLogEntry, XfLogLevel, XfLogViewerProps, XfParsedLogLine } from './components/log-viewer'
+export type {
+  XfChatInputProps,
+  XfChatMessageItem,
+  XfChatMessageProps,
+  XfChatProps,
+  XfChatRole,
+  XfChatStatus,
+} from './components/chat'
+export type { XfQueryField, XfQueryFieldOption, XfQueryFieldType, XfQueryFilterProps } from './components/query-filter'
+export type { XfProTableParams, XfProTableProps, XfProTableResult } from './components/pro-table/pro-table'
 export type {
   XfBreakpoint,
   XfColProps,
