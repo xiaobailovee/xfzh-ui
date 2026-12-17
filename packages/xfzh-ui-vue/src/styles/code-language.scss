@@ -1,0 +1,10 @@
+// 代码语言角标配色由主题变量提供，定义见 @xfzh/theme/variables.css
+$xf-code-languages: javascript, typescript, jsx, tsx, vue, html, xml, css, scss, less, json, bash, shell, python, markdown, text;
+
+@mixin xf-code-language-colors {
+  @each $language in $xf-code-languages {
+    &--#{$language} {
+      color: var(--xf-code-#{$language});
+    }
+  }
+}

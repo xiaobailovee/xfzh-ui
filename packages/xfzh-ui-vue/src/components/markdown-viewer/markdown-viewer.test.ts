@@ -46,6 +46,9 @@ describe('markdown helpers', () => {
     expect(html).toContain('<th>名称</th>')
     expect(html).toContain('text-align:right')
     expect(html).toContain('xf-md-code')
+    expect(html).toContain('xf-md-code__lang--typescript')
+    expect(html).toContain('>typescript</span>')
+    expect(html).not.toContain('TYPESCRIPT')
     expect(html).toContain('xf-md-tok--keyword')
   })
 

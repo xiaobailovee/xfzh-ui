@@ -2,7 +2,7 @@ import { mount } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vitest'
 import { nextTick } from 'vue'
 import XfCodeBlock from './CodeBlock.vue'
-import { highlightLines, languageLabel, normalizeLanguage } from './code-block'
+import { CODE_LANGUAGES, highlightLines, languageKey, languageLabel, normalizeLanguage } from './code-block'
 
 describe('code-block helpers', () => {
   it('normalizes language aliases', () => {
@@ -10,8 +10,12 @@ describe('code-block helpers', () => {
     expect(normalizeLanguage('vue')).toBe('js')
     expect(normalizeLanguage('scss')).toBe('css')
     expect(normalizeLanguage('unknown-lang')).toBe('plain')
-    expect(languageLabel('ts')).toBe('TypeScript')
-    expect(languageLabel('')).toBe('Text')
+    expect(languageLabel('ts')).toBe('typescript')
+    expect(languageLabel('')).toBe('text')
+    expect(languageLabel('unknown-lang')).toBe('unknown-lang')
+    expect(languageKey('TS')).toBe('typescript')
+    expect(languageKey('unknown-lang')).toBe('')
+    expect(CODE_LANGUAGES.every((item) => item.label === item.label.toLowerCase())).toBe(true)
   })
 
   it('splits code into lines keeping tokens per line', () => {
@@ -42,6 +46,8 @@ describe('XfCodeBlock', () => {
       props: { code: 'const a = 1\nconst b = 2', language: 'ts', title: 'demo.ts' },
     })
     expect(wrapper.find('.xf-code-block__title').text()).toBe('demo.ts')
+    expect(wrapper.find('.xf-code-block__lang').text()).toBe('typescript')
+    expect(wrapper.find('.xf-code-block__lang--typescript').exists()).toBe(true)
     expect(wrapper.findAll('.xf-code-block__line').length).toBe(2)
     expect(wrapper.findAll('.xf-code-block__ln').map((node) => node.text())).toEqual(['1', '2'])
     expect(wrapper.findAll('.xf-code-block__tok--keyword').length).toBe(2)

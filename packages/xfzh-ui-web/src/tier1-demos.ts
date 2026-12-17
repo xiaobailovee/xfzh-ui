@@ -9,6 +9,8 @@ import CodeBlockHtml from './examples/code-block/Html.vue'
 import codeBlockHtmlSrc from './examples/code-block/Html.vue?raw'
 import CodeBlockNoHighlight from './examples/code-block/NoHighlight.vue'
 import codeBlockNoHighlightSrc from './examples/code-block/NoHighlight.vue?raw'
+import CodeBlockLanguages from './examples/code-block/Languages.vue'
+import codeBlockLanguagesSrc from './examples/code-block/Languages.vue?raw'
 import MarkdownBasic from './examples/markdown-viewer/Basic.vue'
 import markdownBasicSrc from './examples/markdown-viewer/Basic.vue?raw'
 import MarkdownCode from './examples/markdown-viewer/Code.vue'
@@ -44,6 +46,7 @@ export const tier1Demos: Record<string, DemoEntry[]> = {
     { title: '自动换行与限高', component: CodeBlockWrap, source: codeBlockWrapSrc },
     { title: '折叠长代码', component: CodeBlockCollapse, source: codeBlockCollapseSrc },
     { title: '多种语言', component: CodeBlockHtml, source: codeBlockHtmlSrc },
+    { title: '支持的语言', component: CodeBlockLanguages, source: codeBlockLanguagesSrc },
     { title: '关闭着色', component: CodeBlockNoHighlight, source: codeBlockNoHighlightSrc },
   ],
   'markdown-viewer': [

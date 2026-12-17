@@ -47,31 +47,39 @@ export interface XfCodeBlockProps {
 
 export type XfCodeLanguage = 'js' | 'html' | 'css' | 'json' | 'bash' | 'python' | 'plain'
 
-const LANGUAGE_LABELS: Record<string, string> = {
-  js: 'JavaScript',
-  javascript: 'JavaScript',
-  mjs: 'JavaScript',
-  jsx: 'JSX',
-  ts: 'TypeScript',
-  typescript: 'TypeScript',
-  tsx: 'TSX',
-  vue: 'Vue',
-  html: 'HTML',
-  xml: 'XML',
-  css: 'CSS',
-  scss: 'SCSS',
-  less: 'LESS',
-  json: 'JSON',
-  bash: 'Bash',
-  sh: 'Shell',
-  shell: 'Shell',
-  zsh: 'Shell',
-  py: 'Python',
-  python: 'Python',
-  md: 'Markdown',
-  markdown: 'Markdown',
-  text: 'Text',
-  plain: 'Text',
+export interface XfCodeLanguageOption {
+  /** 规范语言标识，同时作为角标文本 */
+  label: string
+  /** 可传入的语言别名 */
+  aliases: string[]
+  /** 是否支持语法着色 */
+  highlight: boolean
+}
+
+/** 支持的语言，按规范标识列出，角标统一小写显示 */
+export const CODE_LANGUAGES: XfCodeLanguageOption[] = [
+  { label: 'javascript', aliases: ['js', 'mjs', 'cjs'], highlight: true },
+  { label: 'typescript', aliases: ['ts'], highlight: true },
+  { label: 'jsx', aliases: [], highlight: true },
+  { label: 'tsx', aliases: [], highlight: true },
+  { label: 'vue', aliases: [], highlight: true },
+  { label: 'html', aliases: [], highlight: true },
+  { label: 'xml', aliases: ['svg'], highlight: true },
+  { label: 'css', aliases: [], highlight: true },
+  { label: 'scss', aliases: ['sass'], highlight: true },
+  { label: 'less', aliases: [], highlight: true },
+  { label: 'json', aliases: [], highlight: true },
+  { label: 'bash', aliases: [], highlight: true },
+  { label: 'shell', aliases: ['sh', 'zsh', 'console'], highlight: true },
+  { label: 'python', aliases: ['py'], highlight: true },
+  { label: 'markdown', aliases: ['md'], highlight: false },
+  { label: 'text', aliases: ['plain'], highlight: false },
+]
+
+const LANGUAGE_ALIASES = new Map<string, XfCodeLanguageOption>()
+for (const option of CODE_LANGUAGES) {
+  LANGUAGE_ALIASES.set(option.label, option)
+  for (const alias of option.aliases) LANGUAGE_ALIASES.set(alias, option)
 }
 
 export function normalizeLanguage(language: string | undefined): XfCodeLanguage {
@@ -87,7 +95,14 @@ export function normalizeLanguage(language: string | undefined): XfCodeLanguage 
 
 export function languageLabel(language: string | undefined): string {
   const raw = (language ?? '').trim().toLowerCase()
-  return LANGUAGE_LABELS[raw] ?? (raw ? raw.toUpperCase() : 'Text')
+  if (!raw) return 'text'
+  return LANGUAGE_ALIASES.get(raw)?.label ?? raw
+}
+
+/** 已知语言的规范标识（用于颜色修饰类），未知语言返回空字符串 */
+export function languageKey(language: string | undefined): string {
+  const raw = (language ?? '').trim().toLowerCase()
+  return LANGUAGE_ALIASES.get(raw)?.label ?? ''
 }
 
 const JS_KEYWORDS =

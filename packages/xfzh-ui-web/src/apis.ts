@@ -2871,7 +2871,7 @@ export const apis: Record<string, ApiSection[]> = {
       title: 'Props',
       rows: [
         { name: 'code', desc: '代码内容', type: 'string', default: "''" },
-        { name: 'language', desc: '语言标识，用于着色与角标', type: 'string', default: "'text'" },
+        { name: 'language', desc: '语言标识（不区分大小写），用于着色与角标，支持的语言见「支持的语言」', type: 'string', default: "'text'" },
         { name: 'title', desc: '标题或文件名，显示在代码块顶部', type: 'string' },
         { name: 'showLineNumbers', desc: '是否显示行号', type: 'boolean', default: 'true' },
         { name: 'startLine', desc: '起始行号', type: 'number', default: '1' },

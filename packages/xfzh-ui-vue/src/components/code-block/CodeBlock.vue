@@ -4,6 +4,7 @@ import { useNamespace } from '../../composables/useNamespace'
 import XfIcon from '../icon/Icon.vue'
 import {
   highlightLines,
+  languageKey,
   languageLabel,
   type XfCodeBlockProps,
   type XfCodeTokenType,
@@ -48,6 +49,8 @@ const shownLines = computed(() =>
 const hiddenCount = computed(() => Math.max(0, lines.value.length - props.collapseLines))
 const canCollapse = computed(() => props.collapsible && lines.value.length > props.collapseLines)
 const langLabel = computed(() => languageLabel(props.language))
+const langKey = computed(() => languageKey(props.language))
+const langClass = computed(() => [ns.e('lang'), langKey.value ? ns.em('lang', langKey.value) : ''])
 const hasHeader = computed(
   () => Boolean(props.title) || Boolean(langLabel.value) || props.copyable,
 )
@@ -115,11 +118,11 @@ defineExpose({ copy, toggleCollapse })
       <div :class="ns.e('title')">
         <slot name="header">
           <span v-if="title">{{ title }}</span>
-          <span v-else :class="ns.e('lang')">{{ langLabel }}</span>
+          <span v-else :class="langClass">{{ langLabel }}</span>
         </slot>
       </div>
       <div :class="ns.e('actions')">
-        <span v-if="title && highlight !== false" :class="[ns.e('lang'), ns.e('lang--badge')]">{{ langLabel }}</span>
+        <span v-if="title && highlight !== false" :class="langClass">{{ langLabel }}</span>
         <slot name="actions" />
         <button
           v-if="copyable"

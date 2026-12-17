@@ -33,6 +33,7 @@ async function onTabChange() {
               <li>新增 <code>XfSortableList</code> 拖拽排序、<code>XfVirtualList</code> 虚拟列表、<code>XfImageCropper</code> 图片裁剪</li>
               <li>新增 <code>XfKeyValueEditor</code> 键值对编辑、<code>XfPageHeader</code> 页头、<code>XfInfiniteScroll</code> 滚动加载</li>
               <li>统计数值组件新增 <code>trend</code> 与 <code>trendText</code> 趋势展示</li>
+              <li>代码块与 Markdown 语言标识统一为小写并按语言区分彩色角标</li>
             </ul>
           </xf-timeline-item>
           <xf-timeline-item time="2026-12-16" hollow>

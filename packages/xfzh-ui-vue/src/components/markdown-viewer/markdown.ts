@@ -1,4 +1,4 @@
-import { highlightLines } from '../code-block/code-block'
+import { highlightLines, languageKey, languageLabel } from '../code-block/code-block'
 
 export interface XfMarkdownOptions {
   /** 段落内单个换行是否渲染为 <br> */
@@ -113,7 +113,9 @@ function renderInline(source: string, breaks: boolean): string {
 
 function renderCodeBlock(code: string, lang: string, options: XfMarkdownOptions): string {
   const language = lang || 'text'
-  const label = language === 'text' ? 'Text' : language.toUpperCase()
+  const label = languageLabel(language)
+  const key = languageKey(language)
+  const langClass = key ? `xf-md-code__lang xf-md-code__lang--${key}` : 'xf-md-code__lang'
   let body: string
   if (options.highlight === false) {
     body = escapeHtml(code)
@@ -133,7 +135,7 @@ function renderCodeBlock(code: string, lang: string, options: XfMarkdownOptions)
   const header =
     options.codeHeader === false
       ? ''
-      : `<div class="xf-md-code__head"><span class="xf-md-code__lang">${escapeHtml(label)}</span><button type="button" class="xf-md-code__copy" data-xf-md-copy>复制</button></div>`
+      : `<div class="xf-md-code__head"><span class="${langClass}">${escapeHtml(label)}</span><button type="button" class="xf-md-code__copy" data-xf-md-copy>复制</button></div>`
   return `<div class="xf-md-code">${header}<pre class="xf-md-code__pre"><code class="xf-md-code__code">${body}</code></pre></div>`
 }
 

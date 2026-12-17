@@ -469,7 +469,15 @@ export type {
   XfFloatButtonShape,
   XfFloatButtonType,
 } from './components/float-button'
-export type { XfCodeBlockProps, XfCodeLanguage, XfCodeLine, XfCodeToken, XfCodeTokenType } from './components/code-block'
+export { CODE_LANGUAGES } from './components/code-block'
+export type {
+  XfCodeBlockProps,
+  XfCodeLanguage,
+  XfCodeLanguageOption,
+  XfCodeLine,
+  XfCodeToken,
+  XfCodeTokenType,
+} from './components/code-block'
 export type { XfMarkdownOptions, XfMarkdownViewerProps } from './components/markdown-viewer'
 export type { XfLogEntry, XfLogLevel, XfLogViewerProps, XfParsedLogLine } from './components/log-viewer'
 export type {
