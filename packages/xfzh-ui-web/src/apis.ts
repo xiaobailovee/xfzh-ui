@@ -2795,7 +2795,7 @@ export const apis: Record<string, ApiSection[]> = {
       title: 'Props',
       rows: [
         { name: 'status', desc: '结果状态，决定默认图标、标题和颜色', type: "'success' | 'warning' | 'danger' | 'info'", default: "'info'" },
-        { name: 'title', desc: '标题。不传时按状态使用默认文案', type: 'string' },
+        { name: 'title', desc: '标题。不传时按状态使用默认文案：成功「操作成功」、警告「需要注意」、错误「操作失败」、信息「暂无结果」', type: 'string' },
         { name: 'description', desc: '补充描述', type: 'string' },
         { name: 'icon', desc: '自定义图标名，默认按状态选择', type: 'string' },
       ],
